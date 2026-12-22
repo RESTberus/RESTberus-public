@@ -1,0 +1,25 @@
+global:
+  imageRegistry: ghcr.io/restberus
+  imageTag: "latest"
+  imagePullPolicy: IfNotPresent
+  coverageProvider: jacoco
+services:
+  gestao-hospital:
+    enabled: true
+    imageName: gestao-hospital
+    command:
+      - sh
+      - "-c"
+      - "mongod --dbpath /data/db & java -javaagent:/infrastructure/jacoco/org.jacoco.agent-0.8.7-runtime.jar=includes=*,output=tcpserver,port=12345,address=* -XX:+UseContainerSupport -XX:MaxRAMPercentage=70.0 -Dfile.encoding=UTF-8 -Dserver.port=8080 -Dspring.data.mongodb.host=localhost -Dspring.data.mongodb.port=27017 -Dspring.data.mongodb.database=HospitalDB -jar /api/gestaohospitalar.jar"
+    ports:
+      - { name: http-api, port: 8080 }
+    replicas: 1
+    mongoDb: false
+    jvmConfig: true
+    resources:
+      limits:
+        cpu: "2"
+        memory: 3Gi
+      requests:
+        cpu: "1"
+        memory: 1Gi

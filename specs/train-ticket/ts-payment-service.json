@@ -1,0 +1,235 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Ts Payment Service",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/v1/paymentservice/welcome": {
+      "get": {
+        "tags": [
+          "payment-controller"
+        ],
+        "operationId": "home",
+        "summary": "Welcome endpoint",
+        "description": "Returns a welcome message for the Payment Service",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string",
+                  "example": "Welcome to [ Payment Service ] !"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/paymentservice/payment": {
+      "get": {
+        "tags": [
+          "payment-controller"
+        ],
+        "operationId": "query",
+        "summary": "Query all payments",
+        "description": "Retrieves all payment records from the database",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponsePaymentArray"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "payment-controller"
+        ],
+        "operationId": "pay",
+        "summary": "Process a payment",
+        "description": "Processes a payment for an order. Fails if the order ID already has a payment record.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Payment"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseNull"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/paymentservice/payment/money": {
+      "post": {
+        "tags": [
+          "payment-controller"
+        ],
+        "operationId": "addMoney",
+        "summary": "Add money to user account",
+        "description": "Adds money to a user's account balance",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Payment"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseMoney"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Payment": {
+        "type": "object",
+        "description": "Payment record for an order",
+        "required": [
+          "id",
+          "orderId",
+          "userId",
+          "price"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique payment identifier (UUID without hyphens, uppercase)",
+            "example": "4D2A46C7E3AC49BCAE3A3CA6D8E1D8D3"
+          },
+          "orderId": {
+            "type": "string",
+            "description": "The order ID this payment is for",
+            "example": "5ad7750b-a68f-49c0-a8c2-78a42e81e05f"
+          },
+          "userId": {
+            "type": "string",
+            "description": "The user ID making the payment",
+            "example": "4d2a46c7-e3ac-49bc-ae3a-3ca6d8e1d8d3"
+          },
+          "price": {
+            "type": "string",
+            "description": "Payment amount as a string",
+            "example": "100.00"
+          }
+        }
+      },
+      "Money": {
+        "type": "object",
+        "description": "Money addition record for a user",
+        "properties": {
+          "userId": {
+            "type": "string",
+            "description": "The user ID receiving the money",
+            "example": "4d2a46c7-e3ac-49bc-ae3a-3ca6d8e1d8d3"
+          },
+          "money": {
+            "type": "string",
+            "description": "Amount of money added as a string",
+            "example": "100.00"
+          }
+        }
+      },
+      "ResponseNull": {
+        "type": "object",
+        "description": "Standard response wrapper with null data",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "description": "Status code (1 for success, 0 for failure)",
+            "example": 1
+          },
+          "msg": {
+            "type": "string",
+            "description": "Response message",
+            "example": "Pay Success"
+          },
+          "data": {
+            "nullable": true,
+            "description": "Response data (null for this operation)"
+          }
+        }
+      },
+      "ResponseMoney": {
+        "type": "object",
+        "description": "Standard response wrapper with Money data",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "description": "Status code (1 for success, 0 for failure)",
+            "example": 1
+          },
+          "msg": {
+            "type": "string",
+            "description": "Response message",
+            "example": "Add Money Success"
+          },
+          "data": {
+            "$ref": "#/components/schemas/Money"
+          }
+        }
+      },
+      "ResponsePaymentArray": {
+        "type": "object",
+        "description": "Standard response wrapper with Payment array data",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "description": "Status code (1 for success, 0 for failure)",
+            "example": 1
+          },
+          "msg": {
+            "type": "string",
+            "description": "Response message",
+            "example": "Query Success"
+          },
+          "data": {
+            "type": "array",
+            "nullable": true,
+            "items": {
+              "$ref": "#/components/schemas/Payment"
+            }
+          }
+        }
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "http://localhost/"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+# Chart for ts-auth-service (with recursive dependencies)
+global:
+  imageRegistry: ghcr.io/restberus
+  imageTag: main
+  imagePullPolicy: IfNotPresent
+  coverageProvider: jacoco
+  storageClass: standard
+  sharedMongo: true
+services:
+  ts-auth-service:
+    enabled: true
+    port: 12340
+    mongoDb: true
+    replicas: 1
+  ts-verification-code-service:
+    enabled: true
+    port: 15678
+    mongoDb: true
+    replicas: 1

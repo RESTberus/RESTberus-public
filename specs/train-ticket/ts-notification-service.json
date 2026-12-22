@@ -1,0 +1,219 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Ts Notification Service",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/v1/notifyservice/notification/preserve_success": {
+      "post": {
+        "tags": [
+          "notification-controller"
+        ],
+        "summary": "Send notification for successful ticket preservation",
+        "operationId": "preserve_success",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NotifyInfo"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "boolean",
+                  "description": "True if notification was sent successfully"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/notifyservice/notification/order_create_success": {
+      "post": {
+        "tags": [
+          "notification-controller"
+        ],
+        "summary": "Send notification for successful order creation",
+        "operationId": "order_create_success",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NotifyInfo"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "boolean",
+                  "description": "True if notification was sent successfully"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/notifyservice/notification/order_changed_success": {
+      "post": {
+        "tags": [
+          "notification-controller"
+        ],
+        "summary": "Send notification for successful order modification",
+        "operationId": "order_changed_success",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NotifyInfo"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "boolean",
+                  "description": "True if notification was sent successfully"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/notifyservice/notification/order_cancel_success": {
+      "post": {
+        "tags": [
+          "notification-controller"
+        ],
+        "summary": "Send notification for successful order cancellation",
+        "operationId": "order_cancel_success",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NotifyInfo"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "boolean",
+                  "description": "True if notification was sent successfully"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/notifyservice/welcome": {
+      "get": {
+        "tags": [
+          "notification-controller"
+        ],
+        "summary": "Health check endpoint",
+        "operationId": "home",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/WelcomeResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "NotifyInfo": {
+        "type": "object",
+        "description": "Notification information for order-related emails",
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "description": "Recipient email address"
+          },
+          "orderNumber": {
+            "type": "string",
+            "description": "The order number"
+          },
+          "username": {
+            "type": "string",
+            "description": "The username of the customer"
+          },
+          "startingPlace": {
+            "type": "string",
+            "description": "Departure station name"
+          },
+          "endPlace": {
+            "type": "string",
+            "description": "Arrival station name"
+          },
+          "startingTime": {
+            "type": "string",
+            "description": "Departure time"
+          },
+          "date": {
+            "type": "string",
+            "description": "Travel date"
+          },
+          "seatClass": {
+            "type": "string",
+            "description": "Class of seat (e.g., first class, second class)"
+          },
+          "seatNumber": {
+            "type": "string",
+            "description": "Assigned seat number"
+          },
+          "price": {
+            "type": "string",
+            "description": "Ticket price"
+          }
+        }
+      },
+      "WelcomeResponse": {
+        "type": "string",
+        "description": "Welcome message for health checks",
+        "example": "Welcome to [ Notification Service ] !"
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "http://localhost/"
+    }
+  ]
+}

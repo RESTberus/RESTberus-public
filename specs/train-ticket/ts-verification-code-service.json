@@ -1,0 +1,94 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Ts Verification Code Service",
+    "version": "1.0.0",
+    "contact": {
+      "name": "API Support"
+    }
+  },
+  "tags": [
+    {
+      "name": "verify-code-controller",
+      "description": "Verification Code Controller"
+    }
+  ],
+  "paths": {
+    "/api/v1/verifycode/verify/{verifyCode}": {
+      "get": {
+        "tags": [
+          "verify-code-controller"
+        ],
+        "operationId": "verifyCode",
+        "parameters": [
+          {
+            "name": "verifyCode",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseBoolean"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/verifycode/generate": {
+      "get": {
+        "tags": [
+          "verify-code-controller"
+        ],
+        "operationId": "imageCode",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "image/jpeg": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ResponseBoolean": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "msg": {
+            "type": "string"
+          },
+          "data": {
+            "type": "boolean"
+          }
+        },
+        "description": "Generic response wrapper with boolean data"
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "http://localhost/"
+    }
+  ]
+}

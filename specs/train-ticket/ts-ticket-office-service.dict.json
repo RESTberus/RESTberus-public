@@ -1,0 +1,186 @@
+{
+  "POST /office/getSpecificOffices": {
+    "province": [
+      "上海虹桥",
+      "北京南",
+      "Jiangsu",
+      "Zhejiang",
+      "Guangdong",
+      "Sichuan"
+    ],
+    "city": [
+      "上海虹桥",
+      "北京南",
+      "南京南",
+      "杭州东",
+      "广州南",
+      "深圳北"
+    ],
+    "region": [
+      "Pudong New Area",
+      "Haidian District",
+      "Qinhuai District",
+      "Xihu District",
+      "Tianhe District",
+      "Nanshan District"
+    ]
+  },
+  "POST /office/addOffice": {
+    "province": [
+      "上海虹桥",
+      "北京南",
+      "Jiangsu",
+      "Zhejiang",
+      "Guangdong",
+      "Sichuan"
+    ],
+    "city": [
+      "上海虹桥",
+      "北京南",
+      "南京南",
+      "杭州东",
+      "广州南",
+      "深圳北"
+    ],
+    "region": [
+      "Pudong New Area",
+      "Haidian District",
+      "Qinhuai District",
+      "Xihu District",
+      "Tianhe District",
+      "Nanshan District"
+    ],
+    "officeName": [
+      "Jinqiao Road ticket sales outlets",
+      "南京南 South ticket office",
+      "上海虹桥 Hongqiao ticket office",
+      "杭州东 East ticket office",
+      "广州南 South ticket office",
+      "深圳北 North ticket office"
+    ],
+    "address": [
+      "Jinqiao Road 1320, 上海虹桥, Pudong New Area",
+      "No. 1 Zhongguancun Street, 北京南, Haidian District",
+      "No. 88 Station Road, 南京南, Qinhuai District",
+      "No. 18 Hubin Road, 杭州东, Xihu District",
+      "No. 36 Tianhe Road, 广州南, Tianhe District",
+      "No. 99 Longhua Road, 深圳北, Nanshan District"
+    ],
+    "workTime": [
+      "08:00-18:00",
+      "09:00-17:30",
+      "07:30-19:00",
+      "08:30-18:30",
+      "10:00-20:00",
+      "06:00-16:00"
+    ],
+    "windowNum": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "POST /office/deleteOffice": {
+    "province": [
+      "上海虹桥",
+      "北京南",
+      "Jiangsu",
+      "Zhejiang",
+      "Guangdong",
+      "Sichuan"
+    ],
+    "city": [
+      "上海虹桥",
+      "北京南",
+      "南京南",
+      "杭州东",
+      "广州南",
+      "深圳北"
+    ],
+    "region": [
+      "Pudong New Area",
+      "Haidian District",
+      "Qinhuai District",
+      "Xihu District",
+      "Tianhe District",
+      "Nanshan District"
+    ],
+    "officeName": [
+      "Jinqiao Road ticket sales outlets",
+      "南京南 South ticket office",
+      "上海虹桥 Hongqiao ticket office",
+      "杭州东 East ticket office",
+      "广州南 South ticket office",
+      "深圳北 North ticket office"
+    ]
+  },
+  "POST /office/updateOffice": {
+    "province": [
+      "上海虹桥",
+      "北京南",
+      "Jiangsu",
+      "Zhejiang",
+      "Guangdong",
+      "Sichuan"
+    ],
+    "city": [
+      "上海虹桥",
+      "北京南",
+      "南京南",
+      "杭州东",
+      "广州南",
+      "深圳北"
+    ],
+    "region": [
+      "Pudong New Area",
+      "Haidian District",
+      "Qinhuai District",
+      "Xihu District",
+      "Tianhe District",
+      "Nanshan District"
+    ],
+    "oldOfficeName": [
+      "Jinqiao Road ticket sales outlets",
+      "南京南 South ticket office",
+      "上海虹桥 Hongqiao ticket office",
+      "杭州东 East ticket office",
+      "广州南 South ticket office",
+      "深圳北 North ticket office"
+    ],
+    "officeName": [
+      "Jinqiao Road ticket sales outlets",
+      "南京南 South ticket office",
+      "上海虹桥 Hongqiao ticket office",
+      "杭州东 East ticket office",
+      "广州南 South ticket office",
+      "深圳北 North ticket office"
+    ],
+    "address": [
+      "Jinqiao Road 1320, 上海虹桥, Pudong New Area",
+      "No. 1 Zhongguancun Street, 北京南, Haidian District",
+      "No. 88 Station Road, 南京南, Qinhuai District",
+      "No. 18 Hubin Road, 杭州东, Xihu District",
+      "No. 36 Tianhe Road, 广州南, Tianhe District",
+      "No. 99 Longhua Road, 深圳北, Nanshan District"
+    ],
+    "workTime": [
+      "08:00-18:00",
+      "09:00-17:30",
+      "07:30-19:00",
+      "08:30-18:30",
+      "10:00-20:00",
+      "06:00-16:00"
+    ],
+    "windowNum": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  }
+}

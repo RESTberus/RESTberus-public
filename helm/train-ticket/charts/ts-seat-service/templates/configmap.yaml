@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "restberus.fullname" . }}-jvm-config
+  labels:
+    {{- include "restberus.labels" . | nindent 4 }}
+data:
+  JAVA_TOOL_OPTIONS: "-XX:+UseSerialGC -Djava.security.egd=file:/dev/./urandom -XX:+UseContainerSupport -XX:TieredStopAtLevel=1 -Xss512k -Xverify:none -Xmx512m -Xms256m"
+
+  # Tomcat thread pool settings
+  SERVER_TOMCAT_ACCEPT_COUNT: "8"
+  SERVER_TOMCAT_MAX_CONNECTIONS: "32"
+  SERVER_TOMCAT_THREADS_MAX: "2"
+  SERVER_TOMCAT_THREADS_MIN_SPARE: "1"
+

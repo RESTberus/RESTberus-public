@@ -1,0 +1,228 @@
+{
+  "PUT /api/v1/contactservice/contacts": {
+    "id": [
+      "4d2a46c7-71cb-4cf1-b5bb-b68406d9da6f",
+      "4d2a46c7-71cb-4cf1-b5bb-b68406d90000",
+      "11111111-2222-3333-4444-555555555555",
+      "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee",
+      "123e4567-e89b-12d3-a456-426614174000",
+      "123e4567-e89b-12d3-a456-426614174001",
+      "5ad7750b-a68b-49c0-a8c0-32776b067703",
+      "8177ac5a-61ac-42f4-83f4-bd7b394d0531",
+      "d3c91694-d5b8-424c-9974-e14c89226e49",
+      "8177ac5a-61ac-42f4-83f4-bd7b394d9999",
+      "5ac7750c-a68c-49c0-a8c0-32776c067703",
+      "5ac7750c-a68c-49c0-a8c0-32776c067704",
+      "5ac7750c-a68c-49c0-a8c0-32776c067705",
+      "5ad7750b-a68b-49c0-a8c0-32776b067701",
+      "5ad6650b-a68b-49c0-a8c0-32776b067703",
+      "5f50d821-5f22-44f6-b2de-5e79d4b29c68",
+      "f8e2dc60-bd59-4af9-bf15-507f3b6572d7",
+      "e9cb042e-54d3-4b56-b5fa-67ff1c1c992b"
+    ],
+    "accountId": [
+      "4d2a46c7-71cb-4cf1-b5bb-b68406d9da6f",
+      "4d2a46c7-71cb-4cf1-b5bb-b68406d90000",
+      "11111111-2222-3333-4444-555555555555",
+      "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee",
+      "123e4567-e89b-12d3-a456-426614174000",
+      "123e4567-e89b-12d3-a456-426614174001",
+      "4d2a46c7-71cb-4cf1-b5bb-b68406d9da61"
+    ],
+    "name": [
+      "Zhang San",
+      "Li Si",
+      "Wang Wu",
+      "Zhao Liu",
+      "Chen Qi",
+      "Sun Ba"
+    ],
+    "documentType": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "documentNumber": [
+      "2135488099312X",
+      "110101199003076211",
+      "320311197908154512",
+      "440101198402123456",
+      "330106199912120019",
+      "510105198608123456",
+      "DocumentNumber_One",
+      "DocumentNumber_Two"
+    ],
+    "phoneNumber": [
+      "+1234567890",
+      "+1234567891",
+      "+1234567892",
+      "+1234567893",
+      "+1234567894",
+      "+1234567895"
+    ]
+  },
+  "POST /api/v1/contactservice/contacts": {
+    "id": [
+      "4d2a46c7-71cb-4cf1-b5bb-b68406d9da6f",
+      "4d2a46c7-71cb-4cf1-b5bb-b68406d90000",
+      "11111111-2222-3333-4444-555555555555",
+      "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee",
+      "123e4567-e89b-12d3-a456-426614174000",
+      "123e4567-e89b-12d3-a456-426614174001",
+      "5ad7750b-a68b-49c0-a8c0-32776b067703",
+      "8177ac5a-61ac-42f4-83f4-bd7b394d0531",
+      "d3c91694-d5b8-424c-9974-e14c89226e49",
+      "8177ac5a-61ac-42f4-83f4-bd7b394d9999",
+      "5ac7750c-a68c-49c0-a8c0-32776c067703",
+      "5ac7750c-a68c-49c0-a8c0-32776c067704",
+      "5ac7750c-a68c-49c0-a8c0-32776c067705",
+      "5ad7750b-a68b-49c0-a8c0-32776b067701",
+      "5ad6650b-a68b-49c0-a8c0-32776b067703",
+      "5f50d821-5f22-44f6-b2de-5e79d4b29c68",
+      "f8e2dc60-bd59-4af9-bf15-507f3b6572d7",
+      "e9cb042e-54d3-4b56-b5fa-67ff1c1c992b"
+    ],
+    "accountId": [
+      "4d2a46c7-71cb-4cf1-b5bb-b68406d9da6f",
+      "4d2a46c7-71cb-4cf1-b5bb-b68406d90000",
+      "11111111-2222-3333-4444-555555555555",
+      "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee",
+      "123e4567-e89b-12d3-a456-426614174000",
+      "123e4567-e89b-12d3-a456-426614174001",
+      "4d2a46c7-71cb-4cf1-b5bb-b68406d9da61"
+    ],
+    "name": [
+      "Zhang San",
+      "Li Si",
+      "Wang Wu",
+      "Zhao Liu",
+      "Chen Qi",
+      "Sun Ba"
+    ],
+    "documentType": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "documentNumber": [
+      "2135488099312X",
+      "110101199003076211",
+      "320311197908154512",
+      "440101198402123456",
+      "330106199912120019",
+      "510105198608123456",
+      "DocumentNumber_One",
+      "DocumentNumber_Two"
+    ],
+    "phoneNumber": [
+      "+1234567890",
+      "+1234567891",
+      "+1234567892",
+      "+1234567893",
+      "+1234567894",
+      "+1234567895"
+    ]
+  },
+  "POST /api/v1/contactservice/contacts/admin": {
+    "id": [
+      "4d2a46c7-71cb-4cf1-b5bb-b68406d9da6f",
+      "4d2a46c7-71cb-4cf1-b5bb-b68406d90000",
+      "11111111-2222-3333-4444-555555555555",
+      "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee",
+      "123e4567-e89b-12d3-a456-426614174000",
+      "123e4567-e89b-12d3-a456-426614174001",
+      "5ad7750b-a68b-49c0-a8c0-32776b067703",
+      "8177ac5a-61ac-42f4-83f4-bd7b394d0531",
+      "d3c91694-d5b8-424c-9974-e14c89226e49",
+      "8177ac5a-61ac-42f4-83f4-bd7b394d9999",
+      "5ac7750c-a68c-49c0-a8c0-32776c067703",
+      "5ac7750c-a68c-49c0-a8c0-32776c067704",
+      "5ac7750c-a68c-49c0-a8c0-32776c067705",
+      "5ad7750b-a68b-49c0-a8c0-32776b067701",
+      "5ad6650b-a68b-49c0-a8c0-32776b067703",
+      "5f50d821-5f22-44f6-b2de-5e79d4b29c68",
+      "f8e2dc60-bd59-4af9-bf15-507f3b6572d7",
+      "e9cb042e-54d3-4b56-b5fa-67ff1c1c992b"
+    ],
+    "accountId": [
+      "4d2a46c7-71cb-4cf1-b5bb-b68406d9da6f",
+      "4d2a46c7-71cb-4cf1-b5bb-b68406d90000",
+      "11111111-2222-3333-4444-555555555555",
+      "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee",
+      "123e4567-e89b-12d3-a456-426614174000",
+      "123e4567-e89b-12d3-a456-426614174001",
+      "4d2a46c7-71cb-4cf1-b5bb-b68406d9da61"
+    ],
+    "name": [
+      "Zhang San",
+      "Li Si",
+      "Wang Wu",
+      "Zhao Liu",
+      "Chen Qi",
+      "Sun Ba"
+    ],
+    "documentType": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "documentNumber": [
+      "2135488099312X",
+      "110101199003076211",
+      "320311197908154512",
+      "440101198402123456",
+      "330106199912120019",
+      "510105198608123456",
+      "DocumentNumber_One",
+      "DocumentNumber_Two"
+    ],
+    "phoneNumber": [
+      "+1234567890",
+      "+1234567891",
+      "+1234567892",
+      "+1234567893",
+      "+1234567894",
+      "+1234567895"
+    ]
+  },
+  "GET /api/v1/contactservice/contacts/{contactsId}": {
+    "contactsId": [
+      "4d2a46c7-71cb-4cf1-b5bb-b68406d9da6f",
+      "4d2a46c7-71cb-4cf1-b5bb-b68406d90000",
+      "11111111-2222-3333-4444-555555555555",
+      "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee",
+      "123e4567-e89b-12d3-a456-426614174000",
+      "123e4567-e89b-12d3-a456-426614174001"
+    ]
+  },
+  "DELETE /api/v1/contactservice/contacts/{contactsId}": {
+    "contactsId": [
+      "4d2a46c7-71cb-4cf1-b5bb-b68406d9da6f",
+      "4d2a46c7-71cb-4cf1-b5bb-b68406d90000",
+      "11111111-2222-3333-4444-555555555555",
+      "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee",
+      "123e4567-e89b-12d3-a456-426614174000",
+      "123e4567-e89b-12d3-a456-426614174001"
+    ]
+  },
+  "GET /api/v1/contactservice/contacts/account/{accountId}": {
+    "accountId": [
+      "4d2a46c7-71cb-4cf1-b5bb-b68406d9da6f",
+      "4d2a46c7-71cb-4cf1-b5bb-b68406d90000",
+      "11111111-2222-3333-4444-555555555555",
+      "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee",
+      "123e4567-e89b-12d3-a456-426614174000",
+      "123e4567-e89b-12d3-a456-426614174001",
+      "4d2a46c7-71cb-4cf1-b5bb-b68406d9da61"
+    ]
+  }
+}

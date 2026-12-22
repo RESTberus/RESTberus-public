@@ -1,0 +1,151 @@
+{
+  "PUT /api/v1/userservice/users": {
+    "userId": [
+      "4d2a46c7-71cb-4cf1-b5bb-b68406d9da6f",
+      "4d2a46c7-71cb-4cf1-b5bb-b68406d90000",
+      "11111111-2222-3333-4444-555555555555",
+      "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee",
+      "123e4567-e89b-12d3-a456-426614174000",
+      "123e4567-e89b-12d3-a456-426614174001",
+      "4d2a46c7-71cb-4cf1-b5bb-b68406d9da61"
+    ],
+    "userName": [
+      "fdse_microservice",
+      "user1",
+      "admin",
+      "alice",
+      "bob",
+      "charlie"
+    ],
+    "password": [
+      "111111",
+      "222222",
+      "333333",
+      "password123",
+      "Train@123",
+      "fdse2026"
+    ],
+    "gender": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "documentType": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "documentNum": [
+      "2135488099312X",
+      "110101199003076211",
+      "320311197908154512",
+      "440101198402123456",
+      "330106199912120019",
+      "510105198608123456"
+    ],
+    "email": [
+      "fdse_microservice@163.com",
+      "alice@example.com",
+      "bob@example.com",
+      "carol@example.com",
+      "dave@example.com",
+      "eve@example.com"
+    ]
+  },
+  "POST /api/v1/userservice/users/register": {
+    "userId": [
+      "4d2a46c7-71cb-4cf1-b5bb-b68406d9da6f",
+      "4d2a46c7-71cb-4cf1-b5bb-b68406d90000",
+      "11111111-2222-3333-4444-555555555555",
+      "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee",
+      "123e4567-e89b-12d3-a456-426614174000",
+      "123e4567-e89b-12d3-a456-426614174001",
+      "4d2a46c7-71cb-4cf1-b5bb-b68406d9da61"
+    ],
+    "userName": [
+      "fdse_microservice",
+      "user1",
+      "admin",
+      "alice",
+      "bob",
+      "charlie"
+    ],
+    "password": [
+      "111111",
+      "222222",
+      "333333",
+      "password123",
+      "Train@123",
+      "fdse2026"
+    ],
+    "gender": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "documentType": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "documentNum": [
+      "2135488099312X",
+      "110101199003076211",
+      "320311197908154512",
+      "440101198402123456",
+      "330106199912120019",
+      "510105198608123456"
+    ],
+    "email": [
+      "fdse_microservice@163.com",
+      "alice@example.com",
+      "bob@example.com",
+      "carol@example.com",
+      "dave@example.com",
+      "eve@example.com"
+    ]
+  },
+  "GET /api/v1/userservice/users/{identifier}": {
+    "identifier": [
+      "fdse_microservice",
+      "user1",
+      "admin",
+      "alice",
+      "bob",
+      "charlie"
+    ]
+  },
+  "DELETE /api/v1/userservice/users/{identifier}": {
+    "identifier": [
+      "fdse_microservice",
+      "user1",
+      "admin",
+      "alice",
+      "bob",
+      "charlie"
+    ]
+  },
+  "GET /api/v1/userservice/users/id/{userId}": {
+    "userId": [
+      "4d2a46c7-71cb-4cf1-b5bb-b68406d9da6f",
+      "4d2a46c7-71cb-4cf1-b5bb-b68406d90000",
+      "11111111-2222-3333-4444-555555555555",
+      "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee",
+      "123e4567-e89b-12d3-a456-426614174000",
+      "123e4567-e89b-12d3-a456-426614174001",
+      "4d2a46c7-71cb-4cf1-b5bb-b68406d9da61"
+    ]
+  }
+}

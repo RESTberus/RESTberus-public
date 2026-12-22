@@ -1,0 +1,27 @@
+global:
+  imageRegistry: restgym
+  imageTag: "1.0.0"
+  imagePullPolicy: IfNotPresent
+  coverageProvider: jacoco
+services:
+  genome-nexus:
+    enabled: true
+    imageName: genome-nexus-api
+    command:
+      - /entrypoint.sh
+      - /bin/sh
+      - "-c"
+      - "sh /startup.sh & java -javaagent:/infrastructure/jacoco/org.jacoco.agent-0.8.7-runtime.jar=includes=*,output=tcpserver,port=12345,address=* -XX:+UseContainerSupport -XX:MaxRAMPercentage=75.0 -Dfile.encoding=UTF-8 -Dspring.data.mongodb.uri=mongodb://127.0.0.1:27017/annotator -jar /api/genome-nexus-sut.war"
+    ports:
+      - { name: http-api, port: 8080 }
+    replicas: 1
+    mongoDb: false
+    jvmConfig: false
+    startupFailureThreshold: 60
+    resources:
+      limits:
+        cpu: "4"
+        memory: 12Gi
+      requests:
+        cpu: "1"
+        memory: 1Gi

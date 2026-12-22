@@ -1,0 +1,4 @@
+{
+  "image": "ghcr.io/restberus/morest:latest",
+  "wrapper": "wrapper.sh"
+}

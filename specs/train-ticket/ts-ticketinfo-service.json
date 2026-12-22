@@ -1,0 +1,260 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Ts Ticketinfo Service",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/v1/ticketinfoservice/ticketinfo": {
+      "post": {
+        "tags": [
+          "ticket-info-controller"
+        ],
+        "operationId": "queryForTravel",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Travel"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseTravelResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/ticketinfoservice/welcome": {
+      "get": {
+        "tags": [
+          "ticket-info-controller"
+        ],
+        "operationId": "home",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string",
+                  "example": "Welcome to [ TicketInfo Service ] !"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/ticketinfoservice/ticketinfo/{name}": {
+      "get": {
+        "tags": [
+          "ticket-info-controller"
+        ],
+        "operationId": "queryForStationId",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseString"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Travel": {
+        "type": "object",
+        "properties": {
+          "trip": {
+            "$ref": "#/components/schemas/Trip"
+          },
+          "startingPlace": {
+            "type": "string"
+          },
+          "endPlace": {
+            "type": "string"
+          },
+          "departureTime": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "Trip": {
+        "required": [
+          "endTime",
+          "startingStationId",
+          "startingTime",
+          "terminalStationId",
+          "trainTypeId"
+        ],
+        "type": "object",
+        "properties": {
+          "tripId": {
+            "$ref": "#/components/schemas/TripId"
+          },
+          "trainTypeId": {
+            "type": "string"
+          },
+          "routeId": {
+            "type": "string"
+          },
+          "startingStationId": {
+            "type": "string"
+          },
+          "stationsId": {
+            "type": "string"
+          },
+          "terminalStationId": {
+            "type": "string"
+          },
+          "startingTime": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "endTime": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "TripId": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "G",
+              "D",
+              "Z",
+              "T",
+              "K"
+            ]
+          },
+          "number": {
+            "type": "string"
+          }
+        }
+      },
+      "TrainType": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Train type identifier"
+          },
+          "economyClass": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Number of economy class seats"
+          },
+          "confortClass": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Number of comfort class seats"
+          },
+          "averageSpeed": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Average speed in km/h"
+          }
+        }
+      },
+      "TravelResult": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "boolean",
+            "description": "Travel availability status"
+          },
+          "percent": {
+            "type": "number",
+            "format": "double",
+            "description": "Seat availability percentage"
+          },
+          "trainType": {
+            "$ref": "#/components/schemas/TrainType"
+          },
+          "prices": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Map of seat class to price"
+          },
+          "message": {
+            "type": "string",
+            "description": "Additional message about the travel"
+          }
+        }
+      },
+      "ResponseTravelResult": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Response status code (1 for success, 0 for failure)"
+          },
+          "msg": {
+            "type": "string",
+            "description": "Response message"
+          },
+          "data": {
+            "$ref": "#/components/schemas/TravelResult"
+          }
+        }
+      },
+      "ResponseString": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Response status code (1 for success, 0 for failure)"
+          },
+          "msg": {
+            "type": "string",
+            "description": "Response message"
+          },
+          "data": {
+            "type": "string",
+            "description": "Station ID"
+          }
+        }
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "http://localhost/"
+    }
+  ]
+}

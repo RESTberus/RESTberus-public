@@ -1,0 +1,25 @@
+global:
+  imageRegistry: ghcr.io/restberus
+  imageTag: "latest"
+  imagePullPolicy: IfNotPresent
+  coverageProvider: jacoco
+services:
+  flight-search:
+    enabled: true
+    imageName: flight-search
+    command:
+      - sh
+      - "-c"
+      - "mkdir -p /data/db && mongod --fork --logpath /var/log/mongodb.log --dbpath /data/db && mongosh flightdatabase /api/database/init-mongo.js && java -javaagent:${JACOCO_AGENT:?JACOCO_AGENT not set in image}=includes=*,output=tcpserver,port=12345,address=* -XX:+UseContainerSupport -XX:MaxRAMPercentage=70.0 -Dfile.encoding=UTF-8 -Dserver.port=8080 -Dspring.data.mongodb.host=localhost -Dspring.data.mongodb.port=27017 -Dspring.data.mongodb.database=flightdatabase -jar /api/flightsearchapi.jar"
+    ports:
+      - { name: http-api, port: 8080 }
+    replicas: 1
+    mongoDb: false
+    jvmConfig: true
+    resources:
+      limits:
+        cpu: "2"
+        memory: 4Gi
+      requests:
+        cpu: "1"
+        memory: 1Gi

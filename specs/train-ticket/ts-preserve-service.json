@@ -1,0 +1,194 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Ts Preserve Service",
+    "version": "1.0.0"
+  },
+  "tags": [
+    {
+      "name": "preserve-controller",
+      "description": "Ticket preservation operations"
+    }
+  ],
+  "paths": {
+    "/api/v1/preserveservice/preserve": {
+      "post": {
+        "tags": [
+          "preserve-controller"
+        ],
+        "operationId": "preserve",
+        "summary": "Preserve a ticket order",
+        "description": "Creates a ticket reservation including optional assurance, food order, and consignment",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrderTicketsInfo"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseString"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/preserveservice/welcome": {
+      "get": {
+        "tags": [
+          "preserve-controller"
+        ],
+        "operationId": "home",
+        "summary": "Welcome endpoint",
+        "description": "Returns a welcome message for the Preserve Service",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string",
+                  "example": "Welcome to [ Preserve Service ] !"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ResponseString": {
+        "type": "object",
+        "description": "Response wrapper with string data",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Status code: 1 for success, 0 for failure"
+          },
+          "msg": {
+            "type": "string",
+            "description": "Response message"
+          },
+          "data": {
+            "type": "string",
+            "nullable": true,
+            "description": "Response data (typically null for preserve endpoint)"
+          }
+        }
+      },
+      "OrderTicketsInfo": {
+        "type": "object",
+        "description": "Information required to preserve/book a ticket",
+        "properties": {
+          "accountId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "UUID of the account making the reservation"
+          },
+          "contactsId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "UUID of the contact for the ticket"
+          },
+          "tripId": {
+            "type": "string",
+            "description": "Trip identifier (e.g., G1234)"
+          },
+          "seatType": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Seat class type: 2 for first class, 3 for second class"
+          },
+          "date": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Travel date"
+          },
+          "from": {
+            "type": "string",
+            "description": "Departure station name"
+          },
+          "to": {
+            "type": "string",
+            "description": "Destination station name"
+          },
+          "assurance": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Assurance type: 0 for none, 1 for traffic accident assurance"
+          },
+          "foodType": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Food order type: 0 for none, 1 for train food, 2 for station food"
+          },
+          "stationName": {
+            "type": "string",
+            "description": "Station name for food pickup (when foodType is 2)"
+          },
+          "storeName": {
+            "type": "string",
+            "description": "Store name for food order (when foodType is 2)"
+          },
+          "foodName": {
+            "type": "string",
+            "description": "Name of the food item"
+          },
+          "foodPrice": {
+            "type": "number",
+            "format": "double",
+            "description": "Price of the food order"
+          },
+          "handleDate": {
+            "type": "string",
+            "description": "Consignment handling date"
+          },
+          "consigneeName": {
+            "type": "string",
+            "description": "Name of the consignee for luggage"
+          },
+          "consigneePhone": {
+            "type": "string",
+            "description": "Phone number of the consignee"
+          },
+          "consigneeWeight": {
+            "type": "number",
+            "format": "double",
+            "description": "Weight of consigned luggage in kg"
+          },
+          "within": {
+            "type": "boolean",
+            "description": "Whether the consignment is within the free weight limit"
+          }
+        },
+        "required": [
+          "accountId",
+          "contactsId",
+          "tripId",
+          "seatType",
+          "date",
+          "from",
+          "to"
+        ]
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "http://localhost/"
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "PUT /api/v1/configservice/configs": {
+    "name": [
+      "Zhang San",
+      "Li Si",
+      "Wang Wu",
+      "Zhao Liu",
+      "Chen Qi",
+      "Sun Ba"
+    ],
+    "value": [
+      "test_value",
+      "value-1",
+      "value-2",
+      "value-3",
+      "value-4",
+      "value-5"
+    ],
+    "description": [
+      "Test description",
+      "description-1",
+      "description-2",
+      "description-3",
+      "description-4",
+      "description-5"
+    ]
+  },
+  "POST /api/v1/configservice/configs": {
+    "name": [
+      "Zhang San",
+      "Li Si",
+      "Wang Wu",
+      "Zhao Liu",
+      "Chen Qi",
+      "Sun Ba"
+    ],
+    "value": [
+      "test_value",
+      "value-1",
+      "value-2",
+      "value-3",
+      "value-4",
+      "value-5"
+    ],
+    "description": [
+      "Test description",
+      "description-1",
+      "description-2",
+      "description-3",
+      "description-4",
+      "description-5"
+    ]
+  },
+  "GET /api/v1/configservice/configs/{configName}": {
+    "configName": [
+      "Zhang San",
+      "Li Si",
+      "Wang Wu",
+      "Zhao Liu",
+      "Chen Qi",
+      "basic"
+    ]
+  },
+  "DELETE /api/v1/configservice/configs/{configName}": {
+    "configName": [
+      "Zhang San",
+      "Li Si",
+      "Wang Wu",
+      "Zhao Liu",
+      "Chen Qi",
+      "basic"
+    ]
+  }
+}

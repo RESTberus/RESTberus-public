@@ -1,0 +1,1058 @@
+{
+  "PUT /api/v1/orderservice/order": {
+    "id": [
+      "5ad7750b-a68b-49c0-a8c0-32776b067703",
+      "5ad6650b-a68b-49c0-a8c0-32776b067704",
+      "f8e2dc60-bd59-4af9-bf15-507f3b6572d8",
+      "0a9d4d2c-1e2f-4d5a-8c70-4a3f0f8e1001",
+      "0a9d4d2c-1e2f-4d5a-8c70-4a3f0f8e1002",
+      "0a9d4d2c-1e2f-4d5a-8c70-4a3f0f8e1003",
+      "8177ac5a-61ac-42f4-83f4-bd7b394d0531",
+      "d3c91694-d5b8-424c-9974-e14c89226e49",
+      "8177ac5a-61ac-42f4-83f4-bd7b394d9999",
+      "5ac7750c-a68c-49c0-a8c0-32776c067703",
+      "5ac7750c-a68c-49c0-a8c0-32776c067704",
+      "5ac7750c-a68c-49c0-a8c0-32776c067705",
+      "5ad7750b-a68b-49c0-a8c0-32776b067701",
+      "5ad6650b-a68b-49c0-a8c0-32776b067703",
+      "5f50d821-5f22-44f6-b2de-5e79d4b29c68",
+      "f8e2dc60-bd59-4af9-bf15-507f3b6572d7",
+      "e9cb042e-54d3-4b56-b5fa-67ff1c1c992b"
+    ],
+    "boughtDate": [
+      "2023-12-25T10:30:45Z",
+      "2023-12-26T08:15:00Z",
+      "2024-01-02T12:00:00Z",
+      "2024-01-03T18:45:30Z",
+      "2024-02-10T06:00:00Z",
+      "2024-03-15T20:15:00Z"
+    ],
+    "travelDate": [
+      "2023-12-25T10:30:45Z",
+      "2023-12-26T08:15:00Z",
+      "2024-01-02T12:00:00Z",
+      "2024-01-03T18:45:30Z",
+      "2024-02-10T06:00:00Z",
+      "2024-03-15T20:15:00Z"
+    ],
+    "travelTime": [
+      "2023-12-25T10:30:45Z",
+      "2023-12-26T08:15:00Z",
+      "2024-01-02T12:00:00Z",
+      "2024-01-03T18:45:30Z",
+      "2024-02-10T06:00:00Z",
+      "2024-03-15T20:15:00Z"
+    ],
+    "accountId": [
+      "4d2a46c7-71cb-4cf1-b5bb-b68406d9da6f",
+      "4d2a46c7-71cb-4cf1-b5bb-b68406d90000",
+      "11111111-2222-3333-4444-555555555555",
+      "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee",
+      "123e4567-e89b-12d3-a456-426614174000",
+      "123e4567-e89b-12d3-a456-426614174001",
+      "4d2a46c7-71cb-4cf1-b5bb-b68406d9da61"
+    ],
+    "contactsName": [
+      "Zhang San",
+      "Li Si",
+      "Wang Wu",
+      "Zhao Liu",
+      "Chen Qi",
+      "Sun Ba",
+      "Contacts_One",
+      "Contacts_Two"
+    ],
+    "documentType": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "contactsDocumentNumber": [
+      "2135488099312X",
+      "110101199003076211",
+      "320311197908154512",
+      "440101198402123456",
+      "330106199912120019",
+      "510105198608123456",
+      "DocumentNumber_One",
+      "DocumentNumber_Two"
+    ],
+    "trainNumber": [
+      "G1237",
+      "D4567",
+      "Z8901",
+      "T1122",
+      "K3344",
+      "G5566"
+    ],
+    "coachNumber": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "seatClass": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "seatNumber": [
+      "1A",
+      "2B",
+      "3C",
+      "4D",
+      "5E",
+      "6F"
+    ],
+    "from": [
+      "station-bjn-001",
+      "station-shh-002",
+      "station-njn-003",
+      "station-hzd-004",
+      "station-gzn-005",
+      "station-szb-006",
+      "shanghai",
+      "shanghaihongqiao",
+      "taiyuan",
+      "beijing",
+      "nanjing",
+      "shijiazhuang",
+      "xuzhou",
+      "jinan",
+      "hangzhou",
+      "jiaxingnan",
+      "zhenjiang",
+      "wuxi",
+      "suzhou"
+    ],
+    "to": [
+      "station-bjn-001",
+      "station-shh-002",
+      "station-njn-003",
+      "station-hzd-004",
+      "station-gzn-005",
+      "station-szb-006",
+      "shanghai",
+      "shanghaihongqiao",
+      "taiyuan",
+      "beijing",
+      "nanjing",
+      "shijiazhuang",
+      "xuzhou",
+      "jinan",
+      "hangzhou",
+      "jiaxingnan",
+      "zhenjiang",
+      "wuxi",
+      "suzhou"
+    ],
+    "status": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "price": [
+      "10.00",
+      "25.50",
+      "50.00",
+      "75.25",
+      "100.00",
+      "150.00"
+    ]
+  },
+  "POST /api/v1/orderservice/order": {
+    "id": [
+      "5ad7750b-a68b-49c0-a8c0-32776b067703",
+      "5ad6650b-a68b-49c0-a8c0-32776b067704",
+      "f8e2dc60-bd59-4af9-bf15-507f3b6572d8",
+      "0a9d4d2c-1e2f-4d5a-8c70-4a3f0f8e1001",
+      "0a9d4d2c-1e2f-4d5a-8c70-4a3f0f8e1002",
+      "0a9d4d2c-1e2f-4d5a-8c70-4a3f0f8e1003",
+      "8177ac5a-61ac-42f4-83f4-bd7b394d0531",
+      "d3c91694-d5b8-424c-9974-e14c89226e49",
+      "8177ac5a-61ac-42f4-83f4-bd7b394d9999",
+      "5ac7750c-a68c-49c0-a8c0-32776c067703",
+      "5ac7750c-a68c-49c0-a8c0-32776c067704",
+      "5ac7750c-a68c-49c0-a8c0-32776c067705",
+      "5ad7750b-a68b-49c0-a8c0-32776b067701",
+      "5ad6650b-a68b-49c0-a8c0-32776b067703",
+      "5f50d821-5f22-44f6-b2de-5e79d4b29c68",
+      "f8e2dc60-bd59-4af9-bf15-507f3b6572d7",
+      "e9cb042e-54d3-4b56-b5fa-67ff1c1c992b"
+    ],
+    "boughtDate": [
+      "2023-12-25T10:30:45Z",
+      "2023-12-26T08:15:00Z",
+      "2024-01-02T12:00:00Z",
+      "2024-01-03T18:45:30Z",
+      "2024-02-10T06:00:00Z",
+      "2024-03-15T20:15:00Z"
+    ],
+    "travelDate": [
+      "2023-12-25T10:30:45Z",
+      "2023-12-26T08:15:00Z",
+      "2024-01-02T12:00:00Z",
+      "2024-01-03T18:45:30Z",
+      "2024-02-10T06:00:00Z",
+      "2024-03-15T20:15:00Z"
+    ],
+    "travelTime": [
+      "2023-12-25T10:30:45Z",
+      "2023-12-26T08:15:00Z",
+      "2024-01-02T12:00:00Z",
+      "2024-01-03T18:45:30Z",
+      "2024-02-10T06:00:00Z",
+      "2024-03-15T20:15:00Z"
+    ],
+    "accountId": [
+      "4d2a46c7-71cb-4cf1-b5bb-b68406d9da6f",
+      "4d2a46c7-71cb-4cf1-b5bb-b68406d90000",
+      "11111111-2222-3333-4444-555555555555",
+      "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee",
+      "123e4567-e89b-12d3-a456-426614174000",
+      "123e4567-e89b-12d3-a456-426614174001",
+      "4d2a46c7-71cb-4cf1-b5bb-b68406d9da61"
+    ],
+    "contactsName": [
+      "Zhang San",
+      "Li Si",
+      "Wang Wu",
+      "Zhao Liu",
+      "Chen Qi",
+      "Sun Ba",
+      "Contacts_One",
+      "Contacts_Two"
+    ],
+    "documentType": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "contactsDocumentNumber": [
+      "2135488099312X",
+      "110101199003076211",
+      "320311197908154512",
+      "440101198402123456",
+      "330106199912120019",
+      "510105198608123456",
+      "DocumentNumber_One",
+      "DocumentNumber_Two"
+    ],
+    "trainNumber": [
+      "G1237",
+      "D4567",
+      "Z8901",
+      "T1122",
+      "K3344",
+      "G5566"
+    ],
+    "coachNumber": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "seatClass": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "seatNumber": [
+      "1A",
+      "2B",
+      "3C",
+      "4D",
+      "5E",
+      "6F"
+    ],
+    "from": [
+      "station-bjn-001",
+      "station-shh-002",
+      "station-njn-003",
+      "station-hzd-004",
+      "station-gzn-005",
+      "station-szb-006",
+      "shanghai",
+      "shanghaihongqiao",
+      "taiyuan",
+      "beijing",
+      "nanjing",
+      "shijiazhuang",
+      "xuzhou",
+      "jinan",
+      "hangzhou",
+      "jiaxingnan",
+      "zhenjiang",
+      "wuxi",
+      "suzhou"
+    ],
+    "to": [
+      "station-bjn-001",
+      "station-shh-002",
+      "station-njn-003",
+      "station-hzd-004",
+      "station-gzn-005",
+      "station-szb-006",
+      "shanghai",
+      "shanghaihongqiao",
+      "taiyuan",
+      "beijing",
+      "nanjing",
+      "shijiazhuang",
+      "xuzhou",
+      "jinan",
+      "hangzhou",
+      "jiaxingnan",
+      "zhenjiang",
+      "wuxi",
+      "suzhou"
+    ],
+    "status": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "price": [
+      "10.00",
+      "25.50",
+      "50.00",
+      "75.25",
+      "100.00",
+      "150.00"
+    ]
+  },
+  "PUT /api/v1/orderservice/order/admin": {
+    "id": [
+      "5ad7750b-a68b-49c0-a8c0-32776b067703",
+      "5ad6650b-a68b-49c0-a8c0-32776b067704",
+      "f8e2dc60-bd59-4af9-bf15-507f3b6572d8",
+      "0a9d4d2c-1e2f-4d5a-8c70-4a3f0f8e1001",
+      "0a9d4d2c-1e2f-4d5a-8c70-4a3f0f8e1002",
+      "0a9d4d2c-1e2f-4d5a-8c70-4a3f0f8e1003",
+      "8177ac5a-61ac-42f4-83f4-bd7b394d0531",
+      "d3c91694-d5b8-424c-9974-e14c89226e49",
+      "8177ac5a-61ac-42f4-83f4-bd7b394d9999",
+      "5ac7750c-a68c-49c0-a8c0-32776c067703",
+      "5ac7750c-a68c-49c0-a8c0-32776c067704",
+      "5ac7750c-a68c-49c0-a8c0-32776c067705",
+      "5ad7750b-a68b-49c0-a8c0-32776b067701",
+      "5ad6650b-a68b-49c0-a8c0-32776b067703",
+      "5f50d821-5f22-44f6-b2de-5e79d4b29c68",
+      "f8e2dc60-bd59-4af9-bf15-507f3b6572d7",
+      "e9cb042e-54d3-4b56-b5fa-67ff1c1c992b"
+    ],
+    "boughtDate": [
+      "2023-12-25T10:30:45Z",
+      "2023-12-26T08:15:00Z",
+      "2024-01-02T12:00:00Z",
+      "2024-01-03T18:45:30Z",
+      "2024-02-10T06:00:00Z",
+      "2024-03-15T20:15:00Z"
+    ],
+    "travelDate": [
+      "2023-12-25T10:30:45Z",
+      "2023-12-26T08:15:00Z",
+      "2024-01-02T12:00:00Z",
+      "2024-01-03T18:45:30Z",
+      "2024-02-10T06:00:00Z",
+      "2024-03-15T20:15:00Z"
+    ],
+    "travelTime": [
+      "2023-12-25T10:30:45Z",
+      "2023-12-26T08:15:00Z",
+      "2024-01-02T12:00:00Z",
+      "2024-01-03T18:45:30Z",
+      "2024-02-10T06:00:00Z",
+      "2024-03-15T20:15:00Z"
+    ],
+    "accountId": [
+      "4d2a46c7-71cb-4cf1-b5bb-b68406d9da6f",
+      "4d2a46c7-71cb-4cf1-b5bb-b68406d90000",
+      "11111111-2222-3333-4444-555555555555",
+      "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee",
+      "123e4567-e89b-12d3-a456-426614174000",
+      "123e4567-e89b-12d3-a456-426614174001",
+      "4d2a46c7-71cb-4cf1-b5bb-b68406d9da61"
+    ],
+    "contactsName": [
+      "Zhang San",
+      "Li Si",
+      "Wang Wu",
+      "Zhao Liu",
+      "Chen Qi",
+      "Sun Ba",
+      "Contacts_One",
+      "Contacts_Two"
+    ],
+    "documentType": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "contactsDocumentNumber": [
+      "2135488099312X",
+      "110101199003076211",
+      "320311197908154512",
+      "440101198402123456",
+      "330106199912120019",
+      "510105198608123456",
+      "DocumentNumber_One",
+      "DocumentNumber_Two"
+    ],
+    "trainNumber": [
+      "G1237",
+      "D4567",
+      "Z8901",
+      "T1122",
+      "K3344",
+      "G5566"
+    ],
+    "coachNumber": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "seatClass": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "seatNumber": [
+      "1A",
+      "2B",
+      "3C",
+      "4D",
+      "5E",
+      "6F"
+    ],
+    "from": [
+      "station-bjn-001",
+      "station-shh-002",
+      "station-njn-003",
+      "station-hzd-004",
+      "station-gzn-005",
+      "station-szb-006",
+      "shanghai",
+      "shanghaihongqiao",
+      "taiyuan",
+      "beijing",
+      "nanjing",
+      "shijiazhuang",
+      "xuzhou",
+      "jinan",
+      "hangzhou",
+      "jiaxingnan",
+      "zhenjiang",
+      "wuxi",
+      "suzhou"
+    ],
+    "to": [
+      "station-bjn-001",
+      "station-shh-002",
+      "station-njn-003",
+      "station-hzd-004",
+      "station-gzn-005",
+      "station-szb-006",
+      "shanghai",
+      "shanghaihongqiao",
+      "taiyuan",
+      "beijing",
+      "nanjing",
+      "shijiazhuang",
+      "xuzhou",
+      "jinan",
+      "hangzhou",
+      "jiaxingnan",
+      "zhenjiang",
+      "wuxi",
+      "suzhou"
+    ],
+    "status": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "price": [
+      "10.00",
+      "25.50",
+      "50.00",
+      "75.25",
+      "100.00",
+      "150.00"
+    ]
+  },
+  "POST /api/v1/orderservice/order/admin": {
+    "id": [
+      "5ad7750b-a68b-49c0-a8c0-32776b067703",
+      "5ad6650b-a68b-49c0-a8c0-32776b067704",
+      "f8e2dc60-bd59-4af9-bf15-507f3b6572d8",
+      "0a9d4d2c-1e2f-4d5a-8c70-4a3f0f8e1001",
+      "0a9d4d2c-1e2f-4d5a-8c70-4a3f0f8e1002",
+      "0a9d4d2c-1e2f-4d5a-8c70-4a3f0f8e1003",
+      "8177ac5a-61ac-42f4-83f4-bd7b394d0531",
+      "d3c91694-d5b8-424c-9974-e14c89226e49",
+      "8177ac5a-61ac-42f4-83f4-bd7b394d9999",
+      "5ac7750c-a68c-49c0-a8c0-32776c067703",
+      "5ac7750c-a68c-49c0-a8c0-32776c067704",
+      "5ac7750c-a68c-49c0-a8c0-32776c067705",
+      "5ad7750b-a68b-49c0-a8c0-32776b067701",
+      "5ad6650b-a68b-49c0-a8c0-32776b067703",
+      "5f50d821-5f22-44f6-b2de-5e79d4b29c68",
+      "f8e2dc60-bd59-4af9-bf15-507f3b6572d7",
+      "e9cb042e-54d3-4b56-b5fa-67ff1c1c992b"
+    ],
+    "boughtDate": [
+      "2023-12-25T10:30:45Z",
+      "2023-12-26T08:15:00Z",
+      "2024-01-02T12:00:00Z",
+      "2024-01-03T18:45:30Z",
+      "2024-02-10T06:00:00Z",
+      "2024-03-15T20:15:00Z"
+    ],
+    "travelDate": [
+      "2023-12-25T10:30:45Z",
+      "2023-12-26T08:15:00Z",
+      "2024-01-02T12:00:00Z",
+      "2024-01-03T18:45:30Z",
+      "2024-02-10T06:00:00Z",
+      "2024-03-15T20:15:00Z"
+    ],
+    "travelTime": [
+      "2023-12-25T10:30:45Z",
+      "2023-12-26T08:15:00Z",
+      "2024-01-02T12:00:00Z",
+      "2024-01-03T18:45:30Z",
+      "2024-02-10T06:00:00Z",
+      "2024-03-15T20:15:00Z"
+    ],
+    "accountId": [
+      "4d2a46c7-71cb-4cf1-b5bb-b68406d9da6f",
+      "4d2a46c7-71cb-4cf1-b5bb-b68406d90000",
+      "11111111-2222-3333-4444-555555555555",
+      "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee",
+      "123e4567-e89b-12d3-a456-426614174000",
+      "123e4567-e89b-12d3-a456-426614174001",
+      "4d2a46c7-71cb-4cf1-b5bb-b68406d9da61"
+    ],
+    "contactsName": [
+      "Zhang San",
+      "Li Si",
+      "Wang Wu",
+      "Zhao Liu",
+      "Chen Qi",
+      "Sun Ba",
+      "Contacts_One",
+      "Contacts_Two"
+    ],
+    "documentType": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "contactsDocumentNumber": [
+      "2135488099312X",
+      "110101199003076211",
+      "320311197908154512",
+      "440101198402123456",
+      "330106199912120019",
+      "510105198608123456",
+      "DocumentNumber_One",
+      "DocumentNumber_Two"
+    ],
+    "trainNumber": [
+      "G1237",
+      "D4567",
+      "Z8901",
+      "T1122",
+      "K3344",
+      "G5566"
+    ],
+    "coachNumber": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "seatClass": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "seatNumber": [
+      "1A",
+      "2B",
+      "3C",
+      "4D",
+      "5E",
+      "6F"
+    ],
+    "from": [
+      "station-bjn-001",
+      "station-shh-002",
+      "station-njn-003",
+      "station-hzd-004",
+      "station-gzn-005",
+      "station-szb-006",
+      "shanghai",
+      "shanghaihongqiao",
+      "taiyuan",
+      "beijing",
+      "nanjing",
+      "shijiazhuang",
+      "xuzhou",
+      "jinan",
+      "hangzhou",
+      "jiaxingnan",
+      "zhenjiang",
+      "wuxi",
+      "suzhou"
+    ],
+    "to": [
+      "station-bjn-001",
+      "station-shh-002",
+      "station-njn-003",
+      "station-hzd-004",
+      "station-gzn-005",
+      "station-szb-006",
+      "shanghai",
+      "shanghaihongqiao",
+      "taiyuan",
+      "beijing",
+      "nanjing",
+      "shijiazhuang",
+      "xuzhou",
+      "jinan",
+      "hangzhou",
+      "jiaxingnan",
+      "zhenjiang",
+      "wuxi",
+      "suzhou"
+    ],
+    "status": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "price": [
+      "10.00",
+      "25.50",
+      "50.00",
+      "75.25",
+      "100.00",
+      "150.00"
+    ]
+  },
+  "POST /api/v1/orderservice/order/tickets": {
+    "travelDate": [
+      "2023-12-25T10:30:45Z",
+      "2023-12-26T08:15:00Z",
+      "2024-01-02T12:00:00Z",
+      "2024-01-03T18:45:30Z",
+      "2024-02-10T06:00:00Z",
+      "2024-03-15T20:15:00Z"
+    ],
+    "trainNumber": [
+      "G1237",
+      "D4567",
+      "Z8901",
+      "T1122",
+      "K3344",
+      "G5566"
+    ],
+    "startStation": [
+      "station-bjn-001",
+      "station-shh-002",
+      "station-njn-003",
+      "station-hzd-004",
+      "station-gzn-005",
+      "station-szb-006",
+      "shanghai",
+      "shanghaihongqiao",
+      "taiyuan",
+      "beijing",
+      "nanjing",
+      "shijiazhuang",
+      "xuzhou",
+      "jinan",
+      "hangzhou",
+      "jiaxingnan",
+      "zhenjiang",
+      "wuxi",
+      "suzhou"
+    ],
+    "destStation": [
+      "station-bjn-001",
+      "station-shh-002",
+      "station-njn-003",
+      "station-hzd-004",
+      "station-gzn-005",
+      "station-szb-006",
+      "shanghai",
+      "shanghaihongqiao",
+      "taiyuan",
+      "beijing",
+      "nanjing",
+      "shijiazhuang",
+      "xuzhou",
+      "jinan",
+      "hangzhou",
+      "jiaxingnan",
+      "zhenjiang",
+      "wuxi",
+      "suzhou"
+    ],
+    "seatType": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "POST /api/v1/orderservice/order/refresh": {
+    "loginId": [
+      "4d2a46c7-71cb-4cf1-b5bb-b68406d9da6f",
+      "4d2a46c7-71cb-4cf1-b5bb-b68406d90000",
+      "11111111-2222-3333-4444-555555555555",
+      "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee",
+      "123e4567-e89b-12d3-a456-426614174000",
+      "123e4567-e89b-12d3-a456-426614174001",
+      "4d2a46c7-71cb-4cf1-b5bb-b68406d9da61"
+    ],
+    "travelDateStart": [
+      "2023-12-25T10:30:45Z",
+      "2023-12-26T08:15:00Z",
+      "2024-01-02T12:00:00Z",
+      "2024-01-03T18:45:30Z",
+      "2024-02-10T06:00:00Z",
+      "2024-03-15T20:15:00Z"
+    ],
+    "travelDateEnd": [
+      "2023-12-25T10:30:45Z",
+      "2023-12-26T08:15:00Z",
+      "2024-01-02T12:00:00Z",
+      "2024-01-03T18:45:30Z",
+      "2024-02-10T06:00:00Z",
+      "2024-03-15T20:15:00Z"
+    ],
+    "boughtDateStart": [
+      "2023-12-25T10:30:45Z",
+      "2023-12-26T08:15:00Z",
+      "2024-01-02T12:00:00Z",
+      "2024-01-03T18:45:30Z",
+      "2024-02-10T06:00:00Z",
+      "2024-03-15T20:15:00Z"
+    ],
+    "boughtDateEnd": [
+      "2023-12-25T10:30:45Z",
+      "2023-12-26T08:15:00Z",
+      "2024-01-02T12:00:00Z",
+      "2024-01-03T18:45:30Z",
+      "2024-02-10T06:00:00Z",
+      "2024-03-15T20:15:00Z"
+    ],
+    "state": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "enableTravelDateQuery": [
+      "true",
+      "false",
+      "true_1",
+      "true_2",
+      "true_3",
+      "true_4"
+    ],
+    "enableBoughtDateQuery": [
+      "true",
+      "false",
+      "true_1",
+      "true_2",
+      "true_3",
+      "true_4"
+    ],
+    "enableStateQuery": [
+      "true",
+      "false",
+      "true_1",
+      "true_2",
+      "true_3",
+      "true_4"
+    ]
+  },
+  "POST /api/v1/orderservice/order/query": {
+    "loginId": [
+      "4d2a46c7-71cb-4cf1-b5bb-b68406d9da6f",
+      "4d2a46c7-71cb-4cf1-b5bb-b68406d90000",
+      "11111111-2222-3333-4444-555555555555",
+      "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee",
+      "123e4567-e89b-12d3-a456-426614174000",
+      "123e4567-e89b-12d3-a456-426614174001",
+      "4d2a46c7-71cb-4cf1-b5bb-b68406d9da61"
+    ],
+    "travelDateStart": [
+      "2023-12-25T10:30:45Z",
+      "2023-12-26T08:15:00Z",
+      "2024-01-02T12:00:00Z",
+      "2024-01-03T18:45:30Z",
+      "2024-02-10T06:00:00Z",
+      "2024-03-15T20:15:00Z"
+    ],
+    "travelDateEnd": [
+      "2023-12-25T10:30:45Z",
+      "2023-12-26T08:15:00Z",
+      "2024-01-02T12:00:00Z",
+      "2024-01-03T18:45:30Z",
+      "2024-02-10T06:00:00Z",
+      "2024-03-15T20:15:00Z"
+    ],
+    "boughtDateStart": [
+      "2023-12-25T10:30:45Z",
+      "2023-12-26T08:15:00Z",
+      "2024-01-02T12:00:00Z",
+      "2024-01-03T18:45:30Z",
+      "2024-02-10T06:00:00Z",
+      "2024-03-15T20:15:00Z"
+    ],
+    "boughtDateEnd": [
+      "2023-12-25T10:30:45Z",
+      "2023-12-26T08:15:00Z",
+      "2024-01-02T12:00:00Z",
+      "2024-01-03T18:45:30Z",
+      "2024-02-10T06:00:00Z",
+      "2024-03-15T20:15:00Z"
+    ],
+    "state": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "enableTravelDateQuery": [
+      "true",
+      "false",
+      "true_1",
+      "true_2",
+      "true_3",
+      "true_4"
+    ],
+    "enableBoughtDateQuery": [
+      "true",
+      "false",
+      "true_1",
+      "true_2",
+      "true_3",
+      "true_4"
+    ],
+    "enableStateQuery": [
+      "true",
+      "false",
+      "true_1",
+      "true_2",
+      "true_3",
+      "true_4"
+    ]
+  },
+  "GET /api/v1/orderservice/order/{travelDate}/{trainNumber}": {
+    "travelDate": [
+      "Sat Jul 29 00:00:00 UTC 2017",
+      "Sun Jul 30 00:00:00 UTC 2017",
+      "Tue Aug 01 00:00:00 UTC 2017",
+      "Tue Aug 15 00:00:00 UTC 2017",
+      "Fri Sep 01 00:00:00 UTC 2017",
+      "Fri Sep 15 00:00:00 UTC 2017"
+    ],
+    "trainNumber": [
+      "G1237",
+      "D4567",
+      "Z8901",
+      "T1122",
+      "K3344",
+      "G5566"
+    ]
+  },
+  "GET /api/v1/orderservice/order/{orderId}": {
+    "orderId": [
+      "5ad7750b-a68b-49c0-a8c0-32776b067703",
+      "5ad6650b-a68b-49c0-a8c0-32776b067704",
+      "f8e2dc60-bd59-4af9-bf15-507f3b6572d8",
+      "0a9d4d2c-1e2f-4d5a-8c70-4a3f0f8e1001",
+      "0a9d4d2c-1e2f-4d5a-8c70-4a3f0f8e1002",
+      "0a9d4d2c-1e2f-4d5a-8c70-4a3f0f8e1003",
+      "8177ac5a-61ac-42f4-83f4-bd7b394d0531",
+      "d3c91694-d5b8-424c-9974-e14c89226e49",
+      "8177ac5a-61ac-42f4-83f4-bd7b394d9999",
+      "5ac7750c-a68c-49c0-a8c0-32776c067703",
+      "5ac7750c-a68c-49c0-a8c0-32776c067704",
+      "5ac7750c-a68c-49c0-a8c0-32776c067705",
+      "5ad7750b-a68b-49c0-a8c0-32776b067701",
+      "5ad6650b-a68b-49c0-a8c0-32776b067703",
+      "5f50d821-5f22-44f6-b2de-5e79d4b29c68",
+      "f8e2dc60-bd59-4af9-bf15-507f3b6572d7",
+      "e9cb042e-54d3-4b56-b5fa-67ff1c1c992b"
+    ]
+  },
+  "DELETE /api/v1/orderservice/order/{orderId}": {
+    "orderId": [
+      "5ad7750b-a68b-49c0-a8c0-32776b067703",
+      "5ad6650b-a68b-49c0-a8c0-32776b067704",
+      "f8e2dc60-bd59-4af9-bf15-507f3b6572d8",
+      "0a9d4d2c-1e2f-4d5a-8c70-4a3f0f8e1001",
+      "0a9d4d2c-1e2f-4d5a-8c70-4a3f0f8e1002",
+      "0a9d4d2c-1e2f-4d5a-8c70-4a3f0f8e1003",
+      "8177ac5a-61ac-42f4-83f4-bd7b394d0531",
+      "d3c91694-d5b8-424c-9974-e14c89226e49",
+      "8177ac5a-61ac-42f4-83f4-bd7b394d9999",
+      "5ac7750c-a68c-49c0-a8c0-32776c067703",
+      "5ac7750c-a68c-49c0-a8c0-32776c067704",
+      "5ac7750c-a68c-49c0-a8c0-32776c067705",
+      "5ad7750b-a68b-49c0-a8c0-32776b067701",
+      "5ad6650b-a68b-49c0-a8c0-32776b067703",
+      "5f50d821-5f22-44f6-b2de-5e79d4b29c68",
+      "f8e2dc60-bd59-4af9-bf15-507f3b6572d7",
+      "e9cb042e-54d3-4b56-b5fa-67ff1c1c992b"
+    ]
+  },
+  "GET /api/v1/orderservice/order/status/{orderId}/{status}": {
+    "orderId": [
+      "5ad7750b-a68b-49c0-a8c0-32776b067703",
+      "5ad6650b-a68b-49c0-a8c0-32776b067704",
+      "f8e2dc60-bd59-4af9-bf15-507f3b6572d8",
+      "0a9d4d2c-1e2f-4d5a-8c70-4a3f0f8e1001",
+      "0a9d4d2c-1e2f-4d5a-8c70-4a3f0f8e1002",
+      "0a9d4d2c-1e2f-4d5a-8c70-4a3f0f8e1003",
+      "8177ac5a-61ac-42f4-83f4-bd7b394d0531",
+      "d3c91694-d5b8-424c-9974-e14c89226e49",
+      "8177ac5a-61ac-42f4-83f4-bd7b394d9999",
+      "5ac7750c-a68c-49c0-a8c0-32776c067703",
+      "5ac7750c-a68c-49c0-a8c0-32776c067704",
+      "5ac7750c-a68c-49c0-a8c0-32776c067705",
+      "5ad7750b-a68b-49c0-a8c0-32776b067701",
+      "5ad6650b-a68b-49c0-a8c0-32776b067703",
+      "5f50d821-5f22-44f6-b2de-5e79d4b29c68",
+      "f8e2dc60-bd59-4af9-bf15-507f3b6572d7",
+      "e9cb042e-54d3-4b56-b5fa-67ff1c1c992b"
+    ],
+    "status": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "GET /api/v1/orderservice/order/security/{checkDate}/{accountId}": {
+    "checkDate": [
+      "Sat Jul 29 00:00:00 UTC 2017",
+      "Sun Jul 30 00:00:00 UTC 2017",
+      "Tue Aug 01 00:00:00 UTC 2017",
+      "Tue Aug 15 00:00:00 UTC 2017",
+      "Fri Sep 01 00:00:00 UTC 2017",
+      "Fri Sep 15 00:00:00 UTC 2017"
+    ],
+    "accountId": [
+      "4d2a46c7-71cb-4cf1-b5bb-b68406d9da6f",
+      "4d2a46c7-71cb-4cf1-b5bb-b68406d90000",
+      "11111111-2222-3333-4444-555555555555",
+      "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee",
+      "123e4567-e89b-12d3-a456-426614174000",
+      "123e4567-e89b-12d3-a456-426614174001",
+      "4d2a46c7-71cb-4cf1-b5bb-b68406d9da61"
+    ]
+  },
+  "GET /api/v1/orderservice/order/price/{orderId}": {
+    "orderId": [
+      "5ad7750b-a68b-49c0-a8c0-32776b067703",
+      "5ad6650b-a68b-49c0-a8c0-32776b067704",
+      "f8e2dc60-bd59-4af9-bf15-507f3b6572d8",
+      "0a9d4d2c-1e2f-4d5a-8c70-4a3f0f8e1001",
+      "0a9d4d2c-1e2f-4d5a-8c70-4a3f0f8e1002",
+      "0a9d4d2c-1e2f-4d5a-8c70-4a3f0f8e1003",
+      "8177ac5a-61ac-42f4-83f4-bd7b394d0531",
+      "d3c91694-d5b8-424c-9974-e14c89226e49",
+      "8177ac5a-61ac-42f4-83f4-bd7b394d9999",
+      "5ac7750c-a68c-49c0-a8c0-32776c067703",
+      "5ac7750c-a68c-49c0-a8c0-32776c067704",
+      "5ac7750c-a68c-49c0-a8c0-32776c067705",
+      "5ad7750b-a68b-49c0-a8c0-32776b067701",
+      "5ad6650b-a68b-49c0-a8c0-32776b067703",
+      "5f50d821-5f22-44f6-b2de-5e79d4b29c68",
+      "f8e2dc60-bd59-4af9-bf15-507f3b6572d7",
+      "e9cb042e-54d3-4b56-b5fa-67ff1c1c992b"
+    ]
+  },
+  "GET /api/v1/orderservice/order/orderPay/{orderId}": {
+    "orderId": [
+      "5ad7750b-a68b-49c0-a8c0-32776b067703",
+      "5ad6650b-a68b-49c0-a8c0-32776b067704",
+      "f8e2dc60-bd59-4af9-bf15-507f3b6572d8",
+      "0a9d4d2c-1e2f-4d5a-8c70-4a3f0f8e1001",
+      "0a9d4d2c-1e2f-4d5a-8c70-4a3f0f8e1002",
+      "0a9d4d2c-1e2f-4d5a-8c70-4a3f0f8e1003",
+      "8177ac5a-61ac-42f4-83f4-bd7b394d0531",
+      "d3c91694-d5b8-424c-9974-e14c89226e49",
+      "8177ac5a-61ac-42f4-83f4-bd7b394d9999",
+      "5ac7750c-a68c-49c0-a8c0-32776c067703",
+      "5ac7750c-a68c-49c0-a8c0-32776c067704",
+      "5ac7750c-a68c-49c0-a8c0-32776c067705",
+      "5ad7750b-a68b-49c0-a8c0-32776b067701",
+      "5ad6650b-a68b-49c0-a8c0-32776b067703",
+      "5f50d821-5f22-44f6-b2de-5e79d4b29c68",
+      "f8e2dc60-bd59-4af9-bf15-507f3b6572d7",
+      "e9cb042e-54d3-4b56-b5fa-67ff1c1c992b"
+    ]
+  }
+}

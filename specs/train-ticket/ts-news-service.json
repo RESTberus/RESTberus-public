@@ -1,0 +1,63 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "ts-news-service",
+    "version": "v1"
+  },
+  "paths": {
+    "/": {
+      "get": {
+        "operationId": "getNews",
+        "tags": [
+          "news-service"
+        ],
+        "summary": "Get all news items",
+        "description": "Returns a list of all news items. This is a simple Go service that returns static news data.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/News"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "News": {
+        "type": "object",
+        "description": "A news item containing a title and content",
+        "properties": {
+          "Title": {
+            "type": "string",
+            "description": "The title of the news item",
+            "example": "News Service Complete"
+          },
+          "Content": {
+            "type": "string",
+            "description": "The content/body of the news item",
+            "example": "Congratulations: Your News Service Complete"
+          }
+        },
+        "required": [
+          "Title",
+          "Content"
+        ]
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "http://localhost/"
+    }
+  ]
+}

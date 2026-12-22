@@ -1,0 +1,13 @@
+{
+  "api": {
+    "service_name": "api-gateway",
+    "port": 8080,
+    "base_path": "/",
+    "readiness_path": "/actuator/health"
+  },
+  "jaccard": {
+    "enabled": true,
+    "similarity": 0.7
+  },
+  "enable_tracing": true
+}

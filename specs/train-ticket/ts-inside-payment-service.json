@@ -1,0 +1,429 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Ts Inside Payment Service",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/v1/inside_pay_service/inside_payment": {
+      "post": {
+        "tags": [
+          "inside-payment-controller"
+        ],
+        "summary": "Process payment for an order",
+        "operationId": "pay",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PaymentInfo"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseNull"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/inside_pay_service/inside_payment/difference": {
+      "post": {
+        "tags": [
+          "inside-payment-controller"
+        ],
+        "summary": "Pay price difference for an order",
+        "operationId": "payDifference",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PaymentInfo"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseNull"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/inside_pay_service/inside_payment/account": {
+      "get": {
+        "tags": [
+          "inside-payment-controller"
+        ],
+        "summary": "Query all account balances",
+        "operationId": "queryAccount",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseBalanceList"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "inside-payment-controller"
+        ],
+        "summary": "Create a new payment account",
+        "operationId": "createAccount",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AccountInfo"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseNull"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/inside_pay_service/welcome": {
+      "get": {
+        "tags": [
+          "inside-payment-controller"
+        ],
+        "summary": "Welcome endpoint",
+        "operationId": "home",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string",
+                  "example": "Welcome to [ InsidePayment Service ] !"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/inside_pay_service/inside_payment/{userId}/{money}": {
+      "get": {
+        "tags": [
+          "inside-payment-controller"
+        ],
+        "summary": "Add money to user account",
+        "operationId": "addMoney",
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "description": "User ID",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "money",
+            "in": "path",
+            "description": "Amount to add",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseNull"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/inside_pay_service/inside_payment/payment": {
+      "get": {
+        "tags": [
+          "inside-payment-controller"
+        ],
+        "summary": "Query all payments",
+        "operationId": "queryPayment",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponsePaymentList"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/inside_pay_service/inside_payment/money": {
+      "get": {
+        "tags": [
+          "inside-payment-controller"
+        ],
+        "summary": "Query all money records",
+        "operationId": "queryAddMoney",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseNull"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/inside_pay_service/inside_payment/drawback/{userId}/{money}": {
+      "get": {
+        "tags": [
+          "inside-payment-controller"
+        ],
+        "summary": "Draw back money from user account",
+        "operationId": "drawBack",
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "description": "User ID",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "money",
+            "in": "path",
+            "description": "Amount to draw back",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseNull"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "PaymentInfo": {
+        "type": "object",
+        "description": "Payment information for processing a payment",
+        "properties": {
+          "userId": {
+            "type": "string",
+            "description": "User ID making the payment"
+          },
+          "orderId": {
+            "type": "string",
+            "description": "Order ID to pay for"
+          },
+          "tripId": {
+            "type": "string",
+            "description": "Trip ID associated with the order"
+          },
+          "price": {
+            "type": "string",
+            "description": "Payment amount"
+          }
+        }
+      },
+      "AccountInfo": {
+        "type": "object",
+        "description": "Account information for creating a payment account",
+        "properties": {
+          "userId": {
+            "type": "string",
+            "description": "User ID for the account"
+          },
+          "money": {
+            "type": "string",
+            "description": "Initial account balance"
+          }
+        }
+      },
+      "Payment": {
+        "type": "object",
+        "description": "Payment record",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique payment ID"
+          },
+          "orderId": {
+            "type": "string",
+            "description": "Associated order ID"
+          },
+          "userId": {
+            "type": "string",
+            "description": "User ID who made the payment"
+          },
+          "price": {
+            "type": "string",
+            "description": "Payment amount"
+          },
+          "type": {
+            "$ref": "#/components/schemas/PaymentType"
+          }
+        }
+      },
+      "PaymentType": {
+        "type": "string",
+        "description": "Type of payment",
+        "enum": [
+          "P",
+          "D",
+          "O",
+          "E"
+        ],
+        "x-enum-descriptions": {
+          "P": "Payment - standard internal payment",
+          "D": "Difference - payment for price difference",
+          "O": "Outside Payment - external payment service",
+          "E": "Difference & Outside Payment - difference paid via external service"
+        }
+      },
+      "Balance": {
+        "type": "object",
+        "description": "User account balance",
+        "properties": {
+          "userId": {
+            "type": "string",
+            "description": "User ID"
+          },
+          "balance": {
+            "type": "string",
+            "description": "Current account balance"
+          }
+        }
+      },
+      "ResponseNull": {
+        "type": "object",
+        "description": "Standard response wrapper with no data",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "description": "Response status code (1 for success, 0 for failure)"
+          },
+          "msg": {
+            "type": "string",
+            "description": "Response message"
+          },
+          "data": {
+            "description": "Response data (null for this response type)",
+            "nullable": true
+          }
+        }
+      },
+      "ResponsePaymentList": {
+        "type": "object",
+        "description": "Standard response wrapper with list of payments",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "description": "Response status code (1 for success, 0 for failure)"
+          },
+          "msg": {
+            "type": "string",
+            "description": "Response message"
+          },
+          "data": {
+            "type": "array",
+            "description": "List of payment records",
+            "nullable": true,
+            "items": {
+              "$ref": "#/components/schemas/Payment"
+            }
+          }
+        }
+      },
+      "ResponseBalanceList": {
+        "type": "object",
+        "description": "Standard response wrapper with list of balances",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "description": "Response status code (1 for success, 0 for failure)"
+          },
+          "msg": {
+            "type": "string",
+            "description": "Response message"
+          },
+          "data": {
+            "type": "array",
+            "description": "List of account balances",
+            "nullable": true,
+            "items": {
+              "$ref": "#/components/schemas/Balance"
+            }
+          }
+        }
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "http://localhost/"
+    }
+  ]
+}

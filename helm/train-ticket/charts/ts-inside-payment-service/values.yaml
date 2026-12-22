@@ -1,0 +1,34 @@
+# Chart for ts-inside-payment-service (with recursive dependencies)
+global:
+  imageRegistry: ghcr.io/restberus
+  imageTag: main
+  imagePullPolicy: IfNotPresent
+  coverageProvider: jacoco
+  storageClass: standard
+  sharedMongo: true
+services:
+  ts-inside-payment-service:
+    enabled: true
+    port: 18673
+    mongoDb: true
+    replicas: 1
+  ts-order-other-service:
+    enabled: true
+    port: 12032
+    mongoDb: true
+    replicas: 1
+  ts-order-service:
+    enabled: true
+    port: 12031
+    mongoDb: true
+    replicas: 1
+  ts-payment-service:
+    enabled: true
+    port: 19001
+    mongoDb: true
+    replicas: 1
+  ts-station-service:
+    enabled: true
+    port: 12348
+    mongoDb: true
+    replicas: 1

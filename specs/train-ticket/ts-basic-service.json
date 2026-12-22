@@ -1,0 +1,274 @@
+{
+  "openapi": "3.0.0",
+  "servers": [
+    {
+      "url": "http://localhost/"
+    }
+  ],
+  "info": {
+    "title": "Basic Service",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/v1/basicservice/basic/travel": {
+      "post": {
+        "tags": [
+          "basic-controller"
+        ],
+        "operationId": "queryForTravel",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Travel"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseTravelResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/basicservice/welcome": {
+      "get": {
+        "tags": [
+          "basic-controller"
+        ],
+        "operationId": "home",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string",
+                  "example": "Welcome to [ Basic Service ] !"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/basicservice/basic/{stationName}": {
+      "get": {
+        "tags": [
+          "basic-controller"
+        ],
+        "operationId": "queryForStationId",
+        "parameters": [
+          {
+            "name": "stationName",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseString"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ResponseTravelResult": {
+        "type": "object",
+        "description": "Response wrapper containing TravelResult data",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "description": "Status code: 1 for success, 0 for failure"
+          },
+          "msg": {
+            "type": "string",
+            "description": "Response message"
+          },
+          "data": {
+            "$ref": "#/components/schemas/TravelResult"
+          }
+        }
+      },
+      "ResponseString": {
+        "type": "object",
+        "description": "Response wrapper containing String data (station ID)",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "description": "Status code: 1 for success, 0 for failure"
+          },
+          "msg": {
+            "type": "string",
+            "description": "Response message"
+          },
+          "data": {
+            "type": "string",
+            "description": "Station ID"
+          }
+        }
+      },
+      "TravelResult": {
+        "type": "object",
+        "description": "Result of a travel query containing pricing and train information",
+        "properties": {
+          "status": {
+            "type": "boolean",
+            "description": "Whether the travel query was successful"
+          },
+          "percent": {
+            "type": "number",
+            "format": "double",
+            "description": "Availability percentage"
+          },
+          "trainType": {
+            "$ref": "#/components/schemas/TrainType"
+          },
+          "prices": {
+            "type": "object",
+            "description": "Map of seat class to price",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "example": {
+              "economyClass": "95.0",
+              "confortClass": "120.0"
+            }
+          }
+        }
+      },
+      "TrainType": {
+        "type": "object",
+        "description": "Train type with seating capacity and speed information",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Train type identifier"
+          },
+          "economyClass": {
+            "type": "integer",
+            "description": "Number of economy class seats"
+          },
+          "confortClass": {
+            "type": "integer",
+            "description": "Number of comfort class seats"
+          },
+          "averageSpeed": {
+            "type": "integer",
+            "description": "Average speed of the train"
+          }
+        }
+      },
+      "Travel": {
+        "type": "object",
+        "description": "Travel query request containing trip details",
+        "properties": {
+          "trip": {
+            "$ref": "#/components/schemas/Trip"
+          },
+          "startingPlace": {
+            "type": "string",
+            "description": "Name of the starting station"
+          },
+          "endPlace": {
+            "type": "string",
+            "description": "Name of the destination station"
+          },
+          "departureTime": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Departure date and time"
+          }
+        }
+      },
+      "Trip": {
+        "required": [
+          "endTime",
+          "startingStationId",
+          "startingTime",
+          "terminalStationId",
+          "trainTypeId"
+        ],
+        "type": "object",
+        "description": "Trip information including route and schedule",
+        "properties": {
+          "tripId": {
+            "$ref": "#/components/schemas/TripId"
+          },
+          "trainTypeId": {
+            "type": "string",
+            "description": "Identifier for the train type"
+          },
+          "routeId": {
+            "type": "string",
+            "description": "Identifier for the route"
+          },
+          "startingStationId": {
+            "type": "string",
+            "description": "ID of the starting station"
+          },
+          "stationsId": {
+            "type": "string",
+            "description": "Comma-separated list of intermediate station IDs"
+          },
+          "terminalStationId": {
+            "type": "string",
+            "description": "ID of the terminal station"
+          },
+          "startingTime": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Scheduled departure time"
+          },
+          "endTime": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Scheduled arrival time"
+          }
+        }
+      },
+      "TripId": {
+        "type": "object",
+        "description": "Unique identifier for a trip combining type and number",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "G",
+              "D",
+              "Z",
+              "T",
+              "K"
+            ],
+            "description": "Train type category (G=High-speed, D=EMU, Z=Direct, T=Express, K=Fast)"
+          },
+          "number": {
+            "type": "string",
+            "description": "Train number within the type category"
+          }
+        }
+      }
+    }
+  }
+}

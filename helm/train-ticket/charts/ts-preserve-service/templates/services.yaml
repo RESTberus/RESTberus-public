@@ -1,0 +1,5 @@
+{{- range $serviceName, $serviceConfig := .Values.services }}
+{{- if $serviceConfig.enabled }}
+{{- include "restberus.microservice" (dict "root" $ "service" (merge (dict "name" $serviceName) $serviceConfig)) }}
+{{- end }}
+{{- end }}

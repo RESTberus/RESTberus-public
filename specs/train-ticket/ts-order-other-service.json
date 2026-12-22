@@ -1,0 +1,803 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Ts Order Other Service",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/v1/orderOtherService/orderOther": {
+      "get": {
+        "tags": [
+          "order-other-controller"
+        ],
+        "operationId": "findAllOrder",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseOrderArray"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "order-other-controller"
+        ],
+        "operationId": "saveOrderInfo",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Order"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseOrder"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "order-other-controller"
+        ],
+        "operationId": "createNewOrder",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Order"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseOrder"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/orderOtherService/orderOther/admin": {
+      "put": {
+        "tags": [
+          "order-other-controller"
+        ],
+        "operationId": "updateOrder",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Order"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseOrder"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "order-other-controller"
+        ],
+        "operationId": "addcreateNewOrder",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Order"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseOrder"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/orderOtherService/orderOther/tickets": {
+      "post": {
+        "tags": [
+          "order-other-controller"
+        ],
+        "operationId": "getTicketListByDateAndTripId",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Seat"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseLeftTicketInfo"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/orderOtherService/orderOther/refresh": {
+      "post": {
+        "tags": [
+          "order-other-controller"
+        ],
+        "operationId": "queryOrdersForRefresh",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QueryInfo"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseOrderArray"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/orderOtherService/orderOther/query": {
+      "post": {
+        "tags": [
+          "order-other-controller"
+        ],
+        "operationId": "queryOrders",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QueryInfo"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseOrderArray"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/orderOtherService/welcome": {
+      "get": {
+        "tags": [
+          "order-other-controller"
+        ],
+        "operationId": "home",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/orderOtherService/orderOther/{travelDate}/{trainNumber}": {
+      "get": {
+        "tags": [
+          "order-other-controller"
+        ],
+        "operationId": "calculateSoldTicket",
+        "parameters": [
+          {
+            "name": "travelDate",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "trainNumber",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseSoldTicket"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/orderOtherService/orderOther/{orderId}": {
+      "get": {
+        "tags": [
+          "order-other-controller"
+        ],
+        "operationId": "getOrderById",
+        "parameters": [
+          {
+            "name": "orderId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseOrder"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "order-other-controller"
+        ],
+        "operationId": "deleteOrder",
+        "parameters": [
+          {
+            "name": "orderId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseString"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/orderOtherService/orderOther/status/{orderId}/{status}": {
+      "get": {
+        "tags": [
+          "order-other-controller"
+        ],
+        "operationId": "modifyOrder",
+        "parameters": [
+          {
+            "name": "orderId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseOrder"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/orderOtherService/orderOther/security/{checkDate}/{accountId}": {
+      "get": {
+        "tags": [
+          "order-other-controller"
+        ],
+        "operationId": "securityInfoCheck",
+        "parameters": [
+          {
+            "name": "checkDate",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "accountId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseOrderSecurity"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/orderOtherService/orderOther/price/{orderId}": {
+      "get": {
+        "tags": [
+          "order-other-controller"
+        ],
+        "operationId": "getOrderPrice",
+        "parameters": [
+          {
+            "name": "orderId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseString"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/orderOtherService/orderOther/orderPay/{orderId}": {
+      "get": {
+        "tags": [
+          "order-other-controller"
+        ],
+        "operationId": "payOrder",
+        "parameters": [
+          {
+            "name": "orderId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseOrder"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Order": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "boughtDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "travelDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "travelTime": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "accountId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "contactsName": {
+            "type": "string"
+          },
+          "documentType": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "contactsDocumentNumber": {
+            "type": "string"
+          },
+          "trainNumber": {
+            "type": "string"
+          },
+          "coachNumber": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "seatClass": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "seatNumber": {
+            "type": "string"
+          },
+          "from": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "price": {
+            "type": "string"
+          }
+        }
+      },
+      "Seat": {
+        "required": [
+          "destStation",
+          "seatType",
+          "startStation",
+          "trainNumber",
+          "travelDate"
+        ],
+        "type": "object",
+        "properties": {
+          "travelDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "trainNumber": {
+            "type": "string"
+          },
+          "startStation": {
+            "type": "string"
+          },
+          "destStation": {
+            "type": "string"
+          },
+          "seatType": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "QueryInfo": {
+        "type": "object",
+        "properties": {
+          "loginId": {
+            "type": "string"
+          },
+          "travelDateStart": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "travelDateEnd": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "boughtDateStart": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "boughtDateEnd": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "state": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "enableTravelDateQuery": {
+            "type": "boolean"
+          },
+          "enableBoughtDateQuery": {
+            "type": "boolean"
+          },
+          "enableStateQuery": {
+            "type": "boolean"
+          }
+        }
+      },
+      "SoldTicket": {
+        "type": "object",
+        "properties": {
+          "travelDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "trainNumber": {
+            "type": "string"
+          },
+          "noSeat": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "businessSeat": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "firstClassSeat": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "secondClassSeat": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "hardSeat": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "softSeat": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "hardBed": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "softBed": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "highSoftBed": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "OrderSecurity": {
+        "type": "object",
+        "properties": {
+          "orderNumInLastOneHour": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "orderNumOfValidOrder": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "Ticket": {
+        "type": "object",
+        "properties": {
+          "seatNo": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "startStation": {
+            "type": "string"
+          },
+          "destStation": {
+            "type": "string"
+          }
+        }
+      },
+      "LeftTicketInfo": {
+        "type": "object",
+        "properties": {
+          "soldTickets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Ticket"
+            }
+          }
+        }
+      },
+      "ResponseOrder": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "msg": {
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/Order"
+          }
+        }
+      },
+      "ResponseOrderArray": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "msg": {
+            "type": "string"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Order"
+            }
+          }
+        }
+      },
+      "ResponseSoldTicket": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "msg": {
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/SoldTicket"
+          }
+        }
+      },
+      "ResponseOrderSecurity": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "msg": {
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/OrderSecurity"
+          }
+        }
+      },
+      "ResponseLeftTicketInfo": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "msg": {
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/LeftTicketInfo"
+          }
+        }
+      },
+      "ResponseString": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "msg": {
+            "type": "string"
+          },
+          "data": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "http://localhost/"
+    }
+  ]
+}

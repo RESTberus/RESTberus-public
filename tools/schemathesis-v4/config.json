@@ -1,0 +1,4 @@
+{
+  "image": "ghcr.io/restberus/schemathesis-v4:latest",
+  "wrapper": "wrapper.sh"
+}

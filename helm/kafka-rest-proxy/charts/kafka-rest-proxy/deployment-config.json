@@ -1,0 +1,12 @@
+{
+  "api": {
+    "service_name": "kafka-rest-proxy",
+    "port": 8082,
+    "base_path": "/"
+  },
+  "jaccard": {
+    "enabled": true,
+    "similarity": 0.7
+  },
+  "enable_tracing": false
+}

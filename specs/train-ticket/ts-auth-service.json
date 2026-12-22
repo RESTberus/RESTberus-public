@@ -1,0 +1,359 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Ts Auth Service",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/v1/users/login": {
+      "post": {
+        "tags": [
+          "user-controller"
+        ],
+        "summary": "Authenticate user and get JWT token",
+        "operationId": "getToken",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BasicAuthDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseTokenDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth": {
+      "post": {
+        "tags": [
+          "auth-controller"
+        ],
+        "summary": "Create a default auth user (called by ts-user-service during registration)",
+        "operationId": "createDefaultUser",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AuthDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseAuthDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/users": {
+      "get": {
+        "tags": [
+          "user-controller"
+        ],
+        "summary": "Get all users",
+        "operationId": "getAllUser",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/User"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/users/hello": {
+      "get": {
+        "tags": [
+          "user-controller"
+        ],
+        "summary": "Health check endpoint",
+        "operationId": "getHello",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelloResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/hello": {
+      "get": {
+        "tags": [
+          "auth-controller"
+        ],
+        "summary": "Health check endpoint",
+        "operationId": "getHello_1",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelloResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/users/{userId}": {
+      "delete": {
+        "tags": [
+          "user-controller"
+        ],
+        "summary": "Delete a user by ID",
+        "operationId": "deleteUserById",
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseNull"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "BasicAuthDto": {
+        "type": "object",
+        "properties": {
+          "username": {
+            "type": "string",
+            "description": "The username for authentication"
+          },
+          "password": {
+            "type": "string",
+            "description": "The password for authentication"
+          },
+          "verificationCode": {
+            "type": "string",
+            "description": "Optional verification code"
+          }
+        },
+        "required": [
+          "username",
+          "password"
+        ]
+      },
+      "AuthDto": {
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The unique identifier for the user"
+          },
+          "userName": {
+            "type": "string",
+            "description": "The username"
+          },
+          "password": {
+            "type": "string",
+            "description": "The password (minimum 6 characters)"
+          }
+        },
+        "required": [
+          "userId",
+          "userName",
+          "password"
+        ]
+      },
+      "TokenDto": {
+        "type": "object",
+        "description": "Token data returned after successful login",
+        "properties": {
+          "userId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The unique identifier for the user"
+          },
+          "username": {
+            "type": "string",
+            "description": "The username"
+          },
+          "token": {
+            "type": "string",
+            "description": "JWT token for authentication"
+          }
+        },
+        "required": [
+          "userId",
+          "username",
+          "token"
+        ]
+      },
+      "User": {
+        "type": "object",
+        "description": "User entity",
+        "properties": {
+          "userId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The unique identifier for the user"
+          },
+          "username": {
+            "type": "string",
+            "description": "The username"
+          },
+          "password": {
+            "type": "string",
+            "description": "The hashed password"
+          },
+          "roles": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string"
+            },
+            "description": "Set of roles assigned to the user"
+          }
+        },
+        "required": [
+          "userId",
+          "username",
+          "password",
+          "roles"
+        ]
+      },
+      "HelloResponse": {
+        "type": "string",
+        "description": "Simple hello response for health checks",
+        "example": "hello"
+      },
+      "ResponseTokenDto": {
+        "type": "object",
+        "description": "Response wrapper containing token data",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Status code (1=success, 0=error)"
+          },
+          "msg": {
+            "type": "string",
+            "description": "Response message"
+          },
+          "data": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TokenDto"
+              }
+            ],
+            "nullable": true,
+            "description": "Token data on success, null on failure"
+          }
+        },
+        "required": [
+          "status",
+          "msg"
+        ]
+      },
+      "ResponseAuthDto": {
+        "type": "object",
+        "description": "Response wrapper containing auth DTO",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Status code (1=success, 0=error)"
+          },
+          "msg": {
+            "type": "string",
+            "description": "Response message"
+          },
+          "data": {
+            "$ref": "#/components/schemas/AuthDto"
+          }
+        },
+        "required": [
+          "status",
+          "msg",
+          "data"
+        ]
+      },
+      "ResponseNull": {
+        "type": "object",
+        "description": "Response wrapper with null data",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Status code (1=success, 0=error)"
+          },
+          "msg": {
+            "type": "string",
+            "description": "Response message"
+          },
+          "data": {
+            "type": "object",
+            "nullable": true,
+            "description": "Always null for this response type"
+          }
+        },
+        "required": [
+          "status",
+          "msg"
+        ]
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "http://localhost/"
+    }
+  ]
+}

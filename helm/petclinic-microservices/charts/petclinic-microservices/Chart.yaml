@@ -1,0 +1,6 @@
+apiVersion: v2
+appVersion: 4.0.1
+description: Spring PetClinic Microservices benchmark chart for RESTberus
+name: petclinic-microservices
+version: 0.1.0
+type: application

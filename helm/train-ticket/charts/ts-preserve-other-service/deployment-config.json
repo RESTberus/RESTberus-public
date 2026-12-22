@@ -1,0 +1,12 @@
+{
+  "api": {
+    "service_name": "ts-preserve-other-service",
+    "port": 14569,
+    "base_path": "/"
+  },
+  "auth": {
+    "type": "script",
+    "script_path": "auth/auth.py"
+  },
+  "enable_tracing": true
+}

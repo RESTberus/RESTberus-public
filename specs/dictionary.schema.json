@@ -1,0 +1,66 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "API Test Dictionary Schema",
+  "description": "Schema for dictionary files used by REST API testing tools (RESTler, RestTestGen, etc.) to provide parameter values for test case generation.",
+  "type": "object",
+  "additionalProperties": {
+    "type": "object",
+    "title": "Endpoint Parameters",
+    "description": "Dictionary entries for a specific API endpoint (e.g., 'GET /users/{userId}', 'POST /orders')",
+    "additionalProperties": {
+      "type": "array",
+      "title": "Parameter Values",
+        "description": "Array of values for a specific parameter (strings, numbers, or booleans allowed)",
+      "items": {
+        "type": [
+          "string",
+          "number",
+          "boolean"
+        ]
+      },
+        "minItems": 6
+    },
+    "minProperties": 1
+  },
+  "minProperties": 1,
+  "examples": [
+    {
+      "GET /users/{userId}": {
+        "userId": [
+          "user123",
+          "user456",
+          "user789",
+          "user000",
+          "user111",
+          "user222"
+        ],
+        "includeDetails": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          false
+        ]
+      },
+      "POST /orders": {
+        "orderType": [
+          "standard",
+          "express",
+          "overnight",
+          "economy",
+          "priority",
+          "bulk"
+        ],
+        "quantity": [
+          1,
+          5,
+          10,
+          20,
+          50,
+          100
+        ]
+      }
+    }
+  ]
+}

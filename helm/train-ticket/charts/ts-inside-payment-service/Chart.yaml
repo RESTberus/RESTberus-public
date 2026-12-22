@@ -1,0 +1,6 @@
+apiVersion: v2
+appVersion: 0.0.4
+description: Chart for ts-inside-payment-service
+name: ts-inside-payment-service
+type: application
+version: 0.1.0

@@ -1,0 +1,334 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Ts Contacts Service",
+    "version": "1.0.0"
+  },
+  "tags": [
+    {
+      "name": "contacts-controller",
+      "description": "Contacts management operations"
+    }
+  ],
+  "paths": {
+    "/api/v1/contactservice/contacts": {
+      "get": {
+        "tags": [
+          "contacts-controller"
+        ],
+        "operationId": "getAllContacts",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseContactsArray"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "contacts-controller"
+        ],
+        "operationId": "modifyContacts",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Contacts"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseContacts"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "contacts-controller"
+        ],
+        "operationId": "createNewContacts",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Contacts"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseContacts"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/contactservice/contacts/admin": {
+      "post": {
+        "tags": [
+          "contacts-controller"
+        ],
+        "operationId": "createNewContactsAdmin",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Contacts"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseContacts"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/contactservice/contacts/{contactsId}": {
+      "get": {
+        "tags": [
+          "contacts-controller"
+        ],
+        "operationId": "getContactsByContactsId",
+        "parameters": [
+          {
+            "name": "contactsId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseContacts"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "contacts-controller"
+        ],
+        "operationId": "deleteContacts",
+        "parameters": [
+          {
+            "name": "contactsId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseUUID"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/contactservice/contacts/welcome": {
+      "get": {
+        "tags": [
+          "contacts-controller"
+        ],
+        "operationId": "home",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string",
+                  "example": "Welcome to [ Contacts Service ] !"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/contactservice/contacts/account/{accountId}": {
+      "get": {
+        "tags": [
+          "contacts-controller"
+        ],
+        "operationId": "findContactsByAccountId",
+        "parameters": [
+          {
+            "name": "accountId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseContactsArray"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Contacts": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "accountId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "documentType": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Document type: 0=Null, 1=ID Card, 2=Passport, 3=Other",
+            "enum": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "documentNumber": {
+            "type": "string"
+          },
+          "phoneNumber": {
+            "type": "string"
+          }
+        }
+      },
+      "ResponseContacts": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Response status: 0=failure, 1=success"
+          },
+          "msg": {
+            "type": "string"
+          },
+          "data": {
+            "nullable": true,
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Contacts"
+              }
+            ]
+          }
+        }
+      },
+      "ResponseContactsArray": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Response status: 0=failure, 1=success"
+          },
+          "msg": {
+            "type": "string"
+          },
+          "data": {
+            "type": "array",
+            "nullable": true,
+            "items": {
+              "$ref": "#/components/schemas/Contacts"
+            }
+          }
+        }
+      },
+      "ResponseUUID": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Response status: 0=failure, 1=success"
+          },
+          "msg": {
+            "type": "string"
+          },
+          "data": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          }
+        }
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "http://localhost/"
+    }
+  ]
+}

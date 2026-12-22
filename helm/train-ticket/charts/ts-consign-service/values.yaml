@@ -1,0 +1,19 @@
+# Chart for ts-consign-service (with recursive dependencies)
+global:
+  imageRegistry: ghcr.io/restberus
+  imageTag: main
+  imagePullPolicy: IfNotPresent
+  coverageProvider: jacoco
+  storageClass: standard
+  sharedMongo: true
+services:
+  ts-consign-price-service:
+    enabled: true
+    port: 16110
+    mongoDb: true
+    replicas: 1
+  ts-consign-service:
+    enabled: true
+    port: 16111
+    mongoDb: true
+    replicas: 1

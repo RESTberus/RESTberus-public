@@ -1,0 +1,181 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Ts Preserve Other Service",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/v1/preserveotherservice/preserveOther": {
+      "post": {
+        "tags": [
+          "preserve-other-controller"
+        ],
+        "operationId": "preserve",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrderTicketsInfo"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseString"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/preserveotherservice/welcome": {
+      "get": {
+        "tags": [
+          "preserve-other-controller"
+        ],
+        "operationId": "home",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string",
+                  "example": "Welcome to [ PreserveOther Service ] !"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "OrderTicketsInfo": {
+        "type": "object",
+        "properties": {
+          "accountId": {
+            "type": "string",
+            "description": "Account ID of the user placing the order"
+          },
+          "contactsId": {
+            "type": "string",
+            "description": "Contact ID for the ticket holder"
+          },
+          "tripId": {
+            "type": "string",
+            "description": "Trip identifier"
+          },
+          "seatType": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Seat class type: 2=FirstClass, 3=SecondClass"
+          },
+          "date": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Travel date"
+          },
+          "from": {
+            "type": "string",
+            "description": "Departure station name"
+          },
+          "to": {
+            "type": "string",
+            "description": "Arrival station name"
+          },
+          "assurance": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Assurance type: 0=None, 1=TrafficAccidentInsurance"
+          },
+          "foodType": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Food order type: 0=None, 1=TrainFood, 2=StationFood",
+            "default": 0
+          },
+          "stationName": {
+            "type": "string",
+            "description": "Station name for food order (when foodType=2)"
+          },
+          "storeName": {
+            "type": "string",
+            "description": "Store name for food order"
+          },
+          "foodName": {
+            "type": "string",
+            "description": "Name of food item"
+          },
+          "foodPrice": {
+            "type": "number",
+            "format": "double",
+            "description": "Price of food item"
+          },
+          "handleDate": {
+            "type": "string",
+            "description": "Date for consignment handling"
+          },
+          "consigneeName": {
+            "type": "string",
+            "description": "Name of consignment recipient"
+          },
+          "consigneePhone": {
+            "type": "string",
+            "description": "Phone number of consignment recipient"
+          },
+          "consigneeWeight": {
+            "type": "number",
+            "format": "double",
+            "description": "Weight of consignment"
+          },
+          "isWithin": {
+            "type": "boolean",
+            "description": "Whether consignment is within region"
+          }
+        },
+        "required": [
+          "accountId",
+          "contactsId",
+          "tripId",
+          "seatType",
+          "date",
+          "from",
+          "to"
+        ]
+      },
+      "ResponseString": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Response status: 0=failure, 1=success"
+          },
+          "msg": {
+            "type": "string",
+            "description": "Response message"
+          },
+          "data": {
+            "type": "string",
+            "nullable": true,
+            "description": "Response data (success message or null on failure)"
+          }
+        }
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "http://localhost/"
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "ts-voucher-service",
+    "version": "v1",
+    "contact": {
+      "name": "API Support"
+    }
+  },
+  "tags": [
+    {
+      "name": "voucher-service",
+      "description": "Voucher management operations"
+    }
+  ],
+  "paths": {
+    "/getVoucher": {
+      "post": {
+        "operationId": "getVoucher",
+        "tags": [
+          "voucher-service"
+        ],
+        "summary": "Get or create a voucher for an order",
+        "description": "Retrieves an existing voucher for an order, or creates a new one if it doesn't exist",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "orderId": {
+                    "type": "string",
+                    "description": "The order ID"
+                  },
+                  "type": {
+                    "type": "integer",
+                    "description": "Order type: 0 for ordinary trains, 1 for bullet trains and high-speed trains"
+                  }
+                },
+                "required": [
+                  "orderId",
+                  "type"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Voucher retrieved or created successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Voucher"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request - invalid order ID or type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Voucher": {
+        "type": "object",
+        "description": "Voucher entity for order reimbursement",
+        "properties": {
+          "voucher_id": {
+            "type": "integer",
+            "description": "Unique voucher identifier"
+          },
+          "order_id": {
+            "type": "string",
+            "description": "Associated order ID"
+          },
+          "travelDate": {
+            "type": "string",
+            "description": "Travel date"
+          },
+          "contactName": {
+            "type": "string",
+            "description": "Contact name of the passenger"
+          },
+          "train_number": {
+            "type": "string",
+            "description": "Train number"
+          },
+          "seat_number": {
+            "type": "string",
+            "description": "Seat number"
+          },
+          "start_station": {
+            "type": "string",
+            "description": "Starting station"
+          },
+          "dest_station": {
+            "type": "string",
+            "description": "Destination station"
+          },
+          "price": {
+            "type": "number",
+            "format": "float",
+            "description": "Ticket price"
+          }
+        },
+        "required": [
+          "voucher_id",
+          "order_id",
+          "travelDate",
+          "contactName",
+          "train_number",
+          "seat_number",
+          "start_station",
+          "dest_station",
+          "price"
+        ]
+      },
+      "ErrorResponse": {
+        "type": "object",
+        "description": "Error response envelope",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "description": "Error status code"
+          },
+          "msg": {
+            "type": "string",
+            "description": "Error message"
+          },
+          "data": {
+            "nullable": true,
+            "description": "No data in error response",
+            "type": "object"
+          }
+        },
+        "required": [
+          "status",
+          "msg"
+        ]
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "http://localhost/"
+    }
+  ]
+}

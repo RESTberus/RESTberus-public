@@ -1,0 +1,12 @@
+{
+  "api": {
+    "service_name": "ts-food-service",
+    "port": 18856,
+    "base_path": "/"
+  },
+  "auth": {
+    "type": "script",
+    "script_path": "auth/auth.py"
+  },
+  "enable_tracing": true
+}

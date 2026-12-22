@@ -1,0 +1,68 @@
+{
+  "POST /api/v1/users/login": {
+    "username": [
+      "fdse_microservice",
+      "admin",
+      "user1",
+      "alice",
+      "bob",
+      "charlie"
+    ],
+    "password": [
+      "111111",
+      "222222",
+      "333333",
+      "password123",
+      "Train@123",
+      "fdse2026"
+    ],
+    "verificationCode": [
+      "valid verification code",
+      "invalid verification code",
+      "123456",
+      "verificationCode-1",
+      "verificationCode-2",
+      "verificationCode-3"
+    ]
+  },
+  "POST /api/v1/auth": {
+    "userId": [
+      "4d2a46c7-71cb-4cf1-b5bb-b68406d9da6f",
+      "00000000-0000-0000-0000-000000000000",
+      "4d2a46c7-71cb-4cf1-b5bb-b68406d90000",
+      "11111111-2222-3333-4444-555555555555",
+      "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee",
+      "123e4567-e89b-12d3-a456-426614174000",
+      "4d2a46c7-71cb-4cf1-b5bb-b68406d9da61",
+      "123e4567-e89b-12d3-a456-426614174001"
+    ],
+    "userName": [
+      "fdse_microservice",
+      "admin",
+      "user1",
+      "alice",
+      "bob",
+      "charlie"
+    ],
+    "password": [
+      "111111",
+      "222222",
+      "333333",
+      "password123",
+      "Train@123",
+      "fdse2026"
+    ]
+  },
+  "DELETE /api/v1/users/{userId}": {
+    "userId": [
+      "4d2a46c7-71cb-4cf1-b5bb-b68406d9da6f",
+      "00000000-0000-0000-0000-000000000000",
+      "4d2a46c7-71cb-4cf1-b5bb-b68406d90000",
+      "11111111-2222-3333-4444-555555555555",
+      "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee",
+      "123e4567-e89b-12d3-a456-426614174000",
+      "4d2a46c7-71cb-4cf1-b5bb-b68406d9da61",
+      "123e4567-e89b-12d3-a456-426614174001"
+    ]
+  }
+}

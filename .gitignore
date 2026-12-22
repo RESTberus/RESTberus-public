@@ -1,0 +1,25 @@
+external/
+
+.vscode/
+.kilo/
+.claude/
+.agents/
+
+results/
+results
+
+.venv/
+.venv
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# data files
+*.sqlite*
+*.csv
+
+*.pdf
+
+pyrightconfig.json

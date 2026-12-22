@@ -1,0 +1,25 @@
+global:
+  imageRegistry: ghcr.io/restberus
+  imageTag: "latest"
+  imagePullPolicy: IfNotPresent
+  coverageProvider: jacoco
+services:
+  pet-clinic:
+    enabled: true
+    imageName: pet-clinic
+    command:
+      - sh
+      - "-c"
+      - "java -javaagent:${JACOCO_AGENT:?JACOCO_AGENT not set in image}=includes=org.springframework.samples.petclinic.*,output=tcpserver,port=12345,address=* -XX:+UseContainerSupport -XX:MaxRAMPercentage=70.0 -Dfile.encoding=UTF-8 -Dserver.port=8080 -Dspring.profiles.active=h2,spring-data-jpa -jar /api/pet-clinic-sut.jar"
+    ports:
+      - { name: http-api, port: 8080 }
+    replicas: 1
+    mongoDb: false
+    jvmConfig: true
+    resources:
+      limits:
+        cpu: "2"
+        memory: 3Gi
+      requests:
+        cpu: "1"
+        memory: 1Gi

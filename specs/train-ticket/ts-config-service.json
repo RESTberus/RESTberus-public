@@ -1,0 +1,247 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Ts Config Service",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/v1/configservice/configs": {
+      "get": {
+        "tags": [
+          "config-controller"
+        ],
+        "operationId": "queryAll",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseConfigList"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "config-controller"
+        ],
+        "operationId": "updateConfig",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Config"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseConfig"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "config-controller"
+        ],
+        "operationId": "createConfig",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Config"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseConfig"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/configservice/welcome": {
+      "get": {
+        "tags": [
+          "config-controller"
+        ],
+        "operationId": "home",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string",
+                  "example": "Welcome to [ Config Service ] !"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/configservice/configs/{configName}": {
+      "get": {
+        "tags": [
+          "config-controller"
+        ],
+        "operationId": "retrieve",
+        "parameters": [
+          {
+            "name": "configName",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseConfig"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "config-controller"
+        ],
+        "operationId": "deleteConfig",
+        "parameters": [
+          {
+            "name": "configName",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseConfig"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Config": {
+        "required": [
+          "name",
+          "value"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Unique configuration name identifier"
+          },
+          "value": {
+            "type": "string",
+            "description": "Configuration value"
+          },
+          "description": {
+            "type": "string",
+            "description": "Optional description of the configuration"
+          }
+        }
+      },
+      "ResponseConfig": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "description": "Response status code (1 for success, 0 for failure)"
+          },
+          "msg": {
+            "type": "string",
+            "description": "Response message"
+          },
+          "data": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Config"
+              },
+              {
+                "type": "object",
+                "nullable": true
+              }
+            ],
+            "description": "Config object or null"
+          }
+        }
+      },
+      "ResponseConfigList": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "description": "Response status code (1 for success, 0 for failure)"
+          },
+          "msg": {
+            "type": "string",
+            "description": "Response message"
+          },
+          "data": {
+            "oneOf": [
+              {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/Config"
+                }
+              },
+              {
+                "type": "object",
+                "nullable": true
+              }
+            ],
+            "description": "List of Config objects or null"
+          }
+        }
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "http://localhost/"
+    }
+  ]
+}

@@ -1,0 +1,301 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Ts Route Service",
+    "version": "1.0.0"
+  },
+  "tags": [
+    {
+      "name": "route-controller",
+      "description": "Route management operations"
+    }
+  ],
+  "paths": {
+    "/api/v1/routeservice/routes": {
+      "get": {
+        "tags": [
+          "route-controller"
+        ],
+        "operationId": "queryAll",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseRouteArray"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "route-controller"
+        ],
+        "operationId": "createAndModifyRoute",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RouteInfo"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseRoute"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/routeservice/welcome": {
+      "get": {
+        "tags": [
+          "route-controller"
+        ],
+        "operationId": "home",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string",
+                  "example": "Welcome to [ Route Service ] !"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/routeservice/routes/{startId}/{terminalId}": {
+      "get": {
+        "tags": [
+          "route-controller"
+        ],
+        "operationId": "queryByStartAndTerminal",
+        "parameters": [
+          {
+            "name": "startId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "terminalId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseRouteArray"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/routeservice/routes/{routeId}": {
+      "get": {
+        "tags": [
+          "route-controller"
+        ],
+        "operationId": "queryById",
+        "parameters": [
+          {
+            "name": "routeId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseRoute"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "route-controller"
+        ],
+        "operationId": "deleteRoute",
+        "parameters": [
+          {
+            "name": "routeId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseString"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Route": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique identifier for the route"
+          },
+          "stations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "List of station IDs along the route"
+          },
+          "distances": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "description": "List of distances between consecutive stations"
+          },
+          "startStationId": {
+            "type": "string",
+            "description": "ID of the starting station"
+          },
+          "terminalStationId": {
+            "type": "string",
+            "description": "ID of the terminal station"
+          }
+        }
+      },
+      "RouteInfo": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Route ID (optional for create, required for modify)"
+          },
+          "startStation": {
+            "type": "string",
+            "description": "Starting station ID"
+          },
+          "endStation": {
+            "type": "string",
+            "description": "End station ID"
+          },
+          "stationList": {
+            "type": "string",
+            "description": "Comma-separated list of station IDs"
+          },
+          "distanceList": {
+            "type": "string",
+            "description": "Comma-separated list of distances"
+          }
+        }
+      },
+      "ResponseRoute": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Response status code (1 for success, 0 for failure)"
+          },
+          "msg": {
+            "type": "string",
+            "description": "Response message"
+          },
+          "data": {
+            "$ref": "#/components/schemas/Route"
+          }
+        }
+      },
+      "ResponseRouteArray": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Response status code (1 for success, 0 for failure)"
+          },
+          "msg": {
+            "type": "string",
+            "description": "Response message"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Route"
+            }
+          }
+        }
+      },
+      "ResponseString": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Response status code (1 for success, 0 for failure)"
+          },
+          "msg": {
+            "type": "string",
+            "description": "Response message"
+          },
+          "data": {
+            "type": "string",
+            "description": "The deleted route ID"
+          }
+        }
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "http://localhost/"
+    }
+  ]
+}

@@ -1,0 +1,445 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Ts Food Service",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/v1/foodservice/welcome": {
+      "get": {
+        "tags": [
+          "food-controller"
+        ],
+        "operationId": "home",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string",
+                  "example": "Welcome to [ Food Service ] !"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/foodservice/orders": {
+      "get": {
+        "tags": [
+          "food-controller"
+        ],
+        "operationId": "findAllFoodOrder",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseFoodOrderArray"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "food-controller"
+        ],
+        "operationId": "updateFoodOrder",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FoodOrder"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseFoodOrder"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "food-controller"
+        ],
+        "operationId": "createFoodOrder",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FoodOrder"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseFoodOrder"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/foodservice/orders/{orderId}": {
+      "get": {
+        "tags": [
+          "food-controller"
+        ],
+        "operationId": "findFoodOrderByOrderId",
+        "parameters": [
+          {
+            "name": "orderId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseFoodOrder"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "food-controller"
+        ],
+        "operationId": "deleteFoodOrder",
+        "parameters": [
+          {
+            "name": "orderId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Accepted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseNull"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/foodservice/foods/{date}/{startStation}/{endStation}/{tripId}": {
+      "get": {
+        "tags": [
+          "food-controller"
+        ],
+        "operationId": "getAllFood",
+        "parameters": [
+          {
+            "name": "date",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Date for food availability",
+              "example": "2024-01-15"
+            }
+          },
+          {
+            "name": "startStation",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Starting station name"
+            }
+          },
+          {
+            "name": "endStation",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Ending station name"
+            }
+          },
+          {
+            "name": "tripId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Trip identifier (must be longer than 2 characters)"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseAllTripFood"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Food": {
+        "type": "object",
+        "properties": {
+          "foodName": {
+            "type": "string",
+            "description": "Name of the food item"
+          },
+          "price": {
+            "type": "number",
+            "format": "double",
+            "description": "Price of the food item"
+          }
+        }
+      },
+      "FoodOrder": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Unique identifier for the food order"
+          },
+          "orderId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Associated order identifier"
+          },
+          "foodType": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Type of food: 1 = train food, 2 = food store"
+          },
+          "stationName": {
+            "type": "string",
+            "description": "Station name (applicable for food store orders)"
+          },
+          "storeName": {
+            "type": "string",
+            "description": "Store name (applicable for food store orders)"
+          },
+          "foodName": {
+            "type": "string",
+            "description": "Name of the ordered food"
+          },
+          "price": {
+            "type": "number",
+            "format": "double",
+            "description": "Price of the food order"
+          }
+        }
+      },
+      "FoodStore": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Unique identifier for the food store"
+          },
+          "stationId": {
+            "type": "string",
+            "description": "Station identifier where the store is located"
+          },
+          "storeName": {
+            "type": "string",
+            "description": "Name of the food store"
+          },
+          "telephone": {
+            "type": "string",
+            "description": "Contact telephone number"
+          },
+          "businessTime": {
+            "type": "string",
+            "description": "Business hours of the store"
+          },
+          "deliveryFee": {
+            "type": "number",
+            "format": "double",
+            "description": "Delivery fee for the store"
+          },
+          "foodList": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Food"
+            },
+            "description": "List of food items available at the store"
+          }
+        }
+      },
+      "TrainFood": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Unique identifier for the train food entry"
+          },
+          "tripId": {
+            "type": "string",
+            "description": "Trip identifier"
+          },
+          "foodList": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Food"
+            },
+            "description": "List of food items available on the train"
+          }
+        }
+      },
+      "AllTripFood": {
+        "type": "object",
+        "properties": {
+          "trainFoodList": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TrainFood"
+            },
+            "description": "List of food available on the train"
+          },
+          "foodStoreListMap": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/FoodStore"
+              }
+            },
+            "description": "Map of station IDs to lists of food stores at each station"
+          }
+        }
+      },
+      "ResponseFoodOrder": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Response status code (0 = failure, 1 = success)"
+          },
+          "msg": {
+            "type": "string",
+            "description": "Response message"
+          },
+          "data": {
+            "$ref": "#/components/schemas/FoodOrder"
+          }
+        },
+        "description": "Response wrapper containing a FoodOrder"
+      },
+      "ResponseFoodOrderArray": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Response status code (0 = failure, 1 = success)"
+          },
+          "msg": {
+            "type": "string",
+            "description": "Response message"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FoodOrder"
+            },
+            "nullable": true,
+            "description": "List of food orders"
+          }
+        },
+        "description": "Response wrapper containing an array of FoodOrders"
+      },
+      "ResponseAllTripFood": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Response status code (0 = failure, 1 = success)"
+          },
+          "msg": {
+            "type": "string",
+            "description": "Response message"
+          },
+          "data": {
+            "$ref": "#/components/schemas/AllTripFood"
+          }
+        },
+        "description": "Response wrapper containing AllTripFood data"
+      },
+      "ResponseNull": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Response status code (0 = failure, 1 = success)"
+          },
+          "msg": {
+            "type": "string",
+            "description": "Response message"
+          },
+          "data": {
+            "type": "object",
+            "nullable": true,
+            "description": "Always null for this response type"
+          }
+        },
+        "description": "Response wrapper with null data"
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "http://localhost/"
+    }
+  ]
+}

@@ -1,0 +1,317 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Ts Consign Service",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/v1/consignservice/consigns": {
+      "put": {
+        "tags": [
+          "consign-controller"
+        ],
+        "operationId": "updateConsign",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Consign"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseConsignRecord"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "consign-controller"
+        ],
+        "operationId": "insertConsign",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Consign"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseConsignRecord"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/consignservice/welcome": {
+      "get": {
+        "tags": [
+          "consign-controller"
+        ],
+        "operationId": "home",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string",
+                  "example": "Welcome to [ Consign Service ] !"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/consignservice/consigns/{consignee}": {
+      "get": {
+        "tags": [
+          "consign-controller"
+        ],
+        "operationId": "findByConsignee",
+        "parameters": [
+          {
+            "name": "consignee",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseConsignRecordArray"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/consignservice/consigns/order/{id}": {
+      "get": {
+        "tags": [
+          "consign-controller"
+        ],
+        "operationId": "findByOrderId",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseConsignRecord"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/consignservice/consigns/account/{id}": {
+      "get": {
+        "tags": [
+          "consign-controller"
+        ],
+        "operationId": "findByAccountId",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseConsignRecordArray"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Consign": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "orderId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "accountId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "handleDate": {
+            "type": "string"
+          },
+          "targetDate": {
+            "type": "string"
+          },
+          "from": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          },
+          "consignee": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string"
+          },
+          "weight": {
+            "type": "number",
+            "format": "double"
+          },
+          "within": {
+            "type": "boolean",
+            "description": "Whether the consignment is within a certain distance threshold"
+          }
+        }
+      },
+      "ConsignRecord": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "orderId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "accountId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "handleDate": {
+            "type": "string"
+          },
+          "targetDate": {
+            "type": "string"
+          },
+          "from": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          },
+          "consignee": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string"
+          },
+          "weight": {
+            "type": "number",
+            "format": "double"
+          },
+          "price": {
+            "type": "number",
+            "format": "double",
+            "description": "Calculated price for the consignment"
+          }
+        }
+      },
+      "ResponseConsignRecord": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Response status: 0=failure, 1=success"
+          },
+          "msg": {
+            "type": "string"
+          },
+          "data": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ConsignRecord"
+              }
+            ],
+            "nullable": true
+          }
+        }
+      },
+      "ResponseConsignRecordArray": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Response status: 0=failure, 1=success"
+          },
+          "msg": {
+            "type": "string"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ConsignRecord"
+            },
+            "nullable": true
+          }
+        }
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "http://localhost/"
+    }
+  ]
+}

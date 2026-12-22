@@ -1,0 +1,4 @@
+*
+!.gitignore
+!validate_deployment_configs.py
+!validate_specs.py

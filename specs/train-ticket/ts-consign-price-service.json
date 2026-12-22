@@ -1,0 +1,248 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Ts Consign Price Service",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/v1/consignpriceservice/consignprice": {
+      "post": {
+        "tags": [
+          "consign-price-controller"
+        ],
+        "summary": "Create or modify price configuration",
+        "operationId": "modifyPriceConfig",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConsignPrice"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseConsignPrice"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/consignpriceservice/welcome": {
+      "get": {
+        "tags": [
+          "consign-price-controller"
+        ],
+        "summary": "Welcome endpoint",
+        "operationId": "home",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string",
+                  "example": "Welcome to [ ConsignPrice Service ] !"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/consignpriceservice/consignprice/{weight}/{isWithinRegion}": {
+      "get": {
+        "tags": [
+          "consign-price-controller"
+        ],
+        "summary": "Calculate price by weight and region",
+        "operationId": "getPriceByWeightAndRegion",
+        "parameters": [
+          {
+            "name": "weight",
+            "in": "path",
+            "required": true,
+            "description": "Weight of the consignment in kg",
+            "schema": {
+              "type": "number",
+              "format": "double"
+            }
+          },
+          {
+            "name": "isWithinRegion",
+            "in": "path",
+            "required": true,
+            "description": "Whether the destination is within the region",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseDouble"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/consignpriceservice/consignprice/price": {
+      "get": {
+        "tags": [
+          "consign-price-controller"
+        ],
+        "summary": "Get price information as text",
+        "operationId": "getPriceInfo",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseString"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/consignpriceservice/consignprice/config": {
+      "get": {
+        "tags": [
+          "consign-price-controller"
+        ],
+        "summary": "Get price configuration",
+        "operationId": "getPriceConfig",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseConsignPrice"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ConsignPrice": {
+        "type": "object",
+        "description": "Consignment price configuration",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Unique identifier"
+          },
+          "index": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Configuration index (typically 0 for default config)"
+          },
+          "initialWeight": {
+            "type": "number",
+            "format": "double",
+            "description": "Weight threshold for initial price (kg)"
+          },
+          "initialPrice": {
+            "type": "number",
+            "format": "double",
+            "description": "Base price for weight up to initialWeight"
+          },
+          "withinPrice": {
+            "type": "number",
+            "format": "double",
+            "description": "Price per kg for extra weight within region"
+          },
+          "beyondPrice": {
+            "type": "number",
+            "format": "double",
+            "description": "Price per kg for extra weight beyond region"
+          }
+        }
+      },
+      "ResponseConsignPrice": {
+        "type": "object",
+        "description": "Response wrapper for ConsignPrice",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Status code (1 for success, 0 for failure)"
+          },
+          "msg": {
+            "type": "string",
+            "description": "Response message"
+          },
+          "data": {
+            "$ref": "#/components/schemas/ConsignPrice"
+          }
+        }
+      },
+      "ResponseDouble": {
+        "type": "object",
+        "description": "Response wrapper for calculated price",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Status code (1 for success, 0 for failure)"
+          },
+          "msg": {
+            "type": "string",
+            "description": "Response message"
+          },
+          "data": {
+            "type": "number",
+            "format": "double",
+            "description": "Calculated consignment price"
+          }
+        }
+      },
+      "ResponseString": {
+        "type": "object",
+        "description": "Response wrapper for string data",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Status code (1 for success, 0 for failure)"
+          },
+          "msg": {
+            "type": "string",
+            "description": "Response message"
+          },
+          "data": {
+            "type": "string",
+            "description": "Price information text"
+          }
+        }
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "http://localhost/"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+apiVersion: v2
+name: scs
+description: A Helm chart for the String Case Study (SCS) service
+version: 0.1.0
+appVersion: "1.0.0"

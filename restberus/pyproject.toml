@@ -1,0 +1,97 @@
+[project]
+name = "restberus"
+version = "0.1.0"
+description = "Orchestrator for integration test platform"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "fastapi>=0.138.2",
+    "kubernetes_asyncio>=36.1.0",
+    "pyyaml>=6.0",
+    "pydantic-settings>=2.14.2",
+    "httpx>=0.28.0",
+    "aiosqlite>=0.22.1",
+    "hypercorn[uvloop]>=0.18.0; sys_platform != 'win32'",
+    "hypercorn>=0.18.0; sys_platform == 'win32'",
+    "jsonschema>=4.26.0",
+    "jiter>=0.16.0",
+]
+
+[project.scripts]
+restberus-server = "restberus.server.app:main"
+restberus-client = "restberus.client.app:main"
+
+[dependency-groups]
+graphs = [
+    "pandas>=3.0.4",
+    "seaborn>=0.13.0",
+    "matplotlib>=3.11.0",
+]
+dev = [
+    "pytest>=9.1.1",
+    "pytest-asyncio>=1.4.0",
+    "pytest-timeout>=2.3.1",
+    "ruff>=0.15.20",
+    "ty>=0.0.55",
+    "vulture>=2.16",
+    "respx>=0.22.1",
+    "pyinstrument>=5.1.2",
+    "pytest-cov>=7.1.0",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+pythonpath = ["."]
+addopts = "--strict-markers -ra"
+timeout = 30
+timeout_method = "thread"
+markers = [
+    "unit: pure or near-pure tests with minimal collaborator wiring",
+    "integration: exercises a class wired up with multiple collaborators",
+    "db: touches the in-memory SQLite database",
+    "slow: reserved; no current test qualifies",
+]
+
+[tool.coverage.run]
+source = ["restberus"]
+branch = true
+omit = ["restberus/*/__main__.py", "tests/*"]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "raise NotImplementedError",
+    "if __name__ == .__main__.:",
+    "if TYPE_CHECKING:",
+]
+
+[tool.ruff]
+exclude = ["__init__.py"]
+line-length = 100
+
+[tool.ruff.lint]
+extend-select = ["I", "D", "PLC0415", "C901", "PLR0912", "PLR0915"]
+ignore = ["D417", "D107", "D105", "D100", "E731"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.ruff.lint.per-file-ignores]
+# Complexity rules target production code, not test scaffolding (builders/fixtures often
+# take many keyword args by design).
+"tests/**" = ["D", "C901", "PLR0912", "PLR0913", "PLR0915"]
+"*_test.py" = ["D", "C901", "PLR0912", "PLR0913", "PLR0915"]
+
+[tool.uv]
+package = true
+default-groups = ["dev", "graphs"]
+
+[tool.setuptools.packages.find]
+include = ["restberus*"]
+exclude = ["data*"]

@@ -1,0 +1,81 @@
+{
+  "POST /api/v1/consignpriceservice/consignprice": {
+    "id": [
+      "5ad7750b-a68b-49c0-a8c0-32776b067703",
+      "5ad6650b-a68b-49c0-a8c0-32776b067704",
+      "f8e2dc60-bd59-4af9-bf15-507f3b6572d8",
+      "0a9d4d2c-1e2f-4d5a-8c70-4a3f0f8e1001",
+      "0a9d4d2c-1e2f-4d5a-8c70-4a3f0f8e1002",
+      "0a9d4d2c-1e2f-4d5a-8c70-4a3f0f8e1003",
+      "8177ac5a-61ac-42f4-83f4-bd7b394d0531",
+      "d3c91694-d5b8-424c-9974-e14c89226e49",
+      "8177ac5a-61ac-42f4-83f4-bd7b394d9999",
+      "5ac7750c-a68c-49c0-a8c0-32776c067703",
+      "5ac7750c-a68c-49c0-a8c0-32776c067704",
+      "5ac7750c-a68c-49c0-a8c0-32776c067705",
+      "5ad7750b-a68b-49c0-a8c0-32776b067701",
+      "5ad6650b-a68b-49c0-a8c0-32776b067703",
+      "5f50d821-5f22-44f6-b2de-5e79d4b29c68",
+      "f8e2dc60-bd59-4af9-bf15-507f3b6572d7",
+      "e9cb042e-54d3-4b56-b5fa-67ff1c1c992b"
+    ],
+    "index": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "initialWeight": [
+      1.0,
+      2.5,
+      5.0,
+      10.0,
+      20.0,
+      30.0
+    ],
+    "initialPrice": [
+      3.14,
+      10.0,
+      25.5,
+      50.0,
+      75.25,
+      100.0
+    ],
+    "withinPrice": [
+      3.14,
+      10.0,
+      25.5,
+      50.0,
+      75.25,
+      100.0
+    ],
+    "beyondPrice": [
+      3.14,
+      10.0,
+      25.5,
+      50.0,
+      75.25,
+      100.0
+    ]
+  },
+  "GET /api/v1/consignpriceservice/consignprice/{weight}/{isWithinRegion}": {
+    "weight": [
+      1.0,
+      2.5,
+      5.0,
+      10.0,
+      20.0,
+      30.0
+    ],
+    "isWithinRegion": [
+      "true",
+      "false",
+      "true_1",
+      "true_2",
+      "true_3",
+      "true_4"
+    ]
+  }
+}

@@ -1,0 +1,825 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Ts Travel Service",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/v1/travelservice/trips": {
+      "get": {
+        "tags": [
+          "travel-controller"
+        ],
+        "operationId": "queryAll",
+        "summary": "Query all trips",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseTripArray"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "travel-controller"
+        ],
+        "operationId": "updateTrip",
+        "summary": "Update an existing trip",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TravelInfo"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseTrip"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "travel-controller"
+        ],
+        "operationId": "createTrip",
+        "summary": "Create a new trip",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TravelInfo"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseNull"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/travelservice/trips/routes": {
+      "post": {
+        "tags": [
+          "travel-controller"
+        ],
+        "operationId": "getTripsByRouteId",
+        "summary": "Get trips by route IDs",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseTripArrayArray"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/travelservice/trips/left": {
+      "post": {
+        "tags": [
+          "travel-controller"
+        ],
+        "operationId": "queryInfo",
+        "summary": "Query trips with remaining ticket information",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TripInfo"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseTripResponseArray"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/travelservice/trip_detail": {
+      "post": {
+        "tags": [
+          "travel-controller"
+        ],
+        "operationId": "getTripAllDetailInfo",
+        "summary": "Get trip all detail information",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TripAllDetailInfo"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseTripAllDetail"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/travelservice/welcome": {
+      "get": {
+        "tags": [
+          "travel-controller"
+        ],
+        "operationId": "home",
+        "summary": "Welcome endpoint",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string",
+                  "example": "Welcome to [ Travel Service ] !"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/travelservice/trips/{tripId}": {
+      "get": {
+        "tags": [
+          "travel-controller"
+        ],
+        "operationId": "retrieve",
+        "summary": "Retrieve a trip by ID",
+        "parameters": [
+          {
+            "name": "tripId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The trip identifier (e.g., G1234, D5678)"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseTrip"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "travel-controller"
+        ],
+        "operationId": "deleteTrip",
+        "summary": "Delete a trip by ID",
+        "parameters": [
+          {
+            "name": "tripId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The trip identifier (e.g., G1234, D5678)"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseString"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/travelservice/train_types/{tripId}": {
+      "get": {
+        "tags": [
+          "travel-controller"
+        ],
+        "operationId": "getTrainTypeByTripId",
+        "summary": "Get train type by trip ID",
+        "parameters": [
+          {
+            "name": "tripId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The trip identifier (e.g., G1234, D5678)"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseTrainType"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/travelservice/routes/{tripId}": {
+      "get": {
+        "tags": [
+          "travel-controller"
+        ],
+        "operationId": "getRouteByTripId",
+        "summary": "Get route by trip ID",
+        "parameters": [
+          {
+            "name": "tripId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The trip identifier (e.g., G1234, D5678)"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseRoute"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/travelservice/admin_trip": {
+      "get": {
+        "tags": [
+          "travel-controller"
+        ],
+        "operationId": "adminQueryAll",
+        "summary": "Admin query all trips with route and train type details",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseAdminTripArray"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ResponseNull": {
+        "type": "object",
+        "description": "Response with null data",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "description": "Status code (1 for success, 0 for failure)"
+          },
+          "msg": {
+            "type": "string",
+            "description": "Response message"
+          },
+          "data": {
+            "nullable": true
+          }
+        }
+      },
+      "ResponseString": {
+        "type": "object",
+        "description": "Response with string data",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "description": "Status code (1 for success, 0 for failure)"
+          },
+          "msg": {
+            "type": "string",
+            "description": "Response message"
+          },
+          "data": {
+            "type": "string",
+            "nullable": true,
+            "description": "String data payload"
+          }
+        }
+      },
+      "ResponseTrip": {
+        "type": "object",
+        "description": "Response containing a Trip",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "description": "Status code (1 for success, 0 for failure)"
+          },
+          "msg": {
+            "type": "string",
+            "description": "Response message"
+          },
+          "data": {
+            "$ref": "#/components/schemas/Trip"
+          }
+        }
+      },
+      "ResponseTripArray": {
+        "type": "object",
+        "description": "Response containing an array of Trips",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "description": "Status code (1 for success, 0 for failure)"
+          },
+          "msg": {
+            "type": "string",
+            "description": "Response message"
+          },
+          "data": {
+            "type": "array",
+            "nullable": true,
+            "items": {
+              "$ref": "#/components/schemas/Trip"
+            }
+          }
+        }
+      },
+      "ResponseTripArrayArray": {
+        "type": "object",
+        "description": "Response containing an array of Trip arrays (grouped by route)",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "description": "Status code (1 for success, 0 for failure)"
+          },
+          "msg": {
+            "type": "string",
+            "description": "Response message"
+          },
+          "data": {
+            "type": "array",
+            "nullable": true,
+            "items": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/Trip"
+              }
+            }
+          }
+        }
+      },
+      "ResponseTripResponseArray": {
+        "type": "object",
+        "description": "Response containing an array of TripResponses",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "description": "Status code (1 for success, 0 for failure)"
+          },
+          "msg": {
+            "type": "string",
+            "description": "Response message"
+          },
+          "data": {
+            "type": "array",
+            "nullable": true,
+            "items": {
+              "$ref": "#/components/schemas/TripResponse"
+            }
+          }
+        }
+      },
+      "ResponseTripAllDetail": {
+        "type": "object",
+        "description": "Response containing TripAllDetail",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "description": "Status code (1 for success, 0 for failure)"
+          },
+          "msg": {
+            "type": "string",
+            "description": "Response message"
+          },
+          "data": {
+            "$ref": "#/components/schemas/TripAllDetail"
+          }
+        }
+      },
+      "ResponseRoute": {
+        "type": "object",
+        "description": "Response containing a Route",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "description": "Status code (1 for success, 0 for failure)"
+          },
+          "msg": {
+            "type": "string",
+            "description": "Response message"
+          },
+          "data": {
+            "$ref": "#/components/schemas/Route"
+          }
+        }
+      },
+      "ResponseTrainType": {
+        "type": "object",
+        "description": "Response containing a TrainType",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "description": "Status code (1 for success, 0 for failure)"
+          },
+          "msg": {
+            "type": "string",
+            "description": "Response message"
+          },
+          "data": {
+            "$ref": "#/components/schemas/TrainType"
+          }
+        }
+      },
+      "ResponseAdminTripArray": {
+        "type": "object",
+        "description": "Response containing an array of AdminTrips",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "description": "Status code (1 for success, 0 for failure)"
+          },
+          "msg": {
+            "type": "string",
+            "description": "Response message"
+          },
+          "data": {
+            "type": "array",
+            "nullable": true,
+            "items": {
+              "$ref": "#/components/schemas/AdminTrip"
+            }
+          }
+        }
+      },
+      "TravelInfo": {
+        "type": "object",
+        "description": "Information for creating or updating a trip",
+        "properties": {
+          "tripId": {
+            "type": "string",
+            "description": "Trip identifier (e.g., G1234, D5678)"
+          },
+          "trainTypeId": {
+            "type": "string",
+            "description": "Train type identifier"
+          },
+          "routeId": {
+            "type": "string",
+            "description": "Route identifier"
+          },
+          "startingStationId": {
+            "type": "string",
+            "description": "Starting station identifier"
+          },
+          "stationsId": {
+            "type": "string",
+            "description": "Intermediate stations identifier"
+          },
+          "terminalStationId": {
+            "type": "string",
+            "description": "Terminal station identifier"
+          },
+          "startingTime": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Trip starting time"
+          },
+          "endTime": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Trip end time"
+          }
+        }
+      },
+      "TripInfo": {
+        "required": [
+          "departureTime",
+          "endPlace",
+          "startingPlace"
+        ],
+        "type": "object",
+        "description": "Query parameters for searching trips",
+        "properties": {
+          "startingPlace": {
+            "type": "string",
+            "description": "Starting place name"
+          },
+          "endPlace": {
+            "type": "string",
+            "description": "End place name"
+          },
+          "departureTime": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Departure date/time"
+          }
+        }
+      },
+      "TripAllDetailInfo": {
+        "type": "object",
+        "description": "Query parameters for getting all trip details",
+        "properties": {
+          "tripId": {
+            "type": "string",
+            "description": "Trip identifier"
+          },
+          "travelDate": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Travel date"
+          },
+          "from": {
+            "type": "string",
+            "description": "Starting place name"
+          },
+          "to": {
+            "type": "string",
+            "description": "Destination place name"
+          }
+        }
+      },
+      "Trip": {
+        "type": "object",
+        "description": "A train trip entity",
+        "properties": {
+          "tripId": {
+            "$ref": "#/components/schemas/TripId"
+          },
+          "trainTypeId": {
+            "type": "string",
+            "description": "Train type identifier"
+          },
+          "routeId": {
+            "type": "string",
+            "description": "Route identifier"
+          },
+          "startingTime": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Trip starting time"
+          },
+          "startingStationId": {
+            "type": "string",
+            "description": "Starting station identifier"
+          },
+          "stationsId": {
+            "type": "string",
+            "description": "Intermediate stations identifier"
+          },
+          "terminalStationId": {
+            "type": "string",
+            "description": "Terminal station identifier"
+          },
+          "endTime": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Trip end time"
+          }
+        }
+      },
+      "TripId": {
+        "type": "object",
+        "description": "Trip identifier consisting of type and number",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "G",
+              "D"
+            ],
+            "description": "Train type (G for high-speed, D for bullet train)"
+          },
+          "number": {
+            "type": "string",
+            "description": "Train number"
+          }
+        }
+      },
+      "TripResponse": {
+        "type": "object",
+        "description": "Trip information with ticket availability and pricing",
+        "properties": {
+          "tripId": {
+            "$ref": "#/components/schemas/TripId"
+          },
+          "trainTypeId": {
+            "type": "string",
+            "description": "Train type identifier"
+          },
+          "startingStation": {
+            "type": "string",
+            "description": "Starting station name"
+          },
+          "terminalStation": {
+            "type": "string",
+            "description": "Terminal station name"
+          },
+          "startingTime": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Departure time"
+          },
+          "endTime": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Arrival time"
+          },
+          "economyClass": {
+            "type": "integer",
+            "description": "Number of economy class seats available"
+          },
+          "confortClass": {
+            "type": "integer",
+            "description": "Number of comfort/first class seats available"
+          },
+          "priceForEconomyClass": {
+            "type": "string",
+            "description": "Price for economy class"
+          },
+          "priceForConfortClass": {
+            "type": "string",
+            "description": "Price for comfort/first class"
+          }
+        }
+      },
+      "TripAllDetail": {
+        "type": "object",
+        "description": "Complete trip details including response info and raw trip data",
+        "properties": {
+          "tripResponse": {
+            "$ref": "#/components/schemas/TripResponse"
+          },
+          "trip": {
+            "$ref": "#/components/schemas/Trip"
+          }
+        }
+      },
+      "Route": {
+        "type": "object",
+        "description": "A train route with stations and distances",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Route identifier"
+          },
+          "stations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "List of station IDs along the route"
+          },
+          "distances": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "description": "Distances from the start for each station"
+          },
+          "startStationId": {
+            "type": "string",
+            "description": "Starting station identifier"
+          },
+          "terminalStationId": {
+            "type": "string",
+            "description": "Terminal station identifier"
+          }
+        }
+      },
+      "TrainType": {
+        "type": "object",
+        "description": "Train type with capacity and speed information",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Train type identifier"
+          },
+          "economyClass": {
+            "type": "integer",
+            "description": "Number of economy class seats"
+          },
+          "confortClass": {
+            "type": "integer",
+            "description": "Number of comfort/first class seats"
+          },
+          "averageSpeed": {
+            "type": "integer",
+            "description": "Average speed in km/h"
+          }
+        }
+      },
+      "AdminTrip": {
+        "type": "object",
+        "description": "Administrative view of a trip with full route and train type details",
+        "properties": {
+          "trip": {
+            "$ref": "#/components/schemas/Trip"
+          },
+          "trainType": {
+            "$ref": "#/components/schemas/TrainType"
+          },
+          "route": {
+            "$ref": "#/components/schemas/Route"
+          }
+        }
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "http://localhost/"
+    }
+  ]
+}

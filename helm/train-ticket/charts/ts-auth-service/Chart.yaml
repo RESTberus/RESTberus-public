@@ -1,0 +1,6 @@
+apiVersion: v2
+appVersion: 0.0.4
+description: Chart for ts-auth-service
+name: ts-auth-service
+type: application
+version: 0.1.0

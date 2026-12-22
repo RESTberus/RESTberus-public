@@ -1,0 +1,202 @@
+{
+  "PUT /api/v1/priceservice/prices": {
+    "id": [
+      "4d2a46c7-71cb-4cf1-b5bb-b68406d9da6f",
+      "price-001",
+      "price-002",
+      "price-003",
+      "price-004",
+      "price-005",
+      "5ad7750b-a68b-49c0-a8c0-32776b067703",
+      "8177ac5a-61ac-42f4-83f4-bd7b394d0531",
+      "d3c91694-d5b8-424c-9974-e14c89226e49",
+      "8177ac5a-61ac-42f4-83f4-bd7b394d9999",
+      "5ac7750c-a68c-49c0-a8c0-32776c067703",
+      "5ac7750c-a68c-49c0-a8c0-32776c067704",
+      "5ac7750c-a68c-49c0-a8c0-32776c067705",
+      "5ad7750b-a68b-49c0-a8c0-32776b067701",
+      "5ad6650b-a68b-49c0-a8c0-32776b067703",
+      "5f50d821-5f22-44f6-b2de-5e79d4b29c68",
+      "f8e2dc60-bd59-4af9-bf15-507f3b6572d7",
+      "e9cb042e-54d3-4b56-b5fa-67ff1c1c992b"
+    ],
+    "trainType": [
+      "standard",
+      "high-speed",
+      "express",
+      "intercity",
+      "regional",
+      "local"
+    ],
+    "routeId": [
+      "route-001",
+      "route-002",
+      "route-003",
+      "route-004",
+      "route-005",
+      "route-006",
+      "92708982-77af-4318-be25-57ccb0ff69ad",
+      "aefcef3f-3f42-46e8-afd7-6cb2a928bd3d",
+      "a3f256c1-0e43-4f7d-9c21-121bf258101f",
+      "084837bb-53c8-4438-87c8-0321a4d09917",
+      "f3d4d4ef-693b-4456-8eed-59c0d717dd08"
+    ],
+    "basicPriceRate": [
+      "3.14",
+      "0.8",
+      "0.9",
+      "1.0",
+      "1.1",
+      "1.2"
+    ],
+    "firstClassPriceRate": [
+      "3.14",
+      "0.8",
+      "0.9",
+      "1.0",
+      "1.1",
+      "1.2"
+    ]
+  },
+  "POST /api/v1/priceservice/prices": {
+    "id": [
+      "4d2a46c7-71cb-4cf1-b5bb-b68406d9da6f",
+      "price-001",
+      "price-002",
+      "price-003",
+      "price-004",
+      "price-005",
+      "5ad7750b-a68b-49c0-a8c0-32776b067703",
+      "8177ac5a-61ac-42f4-83f4-bd7b394d0531",
+      "d3c91694-d5b8-424c-9974-e14c89226e49",
+      "8177ac5a-61ac-42f4-83f4-bd7b394d9999",
+      "5ac7750c-a68c-49c0-a8c0-32776c067703",
+      "5ac7750c-a68c-49c0-a8c0-32776c067704",
+      "5ac7750c-a68c-49c0-a8c0-32776c067705",
+      "5ad7750b-a68b-49c0-a8c0-32776b067701",
+      "5ad6650b-a68b-49c0-a8c0-32776b067703",
+      "5f50d821-5f22-44f6-b2de-5e79d4b29c68",
+      "f8e2dc60-bd59-4af9-bf15-507f3b6572d7",
+      "e9cb042e-54d3-4b56-b5fa-67ff1c1c992b"
+    ],
+    "trainType": [
+      "standard",
+      "high-speed",
+      "express",
+      "intercity",
+      "regional",
+      "local"
+    ],
+    "routeId": [
+      "route-001",
+      "route-002",
+      "route-003",
+      "route-004",
+      "route-005",
+      "route-006",
+      "92708982-77af-4318-be25-57ccb0ff69ad",
+      "aefcef3f-3f42-46e8-afd7-6cb2a928bd3d",
+      "a3f256c1-0e43-4f7d-9c21-121bf258101f",
+      "084837bb-53c8-4438-87c8-0321a4d09917",
+      "f3d4d4ef-693b-4456-8eed-59c0d717dd08"
+    ],
+    "basicPriceRate": [
+      "3.14",
+      "0.8",
+      "0.9",
+      "1.0",
+      "1.1",
+      "1.2"
+    ],
+    "firstClassPriceRate": [
+      "3.14",
+      "0.8",
+      "0.9",
+      "1.0",
+      "1.1",
+      "1.2"
+    ]
+  },
+  "DELETE /api/v1/priceservice/prices": {
+    "id": [
+      "4d2a46c7-71cb-4cf1-b5bb-b68406d9da6f",
+      "price-001",
+      "price-002",
+      "price-003",
+      "price-004",
+      "price-005",
+      "5ad7750b-a68b-49c0-a8c0-32776b067703",
+      "8177ac5a-61ac-42f4-83f4-bd7b394d0531",
+      "d3c91694-d5b8-424c-9974-e14c89226e49",
+      "8177ac5a-61ac-42f4-83f4-bd7b394d9999",
+      "5ac7750c-a68c-49c0-a8c0-32776c067703",
+      "5ac7750c-a68c-49c0-a8c0-32776c067704",
+      "5ac7750c-a68c-49c0-a8c0-32776c067705",
+      "5ad7750b-a68b-49c0-a8c0-32776b067701",
+      "5ad6650b-a68b-49c0-a8c0-32776b067703",
+      "5f50d821-5f22-44f6-b2de-5e79d4b29c68",
+      "f8e2dc60-bd59-4af9-bf15-507f3b6572d7",
+      "e9cb042e-54d3-4b56-b5fa-67ff1c1c992b"
+    ],
+    "trainType": [
+      "standard",
+      "high-speed",
+      "express",
+      "intercity",
+      "regional",
+      "local"
+    ],
+    "routeId": [
+      "route-001",
+      "route-002",
+      "route-003",
+      "route-004",
+      "route-005",
+      "route-006",
+      "92708982-77af-4318-be25-57ccb0ff69ad",
+      "aefcef3f-3f42-46e8-afd7-6cb2a928bd3d",
+      "a3f256c1-0e43-4f7d-9c21-121bf258101f",
+      "084837bb-53c8-4438-87c8-0321a4d09917",
+      "f3d4d4ef-693b-4456-8eed-59c0d717dd08"
+    ],
+    "basicPriceRate": [
+      "3.14",
+      "0.8",
+      "0.9",
+      "1.0",
+      "1.1",
+      "1.2"
+    ],
+    "firstClassPriceRate": [
+      "3.14",
+      "0.8",
+      "0.9",
+      "1.0",
+      "1.1",
+      "1.2"
+    ]
+  },
+  "GET /api/v1/priceservice/prices/{routeId}/{trainType}": {
+    "routeId": [
+      "route-001",
+      "route-002",
+      "route-003",
+      "route-004",
+      "route-005",
+      "route-006",
+      "92708982-77af-4318-be25-57ccb0ff69ad",
+      "aefcef3f-3f42-46e8-afd7-6cb2a928bd3d",
+      "a3f256c1-0e43-4f7d-9c21-121bf258101f",
+      "084837bb-53c8-4438-87c8-0321a4d09917",
+      "f3d4d4ef-693b-4456-8eed-59c0d717dd08"
+    ],
+    "trainType": [
+      "standard",
+      "high-speed",
+      "express",
+      "intercity",
+      "regional",
+      "local"
+    ]
+  }
+}

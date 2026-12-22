@@ -1,0 +1,463 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Ts Assurance Service",
+    "version": "1.0.0"
+  },
+  "tags": [
+    {
+      "name": "assurance-controller",
+      "description": "Assurance management operations"
+    }
+  ],
+  "paths": {
+    "/api/v1/assuranceservice/welcome": {
+      "get": {
+        "tags": [
+          "assurance-controller"
+        ],
+        "operationId": "home",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string",
+                  "example": "Welcome to [ Assurance Service ] !"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/assuranceservice/assurances": {
+      "get": {
+        "tags": [
+          "assurance-controller"
+        ],
+        "operationId": "getAllAssurances",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponsePlainAssuranceArray"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/assuranceservice/assurances/types": {
+      "get": {
+        "tags": [
+          "assurance-controller"
+        ],
+        "operationId": "getAllAssuranceType",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseAssuranceTypeBeanArray"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/assuranceservice/assurances/{typeIndex}/{orderId}": {
+      "get": {
+        "tags": [
+          "assurance-controller"
+        ],
+        "operationId": "createNewAssurance",
+        "parameters": [
+          {
+            "name": "typeIndex",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "orderId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseAssurance"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/assuranceservice/assurances/assuranceid/{assuranceId}": {
+      "get": {
+        "tags": [
+          "assurance-controller"
+        ],
+        "operationId": "getAssuranceById",
+        "parameters": [
+          {
+            "name": "assuranceId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseAssurance"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "assurance-controller"
+        ],
+        "operationId": "deleteAssurance",
+        "parameters": [
+          {
+            "name": "assuranceId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseNull"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/assuranceservice/assurance/orderid/{orderId}": {
+      "get": {
+        "tags": [
+          "assurance-controller"
+        ],
+        "operationId": "findAssuranceByOrderId",
+        "parameters": [
+          {
+            "name": "orderId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseAssurance"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/assuranceservice/assurances/orderid/{orderId}": {
+      "delete": {
+        "tags": [
+          "assurance-controller"
+        ],
+        "operationId": "deleteAssuranceByOrderId",
+        "parameters": [
+          {
+            "name": "orderId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseNull"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/assuranceservice/assurances/{assuranceId}/{orderId}/{typeIndex}": {
+      "patch": {
+        "tags": [
+          "assurance-controller"
+        ],
+        "operationId": "modifyAssurance",
+        "parameters": [
+          {
+            "name": "assuranceId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "orderId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "typeIndex",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseAssurance"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AssuranceType": {
+        "type": "object",
+        "description": "Assurance type with index, name and price",
+        "properties": {
+          "index": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Index of the assurance type"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name of the assurance type"
+          },
+          "price": {
+            "type": "number",
+            "format": "double",
+            "description": "Price of the assurance type"
+          }
+        }
+      },
+      "AssuranceTypeBean": {
+        "type": "object",
+        "description": "Assurance type bean representation",
+        "properties": {
+          "index": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Index of the assurance type"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name of the assurance type"
+          },
+          "price": {
+            "type": "number",
+            "format": "double",
+            "description": "Price of the assurance type"
+          }
+        }
+      },
+      "Assurance": {
+        "type": "object",
+        "description": "Assurance entity linking an order to an assurance type",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Unique identifier of the assurance"
+          },
+          "orderId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The order this assurance is related to"
+          },
+          "type": {
+            "$ref": "#/components/schemas/AssuranceType"
+          }
+        }
+      },
+      "PlainAssurance": {
+        "type": "object",
+        "description": "Flattened assurance representation with type details",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Unique identifier of the assurance"
+          },
+          "orderId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The order this assurance is related to"
+          },
+          "typeIndex": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Index of the assurance type"
+          },
+          "typeName": {
+            "type": "string",
+            "description": "Name of the assurance type"
+          },
+          "typePrice": {
+            "type": "number",
+            "format": "double",
+            "description": "Price of the assurance type"
+          }
+        }
+      },
+      "ResponseAssurance": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Response status: 0=failure, 1=success"
+          },
+          "msg": {
+            "type": "string"
+          },
+          "data": {
+            "nullable": true,
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Assurance"
+              }
+            ]
+          }
+        }
+      },
+      "ResponsePlainAssuranceArray": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Response status: 0=failure, 1=success"
+          },
+          "msg": {
+            "type": "string"
+          },
+          "data": {
+            "type": "array",
+            "nullable": true,
+            "items": {
+              "$ref": "#/components/schemas/PlainAssurance"
+            }
+          }
+        }
+      },
+      "ResponseAssuranceTypeBeanArray": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Response status: 0=failure, 1=success"
+          },
+          "msg": {
+            "type": "string"
+          },
+          "data": {
+            "type": "array",
+            "nullable": true,
+            "items": {
+              "$ref": "#/components/schemas/AssuranceTypeBean"
+            }
+          }
+        }
+      },
+      "ResponseNull": {
+        "type": "object",
+        "description": "Response with null data field (used for delete operations)",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Response status: 0=failure, 1=success"
+          },
+          "msg": {
+            "type": "string"
+          },
+          "data": {
+            "nullable": true
+          }
+        }
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "http://localhost/"
+    }
+  ]
+}

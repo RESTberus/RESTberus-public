@@ -1,0 +1,9 @@
+{{- if .Values.global.sharedMongo }}
+{{- include "restberus.mongodb" (dict "root" . "service" "shared") }}
+{{- else }}
+{{- range $serviceName, $serviceConfig := .Values.services }}
+{{- if and $serviceConfig.enabled $serviceConfig.mongoDb }}
+{{- include "restberus.mongodb" (dict "root" $ "service" $serviceName) }}
+{{- end }}
+{{- end }}
+{{- end }}

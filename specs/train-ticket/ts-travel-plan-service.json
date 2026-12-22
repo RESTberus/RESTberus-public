@@ -1,0 +1,379 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Travel Plan Service API",
+    "version": "1.0.0",
+    "description": "Service for searching and planning train travel routes",
+    "contact": {
+      "name": "Travel Plan Service Team"
+    }
+  },
+  "tags": [
+    {
+      "name": "travel-plan-controller",
+      "description": "Travel plan search and route planning endpoints"
+    }
+  ],
+  "paths": {
+    "/api/v1/travelplanservice/travelPlan/transferResult": {
+      "post": {
+        "tags": [
+          "travel-plan-controller"
+        ],
+        "operationId": "getTransferResult",
+        "summary": "Get transfer travel result",
+        "description": "Search for transfer travel options between three stations",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TransferTravelInfo"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successfully retrieved transfer travel results",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseTransferTravelResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/travelplanservice/travelPlan/quickest": {
+      "post": {
+        "tags": [
+          "travel-plan-controller"
+        ],
+        "operationId": "getByQuickest",
+        "summary": "Get quickest travel options",
+        "description": "Search for the quickest travel route between two stations",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TripInfo"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successfully retrieved quickest travel options",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseTripResponseList"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/travelplanservice/travelPlan/minStation": {
+      "post": {
+        "tags": [
+          "travel-plan-controller"
+        ],
+        "operationId": "getByMinStation",
+        "summary": "Get travel options with minimum stations",
+        "description": "Search for travel route with minimum number of station stops",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TripInfo"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successfully retrieved travel options with minimum stations",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseTripResponseList"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/travelplanservice/travelPlan/cheapest": {
+      "post": {
+        "tags": [
+          "travel-plan-controller"
+        ],
+        "operationId": "getByCheapest",
+        "summary": "Get cheapest travel options",
+        "description": "Search for the cheapest travel route between two stations",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TripInfo"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successfully retrieved cheapest travel options",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseTripResponseList"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/travelplanservice/welcome": {
+      "get": {
+        "tags": [
+          "travel-plan-controller"
+        ],
+        "operationId": "home",
+        "summary": "Welcome endpoint",
+        "description": "Simple welcome message from Travel Plan Service",
+        "responses": {
+          "200": {
+            "description": "Welcome message",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Response": {
+        "type": "object",
+        "description": "Generic response wrapper",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Response status code"
+          },
+          "msg": {
+            "type": "string",
+            "description": "Response message"
+          },
+          "data": {
+            "type": "object",
+            "description": "Response data payload"
+          }
+        }
+      },
+      "ResponseTransferTravelResult": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Response"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/TransferTravelResult"
+              }
+            }
+          }
+        ]
+      },
+      "ResponseTripResponseList": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Response"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/TripResponse"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "TransferTravelInfo": {
+        "type": "object",
+        "description": "Information for transfer travel query",
+        "properties": {
+          "fromStationName": {
+            "type": "string",
+            "description": "Starting station name"
+          },
+          "viaStationName": {
+            "type": "string",
+            "description": "Transfer station name"
+          },
+          "toStationName": {
+            "type": "string",
+            "description": "Destination station name"
+          },
+          "travelDate": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Travel date and time"
+          },
+          "trainType": {
+            "type": "string",
+            "description": "Type of train (G, D, Z, T, K)"
+          }
+        },
+        "required": [
+          "fromStationName",
+          "toStationName",
+          "travelDate"
+        ]
+      },
+      "TripInfo": {
+        "type": "object",
+        "description": "Information for trip search query",
+        "properties": {
+          "startingPlace": {
+            "type": "string",
+            "description": "Starting station"
+          },
+          "endPlace": {
+            "type": "string",
+            "description": "Destination station"
+          },
+          "departureTime": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Desired departure date and time"
+          }
+        },
+        "required": [
+          "startingPlace",
+          "endPlace",
+          "departureTime"
+        ]
+      },
+      "TransferTravelResult": {
+        "type": "object",
+        "description": "Result of transfer travel search",
+        "properties": {
+          "firstSectionResult": {
+            "type": "array",
+            "description": "Trip results for first section",
+            "items": {
+              "$ref": "#/components/schemas/TripResponse"
+            }
+          },
+          "secondSectionResult": {
+            "type": "array",
+            "description": "Trip results for second section",
+            "items": {
+              "$ref": "#/components/schemas/TripResponse"
+            }
+          }
+        }
+      },
+      "TripResponse": {
+        "type": "object",
+        "description": "Trip information in response",
+        "properties": {
+          "tripId": {
+            "$ref": "#/components/schemas/TripId"
+          },
+          "trainTypeId": {
+            "type": "string",
+            "description": "Train type identifier"
+          },
+          "startingStation": {
+            "type": "string",
+            "description": "Starting station name"
+          },
+          "terminalStation": {
+            "type": "string",
+            "description": "Terminal station name"
+          },
+          "startingTime": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Departure time"
+          },
+          "endTime": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Arrival time"
+          },
+          "economyClass": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Available seats in economy class"
+          },
+          "confortClass": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Available seats in comfort class"
+          },
+          "priceForEconomyClass": {
+            "type": "string",
+            "description": "Price for economy class"
+          },
+          "priceForConfortClass": {
+            "type": "string",
+            "description": "Price for comfort class"
+          }
+        }
+      },
+      "TripId": {
+        "type": "object",
+        "description": "Trip identifier with train type and number",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/TrainTypeEnum"
+          },
+          "number": {
+            "type": "string",
+            "description": "Train number"
+          }
+        }
+      },
+      "TrainTypeEnum": {
+        "type": "string",
+        "description": "Train type enumeration",
+        "enum": [
+          "G",
+          "D",
+          "Z",
+          "T",
+          "K"
+        ]
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "http://localhost/"
+    }
+  ]
+}

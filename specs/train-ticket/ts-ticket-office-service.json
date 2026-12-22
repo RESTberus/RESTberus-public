@@ -1,0 +1,474 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "ts-ticket-office-service",
+    "version": "v1"
+  },
+  "paths": {
+    "/office": {
+      "get": {
+        "operationId": "home",
+        "summary": "Service welcome endpoint",
+        "description": "Returns a plain-text welcome message for ticket office service.",
+        "responses": {
+          "200": {
+            "description": "Successful welcome response",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string",
+                  "example": "welcome to ts-ticket-office-service"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/office/getRegionList": {
+      "get": {
+        "operationId": "getRegionList",
+        "summary": "Get list of available regions",
+        "description": "Returns hierarchical list of provinces, cities, and regions where ticket offices are available",
+        "responses": {
+          "200": {
+            "description": "Successful response with region list",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Province"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/office/getAll": {
+      "get": {
+        "operationId": "getAll",
+        "summary": "Get all ticket offices",
+        "description": "Returns all ticket office records grouped by province, city, and region",
+        "responses": {
+          "200": {
+            "description": "Successful response with all office records",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/OfficeRegion"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/office/getSpecificOffices": {
+      "post": {
+        "operationId": "getSpecificOffices",
+        "summary": "Get offices by location",
+        "description": "Returns ticket offices for a specific province, city, and region",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LocationQuery"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response with matching office records",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/OfficeRegion"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/office/addOffice": {
+      "post": {
+        "operationId": "addOffice",
+        "summary": "Add a new ticket office",
+        "description": "Adds a new ticket office to a specific region",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddOfficeRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response with update result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MongoUpdateResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/office/deleteOffice": {
+      "post": {
+        "operationId": "deleteOffice",
+        "summary": "Delete a ticket office",
+        "description": "Deletes a ticket office by name from a specific region. Note: Office names must be unique within a region.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeleteOfficeRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response with update result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MongoUpdateResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/office/updateOffice": {
+      "post": {
+        "operationId": "updateOffice",
+        "summary": "Update a ticket office",
+        "description": "Updates an existing ticket office in a specific region. Note: Office names must be unique within a region.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateOfficeRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response with update result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MongoUpdateResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Office": {
+        "type": "object",
+        "description": "A ticket sales office",
+        "properties": {
+          "officeName": {
+            "type": "string",
+            "description": "Name of the ticket office",
+            "example": "Jinqiao Road ticket sales outlets"
+          },
+          "address": {
+            "type": "string",
+            "description": "Physical address of the office",
+            "example": "Jinqiao Road 1320, Shanghai, Pudong New Area"
+          },
+          "workTime": {
+            "type": "string",
+            "description": "Operating hours",
+            "example": "08:00-18:00"
+          },
+          "windowNum": {
+            "type": "integer",
+            "description": "Number of service windows",
+            "example": 1
+          }
+        },
+        "required": [
+          "officeName",
+          "address",
+          "workTime",
+          "windowNum"
+        ]
+      },
+      "OfficeRegion": {
+        "type": "object",
+        "description": "A region containing ticket offices",
+        "properties": {
+          "_id": {
+            "type": "string",
+            "description": "MongoDB document ID"
+          },
+          "province": {
+            "type": "string",
+            "description": "Province name",
+            "example": "Shanghai"
+          },
+          "city": {
+            "type": "string",
+            "description": "City name",
+            "example": "Shanghai"
+          },
+          "region": {
+            "type": "string",
+            "description": "District or region name",
+            "example": "Pudong New Area"
+          },
+          "offices": {
+            "type": "array",
+            "description": "List of ticket offices in this region",
+            "items": {
+              "$ref": "#/components/schemas/Office"
+            }
+          }
+        },
+        "required": [
+          "province",
+          "city",
+          "region",
+          "offices"
+        ]
+      },
+      "Province": {
+        "type": "object",
+        "description": "A province with its cities",
+        "properties": {
+          "province": {
+            "type": "string",
+            "description": "Province name",
+            "example": "Shanghai"
+          },
+          "cities": {
+            "type": "array",
+            "description": "List of cities in this province",
+            "items": {
+              "$ref": "#/components/schemas/City"
+            }
+          }
+        },
+        "required": [
+          "province",
+          "cities"
+        ]
+      },
+      "City": {
+        "type": "object",
+        "description": "A city with its regions",
+        "properties": {
+          "city": {
+            "type": "string",
+            "description": "City name",
+            "example": "Shanghai"
+          },
+          "regions": {
+            "type": "array",
+            "description": "List of regions/districts in this city",
+            "items": {
+              "$ref": "#/components/schemas/Region"
+            }
+          }
+        },
+        "required": [
+          "city",
+          "regions"
+        ]
+      },
+      "Region": {
+        "type": "object",
+        "description": "A district or region within a city",
+        "properties": {
+          "region": {
+            "type": "string",
+            "description": "Region/district name",
+            "example": "Pudong New Area"
+          }
+        },
+        "required": [
+          "region"
+        ]
+      },
+      "LocationQuery": {
+        "type": "object",
+        "description": "Query parameters for location-based office lookup",
+        "properties": {
+          "province": {
+            "type": "string",
+            "description": "Province name",
+            "example": "Shanghai"
+          },
+          "city": {
+            "type": "string",
+            "description": "City name",
+            "example": "Shanghai"
+          },
+          "region": {
+            "type": "string",
+            "description": "Region/district name",
+            "example": "Pudong New Area"
+          }
+        },
+        "required": [
+          "province",
+          "city",
+          "region"
+        ]
+      },
+      "AddOfficeRequest": {
+        "type": "object",
+        "description": "Request to add a new office to a region",
+        "properties": {
+          "province": {
+            "type": "string",
+            "description": "Province name",
+            "example": "Shanghai"
+          },
+          "city": {
+            "type": "string",
+            "description": "City name",
+            "example": "Shanghai"
+          },
+          "region": {
+            "type": "string",
+            "description": "Region/district name",
+            "example": "Pudong New Area"
+          },
+          "office": {
+            "$ref": "#/components/schemas/Office"
+          }
+        },
+        "required": [
+          "province",
+          "city",
+          "region",
+          "office"
+        ]
+      },
+      "DeleteOfficeRequest": {
+        "type": "object",
+        "description": "Request to delete an office by name",
+        "properties": {
+          "province": {
+            "type": "string",
+            "description": "Province name",
+            "example": "Shanghai"
+          },
+          "city": {
+            "type": "string",
+            "description": "City name",
+            "example": "Shanghai"
+          },
+          "region": {
+            "type": "string",
+            "description": "Region/district name",
+            "example": "Pudong New Area"
+          },
+          "officeName": {
+            "type": "string",
+            "description": "Name of the office to delete",
+            "example": "Jinqiao Road ticket sales outlets"
+          }
+        },
+        "required": [
+          "province",
+          "city",
+          "region",
+          "officeName"
+        ]
+      },
+      "UpdateOfficeRequest": {
+        "type": "object",
+        "description": "Request to update an existing office",
+        "properties": {
+          "province": {
+            "type": "string",
+            "description": "Province name",
+            "example": "Shanghai"
+          },
+          "city": {
+            "type": "string",
+            "description": "City name",
+            "example": "Shanghai"
+          },
+          "region": {
+            "type": "string",
+            "description": "Region/district name",
+            "example": "Pudong New Area"
+          },
+          "oldOfficeName": {
+            "type": "string",
+            "description": "Current name of the office to update",
+            "example": "Jinqiao Road ticket sales outlets"
+          },
+          "newOffice": {
+            "$ref": "#/components/schemas/Office"
+          }
+        },
+        "required": [
+          "province",
+          "city",
+          "region",
+          "oldOfficeName",
+          "newOffice"
+        ]
+      },
+      "MongoUpdateResult": {
+        "type": "object",
+        "description": "MongoDB update operation result",
+        "properties": {
+          "ok": {
+            "type": "integer",
+            "description": "1 if operation was successful",
+            "example": 1
+          },
+          "n": {
+            "type": "integer",
+            "description": "Number of documents matched",
+            "example": 1
+          },
+          "nModified": {
+            "type": "integer",
+            "description": "Number of documents modified",
+            "example": 1
+          }
+        }
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "http://localhost/"
+    }
+  ]
+}

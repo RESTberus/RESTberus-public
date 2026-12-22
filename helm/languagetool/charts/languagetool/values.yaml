@@ -1,0 +1,25 @@
+global:
+  imageRegistry: restgym
+  imageTag: "1.0.0"
+  imagePullPolicy: IfNotPresent
+  coverageProvider: jacoco
+services:
+  languagetool:
+    enabled: true
+    imageName: languagetool-api
+    command:
+      - sh
+      - "-c"
+      - "java -javaagent:/infrastructure/jacoco/org.jacoco.agent-0.8.7-runtime.jar=includes=*,output=tcpserver,port=12345,address=* -Dfile.encoding=UTF-8 -XX:+UseContainerSupport -Xmx4g -Xms1g -jar /api/languagetool-sut.jar --port 8081 --public"
+    ports:
+      - { name: http-api, port: 8081 }
+    replicas: 1
+    mongoDb: false
+    jvmConfig: false
+    resources:
+      limits:
+        cpu: "4"
+        memory: 4Gi
+      requests:
+        cpu: "1"
+        memory: 1Gi

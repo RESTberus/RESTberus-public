@@ -1,0 +1,197 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Ts Seat Service",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/v1/seatservice/seats": {
+      "post": {
+        "tags": [
+          "seat-controller"
+        ],
+        "summary": "Distribute a seat for a ticket request",
+        "description": "Assigns a seat based on the seat request parameters, considering already sold tickets and seat availability.",
+        "operationId": "create",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Seat"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseTicket"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/seatservice/seats/left_tickets": {
+      "post": {
+        "tags": [
+          "seat-controller"
+        ],
+        "summary": "Get left ticket count of interval",
+        "description": "Returns the number of remaining available tickets for a specific route interval and seat type.",
+        "operationId": "getLeftTicketOfInterval",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Seat"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseInteger"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/seatservice/welcome": {
+      "get": {
+        "tags": [
+          "seat-controller"
+        ],
+        "summary": "Welcome endpoint",
+        "description": "Returns a welcome message for the Seat Service.",
+        "operationId": "home",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string",
+                  "example": "Welcome to [ Seat Service ] !"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Seat": {
+        "required": [
+          "destStation",
+          "seatType",
+          "startStation",
+          "trainNumber",
+          "travelDate"
+        ],
+        "type": "object",
+        "description": "Seat request containing travel details and seat type preference.",
+        "properties": {
+          "travelDate": {
+            "type": "string",
+            "format": "date-time",
+            "description": "The date of travel"
+          },
+          "trainNumber": {
+            "type": "string",
+            "description": "Train number (e.g., G1234 for high-speed, D5678 for express, or other capital letters for regular trains)"
+          },
+          "startStation": {
+            "type": "string",
+            "description": "The starting station name"
+          },
+          "destStation": {
+            "type": "string",
+            "description": "The destination station name"
+          },
+          "seatType": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Seat class type code (2 = first/comfort class, 3 = economy class)"
+          }
+        }
+      },
+      "Ticket": {
+        "type": "object",
+        "description": "Represents a ticket with seat assignment.",
+        "properties": {
+          "seatNo": {
+            "type": "integer",
+            "format": "int32",
+            "description": "The assigned seat number"
+          },
+          "startStation": {
+            "type": "string",
+            "description": "The starting station for this ticket"
+          },
+          "destStation": {
+            "type": "string",
+            "description": "The destination station for this ticket"
+          }
+        }
+      },
+      "ResponseTicket": {
+        "type": "object",
+        "description": "Standard response wrapper containing a Ticket.",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Response status code (1 = success, 0 = failure)"
+          },
+          "msg": {
+            "type": "string",
+            "description": "Response message"
+          },
+          "data": {
+            "$ref": "#/components/schemas/Ticket"
+          }
+        }
+      },
+      "ResponseInteger": {
+        "type": "object",
+        "description": "Standard response wrapper containing an integer value (left ticket count).",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Response status code (1 = success, 0 = failure)"
+          },
+          "msg": {
+            "type": "string",
+            "description": "Response message"
+          },
+          "data": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Number of remaining available tickets"
+          }
+        }
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "http://localhost/"
+    }
+  ]
+}

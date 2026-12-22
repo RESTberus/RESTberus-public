@@ -1,0 +1,3 @@
+- Refer to the [README](README.md) for general guidance on chart structure and configuration.
+- Make sure to follow the required structure and include all necessary files for successful chart discovery and operation within the integration test platform.
+- Follow the existing code style and patterns used.

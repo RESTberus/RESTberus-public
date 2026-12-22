@@ -1,0 +1,79 @@
+# Chart for ts-travel-plan-service (with recursive dependencies)
+global:
+  imageRegistry: ghcr.io/restberus
+  imageTag: main
+  imagePullPolicy: IfNotPresent
+  coverageProvider: jacoco
+  storageClass: standard
+  sharedMongo: true
+services:
+  ts-basic-service:
+    enabled: true
+    port: 15680
+    mongoDb: false
+    replicas: 1
+  ts-config-service:
+    enabled: true
+    port: 15679
+    mongoDb: true
+    replicas: 1
+  ts-order-other-service:
+    enabled: true
+    port: 12032
+    mongoDb: true
+    replicas: 1
+  ts-order-service:
+    enabled: true
+    port: 12031
+    mongoDb: true
+    replicas: 1
+  ts-price-service:
+    enabled: true
+    port: 16579
+    mongoDb: true
+    replicas: 1
+  ts-route-plan-service:
+    enabled: true
+    port: 14578
+    mongoDb: false
+    replicas: 1
+  ts-route-service:
+    enabled: true
+    port: 11178
+    mongoDb: true
+    replicas: 1
+  ts-seat-service:
+    enabled: true
+    port: 18898
+    mongoDb: false
+    replicas: 1
+  ts-station-service:
+    enabled: true
+    port: 12348
+    mongoDb: true
+    replicas: 1
+  ts-ticketinfo-service:
+    enabled: true
+    port: 15681
+    mongoDb: false
+    replicas: 1
+  ts-train-service:
+    enabled: true
+    port: 14567
+    mongoDb: true
+    replicas: 1
+  ts-travel-plan-service:
+    enabled: true
+    port: 14322
+    mongoDb: false
+    replicas: 1
+  ts-travel-service:
+    enabled: true
+    port: 12346
+    mongoDb: true
+    replicas: 1
+  ts-travel2-service:
+    enabled: true
+    port: 16346
+    mongoDb: true
+    replicas: 1

@@ -1,0 +1,48 @@
+{
+  "GET /api/v1/foodmapservice/trainfoods/{tripId}": {
+    "tripId": [
+      "4d2a46c7-71cb-4cf1-b5bb-b68406d9da6f",
+      "item-001",
+      "item-002",
+      "item-003",
+      "item-004",
+      "item-005",
+      "G1234",
+      "G1235",
+      "G1236",
+      "G1237",
+      "D1345",
+      "G1432",
+      "G8134",
+      "G9997",
+      "G9998",
+      "T1234",
+      "K1234",
+      "Z1234"
+    ]
+  },
+  "GET /api/v1/foodmapservice/foodstores/{stationId}": {
+    "stationId": [
+      "北京南",
+      "station-bjn-001",
+      "station-shh-002",
+      "station-njn-003",
+      "station-hzd-004",
+      "station-gzn-005",
+      "shanghai",
+      "shanghaihongqiao",
+      "taiyuan",
+      "beijing",
+      "nanjing",
+      "shijiazhuang",
+      "xuzhou",
+      "jinan",
+      "hangzhou",
+      "jiaxingnan",
+      "zhenjiang",
+      "wuxi",
+      "suzhou",
+      "station-szb-006"
+    ]
+  }
+}

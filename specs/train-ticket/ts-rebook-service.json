@@ -1,0 +1,269 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Ts Rebook Service",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/v1/rebookservice/welcome": {
+      "get": {
+        "tags": [
+          "rebook-controller"
+        ],
+        "operationId": "home",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string",
+                  "example": "Welcome to [ Rebook Service ] !"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/rebookservice/rebook": {
+      "post": {
+        "tags": [
+          "rebook-controller"
+        ],
+        "operationId": "rebook",
+        "description": "Rebook an existing order to a new trip. Returns status 1 on success, status 2 if payment difference is required, status 0 on failure.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RebookInfo"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseOrder"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/rebookservice/rebook/difference": {
+      "post": {
+        "tags": [
+          "rebook-controller"
+        ],
+        "operationId": "payDifference",
+        "description": "Pay the price difference and complete the rebook. Called after rebook returns status 2 indicating payment is required.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RebookInfo"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseOrder"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "RebookInfo": {
+        "required": [
+          "date",
+          "loginId",
+          "oldTripId",
+          "orderId",
+          "seatType",
+          "tripId"
+        ],
+        "type": "object",
+        "properties": {
+          "loginId": {
+            "type": "string",
+            "description": "The ID of the logged-in user making the rebook request"
+          },
+          "orderId": {
+            "type": "string",
+            "description": "The UUID of the order to be rebooked"
+          },
+          "oldTripId": {
+            "type": "string",
+            "description": "The original trip ID (e.g., G1234 or K1234)"
+          },
+          "tripId": {
+            "type": "string",
+            "description": "The new trip ID to rebook to"
+          },
+          "seatType": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Seat class: 2=First Class, 3=Second Class",
+            "enum": [
+              2,
+              3
+            ]
+          },
+          "date": {
+            "type": "string",
+            "format": "date-time",
+            "description": "The new travel date"
+          }
+        }
+      },
+      "Order": {
+        "type": "object",
+        "description": "Represents a train ticket order",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Unique identifier for the order"
+          },
+          "boughtDate": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Date when the ticket was purchased"
+          },
+          "travelDate": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Date of travel"
+          },
+          "travelTime": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Time of travel (departure time)"
+          },
+          "accountId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Account ID of the buyer"
+          },
+          "contactsName": {
+            "type": "string",
+            "description": "Name of the passenger"
+          },
+          "documentType": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Document type: 0=Null, 1=ID Card, 2=Passport, 3=Other",
+            "enum": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "contactsDocumentNumber": {
+            "type": "string",
+            "description": "Document number of the passenger"
+          },
+          "trainNumber": {
+            "type": "string",
+            "description": "Train number (e.g., G1234)"
+          },
+          "coachNumber": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Coach/carriage number"
+          },
+          "seatClass": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Seat class: 2=First Class, 3=Second Class",
+            "enum": [
+              2,
+              3
+            ]
+          },
+          "seatNumber": {
+            "type": "string",
+            "description": "Seat number (e.g., 5A)"
+          },
+          "from": {
+            "type": "string",
+            "description": "Departure station ID"
+          },
+          "to": {
+            "type": "string",
+            "description": "Arrival station ID"
+          },
+          "status": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Order status: 0=Not Paid, 1=Paid, 2=Collected, 3=Change, 4=Cancel, 5=Refund, 6=Used",
+            "enum": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          "price": {
+            "type": "string",
+            "description": "Ticket price"
+          },
+          "differenceMoney": {
+            "type": "string",
+            "description": "Price difference when rebooking (if applicable)"
+          }
+        }
+      },
+      "ResponseOrder": {
+        "type": "object",
+        "description": "Response wrapper containing an Order",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Response status: 0=failure, 1=success, 2=payment required"
+          },
+          "msg": {
+            "type": "string",
+            "description": "Response message"
+          },
+          "data": {
+            "nullable": true,
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Order"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "http://localhost/"
+    }
+  ]
+}

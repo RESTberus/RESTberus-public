@@ -1,0 +1,591 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Spring PetClinic Microservices - API Gateway",
+    "description": "RESTberus benchmark OpenAPI specification for the Spring PetClinic API Gateway, covering routes to Customers, Vets, and Visits services.",
+    "version": "4.0.1"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8080",
+      "description": "API Gateway"
+    }
+  ],
+  "tags": [
+    { "name": "customers", "description": "Customers Service (owners and pets)" },
+    { "name": "vets", "description": "Vets Service (veterinarians)" },
+    { "name": "visits", "description": "Visits Service (pet visits)" },
+    { "name": "gateway", "description": "API Gateway aggregated endpoints" }
+  ],
+  "paths": {
+    "/api/customer/owners": {
+      "get": {
+        "operationId": "listOwners",
+        "summary": "List all owners",
+        "tags": ["customers"],
+        "responses": {
+          "200": {
+            "description": "List of owners",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/Owner" }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "createOwner",
+        "summary": "Create an owner",
+        "tags": ["customers"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/OwnerRequest" },
+              "examples": {
+                "newOwner": {
+                  "value": {
+                    "firstName": "George",
+                    "lastName": "Franklin",
+                    "address": "110 W. Liberty St.",
+                    "city": "Madison",
+                    "telephone": "6085551023"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Owner created",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Owner" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/customer/owners/{ownerId}": {
+      "get": {
+        "operationId": "getOwner",
+        "summary": "Get owner by ID",
+        "tags": ["customers"],
+        "parameters": [
+          {
+            "name": "ownerId",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer", "minimum": 1 },
+            "example": 1
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Owner details",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Owner" }
+              }
+            }
+          },
+          "404": {
+            "description": "Owner not found"
+          }
+        }
+      },
+      "put": {
+        "operationId": "updateOwner",
+        "summary": "Update an owner",
+        "tags": ["customers"],
+        "parameters": [
+          {
+            "name": "ownerId",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer", "minimum": 1 },
+            "example": 1
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/OwnerRequest" },
+              "examples": {
+                "updateOwner": {
+                  "value": {
+                    "firstName": "George",
+                    "lastName": "Franklin",
+                    "address": "110 W. Liberty St.",
+                    "city": "Madison",
+                    "telephone": "6085551023"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Owner updated"
+          },
+          "404": {
+            "description": "Owner not found"
+          }
+        }
+      }
+    },
+    "/api/customer/petTypes": {
+      "get": {
+        "operationId": "getPetTypes",
+        "summary": "List all pet types",
+        "tags": ["customers"],
+        "responses": {
+          "200": {
+            "description": "List of pet types",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/PetType" }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/customer/owners/{ownerId}/pets": {
+      "post": {
+        "operationId": "addPet",
+        "summary": "Add a pet to an owner",
+        "tags": ["customers"],
+        "parameters": [
+          {
+            "name": "ownerId",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer", "minimum": 1 },
+            "example": 1
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/PetRequest" },
+              "examples": {
+                "newPet": {
+                  "value": {
+                    "name": "Leo",
+                    "birthDate": "2020-09-07",
+                    "typeId": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Pet created",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Pet" }
+              }
+            }
+          },
+          "404": {
+            "description": "Owner not found"
+          }
+        }
+      }
+    },
+    "/api/customer/owners/{ownerId}/pets/{petId}": {
+      "get": {
+        "operationId": "getPet",
+        "summary": "Get pet details",
+        "tags": ["customers"],
+        "parameters": [
+          {
+            "name": "ownerId",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer", "minimum": 1 },
+            "example": 1
+          },
+          {
+            "name": "petId",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer", "minimum": 1 },
+            "example": 1
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Pet details",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/PetDetails" }
+              }
+            }
+          },
+          "404": {
+            "description": "Pet not found"
+          }
+        }
+      },
+      "put": {
+        "operationId": "updatePet",
+        "summary": "Update a pet",
+        "tags": ["customers"],
+        "parameters": [
+          {
+            "name": "ownerId",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer", "minimum": 1 },
+            "example": 1
+          },
+          {
+            "name": "petId",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer", "minimum": 1 },
+            "example": 1
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/PetRequest" },
+              "examples": {
+                "updatePet": {
+                  "value": {
+                    "id": 1,
+                    "name": "Leo",
+                    "birthDate": "2020-09-07",
+                    "typeId": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Pet updated"
+          },
+          "404": {
+            "description": "Pet not found"
+          }
+        }
+      }
+    },
+    "/api/vet/vets": {
+      "get": {
+        "operationId": "listVets",
+        "summary": "List all veterinarians",
+        "tags": ["vets"],
+        "responses": {
+          "200": {
+            "description": "List of vets",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/Vet" }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/visit/owners/{ownerId}/pets/{petId}/visits": {
+      "get": {
+        "operationId": "listVisits",
+        "summary": "List visits for a pet",
+        "tags": ["visits"],
+        "parameters": [
+          {
+            "name": "ownerId",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer", "minimum": 1 },
+            "example": 1
+          },
+          {
+            "name": "petId",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer", "minimum": 1 },
+            "example": 1
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of visits",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/Visit" }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "createVisit",
+        "summary": "Create a visit for a pet",
+        "tags": ["visits"],
+        "parameters": [
+          {
+            "name": "ownerId",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer", "minimum": 1 },
+            "example": 1
+          },
+          {
+            "name": "petId",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer", "minimum": 1 },
+            "example": 1
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/VisitRequest" },
+              "examples": {
+                "newVisit": {
+                  "value": {
+                    "date": "2023-01-01",
+                    "description": "rabies shot"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Visit created",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Visit" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/visit/pets/visits": {
+      "get": {
+        "operationId": "readVisitsForPets",
+        "summary": "List visits for multiple pets",
+        "tags": ["visits"],
+        "parameters": [
+          {
+            "name": "petId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "array",
+              "items": { "type": "integer", "format": "int32" }
+            },
+            "example": [1, 2, 3]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Visits grouped response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Visits" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/gateway/owners/{ownerId}": {
+      "get": {
+        "operationId": "getOwnerDetails",
+        "summary": "Get owner details with pets and visits (aggregated by API Gateway)",
+        "tags": ["gateway"],
+        "parameters": [
+          {
+            "name": "ownerId",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer", "minimum": 1 },
+            "example": 1
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Owner details with pets and visits",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/OwnerDetails" }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "OwnerRequest": {
+        "type": "object",
+        "required": ["firstName", "lastName", "address", "city", "telephone"],
+        "properties": {
+          "firstName": { "type": "string", "minLength": 1, "example": "George" },
+          "lastName": { "type": "string", "minLength": 1, "example": "Franklin" },
+          "address": { "type": "string", "minLength": 1, "example": "110 W. Liberty St." },
+          "city": { "type": "string", "minLength": 1, "example": "Madison" },
+          "telephone": { "type": "string", "minLength": 1, "pattern": "^[0-9]{1,12}$", "example": "6085551023" }
+        }
+      },
+      "Owner": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer", "example": 1 },
+          "firstName": { "type": "string", "example": "George" },
+          "lastName": { "type": "string", "example": "Franklin" },
+          "address": { "type": "string", "example": "110 W. Liberty St." },
+          "city": { "type": "string", "example": "Madison" },
+          "telephone": { "type": "string", "example": "6085551023" },
+          "pets": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/Pet" }
+          }
+        }
+      },
+      "PetType": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer", "example": 1 },
+          "name": { "type": "string", "example": "cat" }
+        }
+      },
+      "PetRequest": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer", "example": 1 },
+          "name": { "type": "string", "example": "Leo" },
+          "birthDate": { "type": "string", "format": "date", "example": "2020-09-07" },
+          "typeId": { "type": "integer", "example": 1 }
+        }
+      },
+      "Pet": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer", "example": 1 },
+          "name": { "type": "string", "example": "Leo" },
+          "birthDate": { "type": "string", "format": "date", "example": "2020-09-07" },
+          "type": { "$ref": "#/components/schemas/PetType" }
+        }
+      },
+      "PetDetails": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer", "example": 1 },
+          "name": { "type": "string", "example": "Leo" },
+          "owner": { "type": "string", "example": "George Franklin" },
+          "birthDate": { "type": "string", "format": "date", "example": "2020-09-07" },
+          "type": { "$ref": "#/components/schemas/PetType" }
+        }
+      },
+      "Vet": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer", "example": 1 },
+          "firstName": { "type": "string", "example": "James" },
+          "lastName": { "type": "string", "example": "Carter" },
+          "specialties": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/Specialty" }
+          },
+          "nrOfSpecialties": { "type": "integer", "example": 1 }
+        }
+      },
+      "Specialty": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer", "example": 1 },
+          "name": { "type": "string", "example": "radiology" }
+        }
+      },
+      "VisitRequest": {
+        "type": "object",
+        "properties": {
+          "date": { "type": "string", "format": "date", "example": "2023-01-01" },
+          "description": { "type": "string", "example": "rabies shot" }
+        }
+      },
+      "Visit": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer", "example": 1 },
+          "date": { "type": "string", "format": "date", "example": "2023-01-01" },
+          "description": { "type": "string", "maxLength": 8192, "example": "rabies shot" },
+          "petId": { "type": "integer", "example": 1 }
+        }
+      },
+      "Visits": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/Visit" }
+          }
+        }
+      },
+      "OwnerDetails": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer", "example": 1 },
+          "firstName": { "type": "string", "example": "George" },
+          "lastName": { "type": "string", "example": "Franklin" },
+          "address": { "type": "string", "example": "110 W. Liberty St." },
+          "city": { "type": "string", "example": "Madison" },
+          "telephone": { "type": "string", "example": "6085551023" },
+          "pets": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/PetWithVisits" }
+          }
+        }
+      },
+      "PetWithVisits": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer", "example": 1 },
+          "name": { "type": "string", "example": "Leo" },
+          "birthDate": { "type": "string", "format": "date", "example": "2020-09-07" },
+          "type": { "$ref": "#/components/schemas/PetType" },
+          "visits": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/Visit" }
+          }
+        }
+      }
+    }
+  }
+}

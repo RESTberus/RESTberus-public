@@ -1,0 +1,225 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Ts Route Plan Service",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/v1/routeplanservice/routePlan/quickestRoute": {
+      "post": {
+        "tags": [
+          "route-plan-controller"
+        ],
+        "operationId": "getQuickestRoutes",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RoutePlanInfo"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseRoutePlanResultUnitArray"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/routeplanservice/routePlan/minStopStations": {
+      "post": {
+        "tags": [
+          "route-plan-controller"
+        ],
+        "operationId": "getMinStopStations",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RoutePlanInfo"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseRoutePlanResultUnitArray"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/routeplanservice/routePlan/cheapestRoute": {
+      "post": {
+        "tags": [
+          "route-plan-controller"
+        ],
+        "operationId": "getCheapestRoutes",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RoutePlanInfo"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseRoutePlanResultUnitArray"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/routeplanservice/welcome": {
+      "get": {
+        "tags": [
+          "route-plan-controller"
+        ],
+        "operationId": "home",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string",
+                  "example": "Welcome to [ RoutePlan Service ] !"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "RoutePlanInfo": {
+        "required": [
+          "formStationName",
+          "num",
+          "toStationName",
+          "travelDate"
+        ],
+        "type": "object",
+        "properties": {
+          "formStationName": {
+            "type": "string",
+            "description": "The starting station name"
+          },
+          "toStationName": {
+            "type": "string",
+            "description": "The destination station name"
+          },
+          "travelDate": {
+            "type": "string",
+            "format": "date-time",
+            "description": "The travel date"
+          },
+          "num": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Number of passengers"
+          }
+        }
+      },
+      "RoutePlanResultUnit": {
+        "type": "object",
+        "properties": {
+          "tripId": {
+            "type": "string",
+            "description": "The trip identifier"
+          },
+          "trainTypeId": {
+            "type": "string",
+            "description": "The train type identifier"
+          },
+          "fromStationName": {
+            "type": "string",
+            "description": "The starting station name"
+          },
+          "toStationName": {
+            "type": "string",
+            "description": "The destination station name"
+          },
+          "stopStations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "List of stop stations along the route"
+          },
+          "priceForSecondClassSeat": {
+            "type": "string",
+            "description": "Price for second class (economy) seat"
+          },
+          "priceForFirstClassSeat": {
+            "type": "string",
+            "description": "Price for first class (comfort) seat"
+          },
+          "startingTime": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Departure time"
+          },
+          "endTime": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Arrival time"
+          }
+        }
+      },
+      "ResponseRoutePlanResultUnitArray": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Response status code (1 for success, 0 for failure)"
+          },
+          "msg": {
+            "type": "string",
+            "description": "Response message"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RoutePlanResultUnit"
+            },
+            "description": "List of route plan results"
+          }
+        }
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "http://localhost/"
+    }
+  ]
+}

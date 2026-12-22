@@ -1,0 +1,771 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Ts Travel2 Service",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/v1/travel2service/trips": {
+      "get": {
+        "tags": [
+          "travel-2-controller"
+        ],
+        "operationId": "queryAll",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseListTrip"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "travel-2-controller"
+        ],
+        "operationId": "updateTrip",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TravelInfo"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseTrip"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "travel-2-controller"
+        ],
+        "operationId": "createTrip",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TravelInfo"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseNull"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/travel2service/trips/routes": {
+      "post": {
+        "tags": [
+          "travel-2-controller"
+        ],
+        "operationId": "getTripsByRouteId",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseListListTrip"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/travel2service/trips/left": {
+      "post": {
+        "tags": [
+          "travel-2-controller"
+        ],
+        "operationId": "queryInfo",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TripInfo"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseListTripResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/travel2service/trip_detail": {
+      "post": {
+        "tags": [
+          "travel-2-controller"
+        ],
+        "operationId": "getTripAllDetailInfo",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TripAllDetailInfo"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseTripAllDetail"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/travel2service/welcome": {
+      "get": {
+        "tags": [
+          "travel-2-controller"
+        ],
+        "operationId": "home",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/travel2service/trips/{tripId}": {
+      "get": {
+        "tags": [
+          "travel-2-controller"
+        ],
+        "operationId": "retrieve",
+        "parameters": [
+          {
+            "name": "tripId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseTrip"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "travel-2-controller"
+        ],
+        "operationId": "deleteTrip",
+        "parameters": [
+          {
+            "name": "tripId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseString"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/travel2service/train_types/{tripId}": {
+      "get": {
+        "tags": [
+          "travel-2-controller"
+        ],
+        "operationId": "getTrainTypeByTripId",
+        "parameters": [
+          {
+            "name": "tripId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseTrainType"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/travel2service/routes/{tripId}": {
+      "get": {
+        "tags": [
+          "travel-2-controller"
+        ],
+        "operationId": "getRouteByTripId",
+        "parameters": [
+          {
+            "name": "tripId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseRoute"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/travel2service/admin_trip": {
+      "get": {
+        "tags": [
+          "travel-2-controller"
+        ],
+        "operationId": "adminQueryAll",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseListAdminTrip"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "TravelInfo": {
+        "type": "object",
+        "properties": {
+          "tripId": {
+            "type": "string"
+          },
+          "trainTypeId": {
+            "type": "string"
+          },
+          "routeId": {
+            "type": "string"
+          },
+          "startingStationId": {
+            "type": "string"
+          },
+          "stationsId": {
+            "type": "string"
+          },
+          "terminalStationId": {
+            "type": "string"
+          },
+          "startingTime": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "endTime": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "TripInfo": {
+        "required": [
+          "departureTime",
+          "endPlace",
+          "startingPlace"
+        ],
+        "type": "object",
+        "properties": {
+          "startingPlace": {
+            "type": "string"
+          },
+          "endPlace": {
+            "type": "string"
+          },
+          "departureTime": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "TripAllDetailInfo": {
+        "type": "object",
+        "properties": {
+          "tripId": {
+            "type": "string"
+          },
+          "travelDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "from": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          }
+        }
+      },
+      "TripId": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "Z",
+              "T",
+              "K"
+            ]
+          },
+          "number": {
+            "type": "string"
+          }
+        }
+      },
+      "Trip": {
+        "type": "object",
+        "properties": {
+          "tripId": {
+            "$ref": "#/components/schemas/TripId"
+          },
+          "trainTypeId": {
+            "type": "string"
+          },
+          "routeId": {
+            "type": "string"
+          },
+          "startingStationId": {
+            "type": "string"
+          },
+          "stationsId": {
+            "type": "string"
+          },
+          "terminalStationId": {
+            "type": "string"
+          },
+          "startingTime": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "endTime": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "TripResponse": {
+        "type": "object",
+        "properties": {
+          "tripId": {
+            "$ref": "#/components/schemas/TripId"
+          },
+          "trainTypeId": {
+            "type": "string"
+          },
+          "startingStation": {
+            "type": "string"
+          },
+          "terminalStation": {
+            "type": "string"
+          },
+          "startingTime": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "endTime": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "economyClass": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Number of economy seats available"
+          },
+          "confortClass": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Number of comfort seats available"
+          },
+          "priceForEconomyClass": {
+            "type": "string"
+          },
+          "priceForConfortClass": {
+            "type": "string"
+          }
+        }
+      },
+      "TripAllDetail": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "boolean"
+          },
+          "message": {
+            "type": "string"
+          },
+          "tripResponse": {
+            "$ref": "#/components/schemas/TripResponse"
+          },
+          "trip": {
+            "$ref": "#/components/schemas/Trip"
+          }
+        }
+      },
+      "TrainType": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "economyClass": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "confortClass": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "averageSpeed": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "Route": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "stations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "distances": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          "startStationId": {
+            "type": "string"
+          },
+          "terminalStationId": {
+            "type": "string"
+          }
+        }
+      },
+      "AdminTrip": {
+        "type": "object",
+        "properties": {
+          "trip": {
+            "$ref": "#/components/schemas/Trip"
+          },
+          "trainType": {
+            "$ref": "#/components/schemas/TrainType"
+          },
+          "route": {
+            "$ref": "#/components/schemas/Route"
+          }
+        }
+      },
+      "ResponseNull": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "msg": {
+            "type": "string"
+          },
+          "data": {
+            "type": "object",
+            "nullable": true
+          }
+        }
+      },
+      "ResponseString": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "msg": {
+            "type": "string"
+          },
+          "data": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "ResponseTrip": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "msg": {
+            "type": "string"
+          },
+          "data": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Trip"
+              }
+            ],
+            "nullable": true
+          }
+        }
+      },
+      "ResponseListTrip": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "msg": {
+            "type": "string"
+          },
+          "data": {
+            "type": "array",
+            "nullable": true,
+            "items": {
+              "$ref": "#/components/schemas/Trip"
+            }
+          }
+        }
+      },
+      "ResponseListListTrip": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "msg": {
+            "type": "string"
+          },
+          "data": {
+            "type": "array",
+            "nullable": true,
+            "items": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/Trip"
+              }
+            }
+          }
+        }
+      },
+      "ResponseListTripResponse": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "msg": {
+            "type": "string"
+          },
+          "data": {
+            "type": "array",
+            "nullable": true,
+            "items": {
+              "$ref": "#/components/schemas/TripResponse"
+            }
+          }
+        }
+      },
+      "ResponseTripAllDetail": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "msg": {
+            "type": "string"
+          },
+          "data": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TripAllDetail"
+              }
+            ],
+            "nullable": true
+          }
+        }
+      },
+      "ResponseTrainType": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "msg": {
+            "type": "string"
+          },
+          "data": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TrainType"
+              }
+            ],
+            "nullable": true
+          }
+        }
+      },
+      "ResponseRoute": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "msg": {
+            "type": "string"
+          },
+          "data": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Route"
+              }
+            ],
+            "nullable": true
+          }
+        }
+      },
+      "ResponseListAdminTrip": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "msg": {
+            "type": "string"
+          },
+          "data": {
+            "type": "array",
+            "nullable": true,
+            "items": {
+              "$ref": "#/components/schemas/AdminTrip"
+            }
+          }
+        }
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "http://localhost/"
+    }
+  ]
+}

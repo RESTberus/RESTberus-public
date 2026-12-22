@@ -1,0 +1,25 @@
+global:
+  imageRegistry: restgym
+  imageTag: "1.0.0"
+  imagePullPolicy: IfNotPresent
+  coverageProvider: jacoco
+services:
+  project-tracking-system:
+    enabled: true
+    imageName: project-tracking-system-api
+    command:
+      - sh
+      - "-c"
+      - "java -javaagent:/infrastructure/jacoco/org.jacoco.agent-0.8.7-runtime.jar=includes=*,output=tcpserver,port=12345,address=* -XX:+UseContainerSupport -XX:MaxRAMPercentage=75.0 -Dfile.encoding=UTF-8 -jar /api/project-tracking-system-sut.jar"
+    ports:
+      - { name: http-api, port: 8080 }
+    replicas: 1
+    mongoDb: false
+    jvmConfig: true
+    resources:
+      limits:
+        cpu: "2"
+        memory: 3Gi
+      requests:
+        cpu: "1"
+        memory: 1Gi

@@ -1,0 +1,12 @@
+{
+  "api": {
+    "service_name": "ts-travel2-service",
+    "port": 16346,
+    "base_path": "/"
+  },
+  "auth": {
+    "type": "script",
+    "script_path": "auth/auth.py"
+  },
+  "enable_tracing": true
+}

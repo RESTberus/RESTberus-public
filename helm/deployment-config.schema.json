@@ -1,0 +1,47 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Deployment Config Schema",
+  "description": "Schema for validating deployment-config.json files in Helm charts",
+  "type": "object",
+  "properties": {
+    "api": {
+      "type": "object",
+      "properties": {
+        "service_name": { "type": "string" },
+        "port": { "type": "integer", "minimum": 1, "maximum": 65535 },
+        "base_path": { "type": "string", "pattern": "^/.*$" }
+      },
+      "required": ["service_name", "port", "base_path"],
+      "additionalProperties": false
+    },
+    "auth": {
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "properties": {
+            "script_path": { "type": "string" },
+            "proxy_port": { "type": "integer", "minimum": 1, "maximum": 65535 },
+            "image": { "type": "string" },
+            "type": { "type": "string" }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "jaccard": {
+      "type": "object",
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "similarity": { "type": "number", "minimum": 0.0, "maximum": 1.0 }
+      },
+      "required": ["enabled", "similarity"],
+      "additionalProperties": false
+    },
+    "enable_tracing": {
+      "type": "boolean"
+    }
+  },
+  "required": ["api"],
+  "additionalProperties": false
+}

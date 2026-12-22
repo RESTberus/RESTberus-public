@@ -1,0 +1,117 @@
+{
+  "POST /api/v1/routeservice/routes": {
+    "id": [
+      "route-001",
+      "route-002",
+      "route-003",
+      "route-004",
+      "route-005",
+      "route-006",
+      "5ad7750b-a68b-49c0-a8c0-32776b067703",
+      "8177ac5a-61ac-42f4-83f4-bd7b394d0531",
+      "d3c91694-d5b8-424c-9974-e14c89226e49",
+      "8177ac5a-61ac-42f4-83f4-bd7b394d9999",
+      "5ac7750c-a68c-49c0-a8c0-32776c067703",
+      "5ac7750c-a68c-49c0-a8c0-32776c067704",
+      "5ac7750c-a68c-49c0-a8c0-32776c067705",
+      "5ad7750b-a68b-49c0-a8c0-32776b067701",
+      "5ad6650b-a68b-49c0-a8c0-32776b067703",
+      "5f50d821-5f22-44f6-b2de-5e79d4b29c68",
+      "f8e2dc60-bd59-4af9-bf15-507f3b6572d7",
+      "e9cb042e-54d3-4b56-b5fa-67ff1c1c992b"
+    ],
+    "startStation": [
+      "station-bjn-001",
+      "station-shh-002",
+      "station-njn-003",
+      "station-hzd-004",
+      "station-gzn-005",
+      "station-szb-006",
+      "shanghai",
+      "shanghaihongqiao",
+      "taiyuan",
+      "beijing",
+      "nanjing",
+      "shijiazhuang",
+      "xuzhou",
+      "jinan",
+      "hangzhou",
+      "jiaxingnan",
+      "zhenjiang",
+      "wuxi",
+      "suzhou"
+    ],
+    "endStation": [
+      "station-bjn-001",
+      "station-shh-002",
+      "station-njn-003",
+      "station-hzd-004",
+      "station-gzn-005",
+      "station-szb-006"
+    ],
+    "stationList": [
+      "station-bjn-001,station-njn-003,station-shh-002",
+      "station-bjn-001,station-hzd-004,station-shh-002",
+      "station-gzn-005,station-cs-007,station-wuh-008",
+      "station-szb-006,station-gzn-005,station-cs-007",
+      "station-njn-003,station-hf-009,station-wuh-008",
+      "station-bjn-001,station-jnx-010,station-njn-003"
+    ],
+    "distanceList": [
+      "0,120,300",
+      "0,180,420",
+      "0,90,210",
+      "0,150,350",
+      "0,200,450",
+      "0,260,500"
+    ]
+  },
+  "GET /api/v1/routeservice/routes/{startId}/{terminalId}": {
+    "startId": [
+      "station-bjn-001",
+      "station-shh-002",
+      "station-njn-003",
+      "station-hzd-004",
+      "station-gzn-005",
+      "station-szb-006"
+    ],
+    "terminalId": [
+      "station-bjn-001",
+      "station-shh-002",
+      "station-njn-003",
+      "station-hzd-004",
+      "station-gzn-005",
+      "station-szb-006"
+    ]
+  },
+  "GET /api/v1/routeservice/routes/{routeId}": {
+    "routeId": [
+      "route-001",
+      "route-002",
+      "route-003",
+      "route-004",
+      "route-005",
+      "route-006",
+      "92708982-77af-4318-be25-57ccb0ff69ad",
+      "aefcef3f-3f42-46e8-afd7-6cb2a928bd3d",
+      "a3f256c1-0e43-4f7d-9c21-121bf258101f",
+      "084837bb-53c8-4438-87c8-0321a4d09917",
+      "f3d4d4ef-693b-4456-8eed-59c0d717dd08"
+    ]
+  },
+  "DELETE /api/v1/routeservice/routes/{routeId}": {
+    "routeId": [
+      "route-001",
+      "route-002",
+      "route-003",
+      "route-004",
+      "route-005",
+      "route-006",
+      "92708982-77af-4318-be25-57ccb0ff69ad",
+      "aefcef3f-3f42-46e8-afd7-6cb2a928bd3d",
+      "a3f256c1-0e43-4f7d-9c21-121bf258101f",
+      "084837bb-53c8-4438-87c8-0321a4d09917",
+      "f3d4d4ef-693b-4456-8eed-59c0d717dd08"
+    ]
+  }
+}

@@ -1,0 +1,269 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Ts Admin Order Service",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/v1/adminorderservice/adminorder": {
+      "get": {
+        "tags": [
+          "admin-order-controller"
+        ],
+        "operationId": "getAllOrders",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseListOrder"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "admin-order-controller"
+        ],
+        "operationId": "updateOrder",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Order"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseBoolean"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "admin-order-controller"
+        ],
+        "operationId": "addOrder",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Order"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseBoolean"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/adminorderservice/welcome": {
+      "get": {
+        "tags": [
+          "admin-order-controller"
+        ],
+        "operationId": "home",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/adminorderservice/adminorder/{orderId}/{trainNumber}": {
+      "delete": {
+        "tags": [
+          "admin-order-controller"
+        ],
+        "operationId": "deleteOrder",
+        "parameters": [
+          {
+            "name": "orderId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "trainNumber",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseBoolean"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ResponseBoolean": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "format": "int32",
+            "description": "1 for success, 0 for failure"
+          },
+          "msg": {
+            "type": "string",
+            "description": "Response message"
+          },
+          "data": {
+            "type": "boolean",
+            "description": "Boolean result"
+          }
+        }
+      },
+      "ResponseListOrder": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "format": "int32",
+            "description": "1 for success, 0 for failure"
+          },
+          "msg": {
+            "type": "string",
+            "description": "Response message"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Order"
+            },
+            "description": "List of orders"
+          }
+        }
+      },
+      "Order": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Order ID"
+          },
+          "boughtDate": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Date when the order was purchased"
+          },
+          "travelDate": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Travel date"
+          },
+          "travelTime": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Travel time"
+          },
+          "accountId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Account ID of the buyer"
+          },
+          "contactsName": {
+            "type": "string",
+            "description": "Name of the passenger"
+          },
+          "documentType": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Type of identification document"
+          },
+          "contactsDocumentNumber": {
+            "type": "string",
+            "description": "Identification document number"
+          },
+          "trainNumber": {
+            "type": "string",
+            "description": "Train number"
+          },
+          "coachNumber": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Coach/car number"
+          },
+          "seatClass": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Seat class"
+          },
+          "seatNumber": {
+            "type": "string",
+            "description": "Seat number"
+          },
+          "from": {
+            "type": "string",
+            "description": "Departure station"
+          },
+          "to": {
+            "type": "string",
+            "description": "Destination station"
+          },
+          "status": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Order status"
+          },
+          "price": {
+            "type": "string",
+            "description": "Order price"
+          }
+        }
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "http://localhost/"
+    }
+  ]
+}

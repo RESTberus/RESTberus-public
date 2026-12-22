@@ -1,0 +1,252 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Ts Price Service",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/v1/priceservice/prices": {
+      "get": {
+        "tags": [
+          "price-controller"
+        ],
+        "operationId": "queryAll",
+        "summary": "Get all price configurations",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseListPriceConfig"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "price-controller"
+        ],
+        "operationId": "update",
+        "summary": "Update a price configuration",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PriceConfig"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponsePriceConfig"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "price-controller"
+        ],
+        "operationId": "create",
+        "summary": "Create a new price configuration",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PriceConfig"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponsePriceConfig"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "price-controller"
+        ],
+        "operationId": "delete",
+        "summary": "Delete a price configuration",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PriceConfig"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponsePriceConfig"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/priceservice/prices/{routeId}/{trainType}": {
+      "get": {
+        "tags": [
+          "price-controller"
+        ],
+        "operationId": "query",
+        "summary": "Get price configuration by route and train type",
+        "parameters": [
+          {
+            "name": "routeId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "trainType",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponsePriceConfig"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/priceservice/prices/welcome": {
+      "get": {
+        "tags": [
+          "price-controller"
+        ],
+        "operationId": "home",
+        "summary": "Welcome endpoint",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string",
+                  "example": "Welcome to [ Price Service ] !"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "PriceConfig": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Unique identifier for the price configuration"
+          },
+          "trainType": {
+            "type": "string",
+            "description": "Type of train (e.g., GaoTieOne, GaoTieTwo)"
+          },
+          "routeId": {
+            "type": "string",
+            "description": "Identifier of the route"
+          },
+          "basicPriceRate": {
+            "type": "number",
+            "format": "double",
+            "description": "Basic price rate for economy class"
+          },
+          "firstClassPriceRate": {
+            "type": "number",
+            "format": "double",
+            "description": "Price rate for first class"
+          }
+        }
+      },
+      "ResponsePriceConfig": {
+        "type": "object",
+        "description": "Standard response wrapper containing a PriceConfig",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "description": "Response status code (1 for success, 0 for failure)"
+          },
+          "msg": {
+            "type": "string",
+            "description": "Response message"
+          },
+          "data": {
+            "$ref": "#/components/schemas/PriceConfig"
+          }
+        }
+      },
+      "ResponseListPriceConfig": {
+        "type": "object",
+        "description": "Standard response wrapper containing a list of PriceConfig",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "description": "Response status code (1 for success, 0 for failure)"
+          },
+          "msg": {
+            "type": "string",
+            "description": "Response message"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PriceConfig"
+            }
+          }
+        }
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "http://localhost/"
+    }
+  ]
+}

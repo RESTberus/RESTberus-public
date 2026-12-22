@@ -1,0 +1,25 @@
+global:
+  imageRegistry: ghcr.io/restberus
+  imageTag: "latest"
+  imagePullPolicy: IfNotPresent
+  coverageProvider: jacoco
+services:
+  notebook-manager:
+    enabled: true
+    imageName: notebook-manager
+    command:
+      - sh
+      - "-c"
+      - "service mysql start && java -javaagent:${JACOCO_AGENT:?JACOCO_AGENT not set in image}=includes=*,output=tcpserver,port=12345,address=* -XX:+UseContainerSupport -XX:MaxRAMPercentage=70.0 -Dfile.encoding=UTF-8 -Dserver.port=8080 -Dspring.datasource.url='jdbc:mysql://localhost:3306/notebook_manager?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true' -Dspring.datasource.username=root -Dspring.datasource.password=root123 -Dspring.jpa.hibernate.ddl-auto=none -jar /api/notebookmanager.jar"
+    ports:
+      - { name: http-api, port: 8080 }
+    replicas: 1
+    mongoDb: false
+    jvmConfig: true
+    resources:
+      limits:
+        cpu: "2"
+        memory: 4Gi
+      requests:
+        cpu: "1"
+        memory: 1Gi

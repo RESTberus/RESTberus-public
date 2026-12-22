@@ -1,0 +1,294 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Ts Food Map Service",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/v1/foodmapservice/foodstores": {
+      "get": {
+        "tags": [
+          "food-store-controller"
+        ],
+        "operationId": "getAllFoodStores",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseFoodStoreList"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "food-store-controller"
+        ],
+        "operationId": "getFoodStoresByStationIds",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseFoodStoreList"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/foodmapservice/trainfoods": {
+      "get": {
+        "tags": [
+          "train-food-controller"
+        ],
+        "operationId": "getAllTrainFood",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseTrainFoodList"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/foodmapservice/trainfoods/{tripId}": {
+      "get": {
+        "tags": [
+          "train-food-controller"
+        ],
+        "operationId": "getTrainFoodOfTrip",
+        "parameters": [
+          {
+            "name": "tripId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseTrainFoodList"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/foodmapservice/trainfoods/welcome": {
+      "get": {
+        "tags": [
+          "train-food-controller"
+        ],
+        "operationId": "home",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string",
+                  "example": "Welcome to [ Train Food Service ] !"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/foodmapservice/foodstores/{stationId}": {
+      "get": {
+        "tags": [
+          "food-store-controller"
+        ],
+        "operationId": "getFoodStoresOfStation",
+        "parameters": [
+          {
+            "name": "stationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseFoodStoreList"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/foodmapservice/foodstores/welcome": {
+      "get": {
+        "tags": [
+          "food-store-controller"
+        ],
+        "operationId": "home_1",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string",
+                  "example": "Welcome to [ Food store Service ] !"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Food": {
+        "type": "object",
+        "properties": {
+          "foodName": {
+            "type": "string"
+          },
+          "price": {
+            "type": "number",
+            "format": "double"
+          }
+        }
+      },
+      "FoodStore": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "stationId": {
+            "type": "string"
+          },
+          "storeName": {
+            "type": "string"
+          },
+          "telephone": {
+            "type": "string"
+          },
+          "businessTime": {
+            "type": "string"
+          },
+          "deliveryFee": {
+            "type": "number",
+            "format": "double"
+          },
+          "foodList": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Food"
+            }
+          }
+        },
+        "required": [
+          "stationId"
+        ]
+      },
+      "TrainFood": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "tripId": {
+            "type": "string"
+          },
+          "foodList": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Food"
+            }
+          }
+        },
+        "required": [
+          "tripId"
+        ]
+      },
+      "ResponseFoodStoreList": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "integer"
+          },
+          "msg": {
+            "type": "string"
+          },
+          "data": {
+            "type": "array",
+            "nullable": true,
+            "items": {
+              "$ref": "#/components/schemas/FoodStore"
+            }
+          }
+        }
+      },
+      "ResponseTrainFoodList": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "integer"
+          },
+          "msg": {
+            "type": "string"
+          },
+          "data": {
+            "type": "array",
+            "nullable": true,
+            "items": {
+              "$ref": "#/components/schemas/TrainFood"
+            }
+          }
+        }
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "http://localhost/"
+    }
+  ]
+}

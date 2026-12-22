@@ -1,0 +1,25 @@
+global:
+  imageRegistry: ghcr.io/restberus
+  imageTag: latest
+  imagePullPolicy: IfNotPresent
+  coverageProvider: jacoco
+services:
+  erc20:
+    enabled: true
+    imageName: erc20
+    command:
+      - sh
+      - "-c"
+      - "ganache --wallet.deterministic --wallet.totalAccounts 10 --wallet.defaultBalance 100 --chain.networkId 1337 --server.host 0.0.0.0 --server.port 8545 & sleep 20; java -javaagent:${JACOCO_AGENT:?JACOCO_AGENT not set in image}=includes=*,output=tcpserver,port=12345,address=* -XX:+UseContainerSupport -XX:MaxRAMPercentage=70.0 -Dfile.encoding=UTF-8 -Dserver.port=8080 -DnodeEndpoint=http://localhost:8545 -DfromAddress=0x90F8bf6A479f320ead074411a4B0e7944Ea8c9C1 -jar /api/app.jar & API_PID=$!; (sleep 15 && python3 /api/init-contract.py || echo 'Warning: test contract deployment failed') & wait $API_PID"
+    ports:
+      - { name: http-api, port: 8080 }
+    replicas: 1
+    mongoDb: false
+    jvmConfig: true
+    resources:
+      limits:
+        cpu: "2"
+        memory: 3Gi
+      requests:
+        cpu: "1"
+        memory: 1Gi

@@ -1,0 +1,23 @@
+global:
+  imageRegistry: ghcr.io/restberus
+  imageTag: latest
+  imagePullPolicy: IfNotPresent
+  coverageProvider: jacoco
+services:
+  kafka-rest-proxy:
+    enabled: true
+    imageName: kafka-rest-proxy
+    command:
+      - /usr/local/bin/start-kafka-stack.sh
+    ports:
+      - { name: http-api, port: 8082 }
+    replicas: 1
+    mongoDb: false
+    jvmConfig: true
+    resources:
+      limits:
+        cpu: "2"
+        memory: 3Gi
+      requests:
+        cpu: "1"
+        memory: 1Gi

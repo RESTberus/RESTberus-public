@@ -1,0 +1,6 @@
+apiVersion: v2
+appVersion: 0.0.4
+description: Chart for ts-preserve-other-service
+name: ts-preserve-other-service
+type: application
+version: 0.1.0

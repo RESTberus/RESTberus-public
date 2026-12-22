@@ -1,0 +1,12 @@
+{
+  "GET /api/v1/verifycode/verify/{verifyCode}": {
+    "verifyCode": [
+      "123456",
+      "234567",
+      "345678",
+      "456789",
+      "567890",
+      "678901"
+    ]
+  }
+}

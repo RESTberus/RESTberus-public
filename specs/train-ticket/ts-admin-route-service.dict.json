@@ -1,0 +1,104 @@
+{
+  "POST /api/v1/adminrouteservice/adminroute": {
+    "loginId": [
+      "item-001",
+      "item-002",
+      "item-003",
+      "item-004",
+      "item-005",
+      "item-006",
+      "4d2a46c7-71cb-4cf1-b5bb-b68406d9da6f",
+      "4d2a46c7-71cb-4cf1-b5bb-b68406d9da61",
+      "123e4567-e89b-12d3-a456-426614174000",
+      "123e4567-e89b-12d3-a456-426614174001",
+      "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee",
+      "11111111-2222-3333-4444-555555555555"
+    ],
+    "startStation": [
+      "北京南",
+      "startStation-1",
+      "startStation-2",
+      "startStation-3",
+      "startStation-4",
+      "startStation-5",
+      "shanghai",
+      "shanghaihongqiao",
+      "taiyuan",
+      "beijing",
+      "nanjing",
+      "shijiazhuang",
+      "xuzhou",
+      "jinan",
+      "hangzhou",
+      "jiaxingnan",
+      "zhenjiang",
+      "wuxi",
+      "suzhou",
+      "station-bjn-001",
+      "station-shh-002",
+      "station-njn-003",
+      "station-hzd-004",
+      "station-gzn-005",
+      "station-szb-006"
+    ],
+    "endStation": [
+      "北京南",
+      "endStation-1",
+      "endStation-2",
+      "endStation-3",
+      "endStation-4",
+      "endStation-5"
+    ],
+    "stationList": [
+      "北京南",
+      "北京南,南京南,上海虹桥",
+      "北京南,杭州东,上海虹桥",
+      "广州南,长沙南,武汉",
+      "深圳北,广州南,长沙南",
+      "南京南,合肥南,武汉"
+    ],
+    "distanceList": [
+      "0,120,300",
+      "0,180,420",
+      "0,90,210",
+      "0,150,350",
+      "0,200,450",
+      "0,260,500"
+    ],
+    "id": [
+      "route-001",
+      "route-002",
+      "route-003",
+      "route-004",
+      "route-005",
+      "route-006",
+      "5ad7750b-a68b-49c0-a8c0-32776b067703",
+      "8177ac5a-61ac-42f4-83f4-bd7b394d0531",
+      "d3c91694-d5b8-424c-9974-e14c89226e49",
+      "8177ac5a-61ac-42f4-83f4-bd7b394d9999",
+      "5ac7750c-a68c-49c0-a8c0-32776c067703",
+      "5ac7750c-a68c-49c0-a8c0-32776c067704",
+      "5ac7750c-a68c-49c0-a8c0-32776c067705",
+      "5ad7750b-a68b-49c0-a8c0-32776b067701",
+      "5ad6650b-a68b-49c0-a8c0-32776b067703",
+      "5f50d821-5f22-44f6-b2de-5e79d4b29c68",
+      "f8e2dc60-bd59-4af9-bf15-507f3b6572d7",
+      "e9cb042e-54d3-4b56-b5fa-67ff1c1c992b"
+    ]
+  },
+  "DELETE /api/v1/adminrouteservice/adminroute/{routeId}": {
+    "routeId": [
+      "route-001",
+      "route-002",
+      "route-003",
+      "route-004",
+      "route-005",
+      "route-006",
+      "92708982-77af-4318-be25-57ccb0ff69ad",
+      "aefcef3f-3f42-46e8-afd7-6cb2a928bd3d",
+      "a3f256c1-0e43-4f7d-9c21-121bf258101f",
+      "084837bb-53c8-4438-87c8-0321a4d09917",
+      "f3d4d4ef-693b-4456-8eed-59c0d717dd08"
+    ]
+  }
+}

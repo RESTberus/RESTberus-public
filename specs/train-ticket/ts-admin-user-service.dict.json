@@ -1,0 +1,113 @@
+{
+  "PUT /api/v1/adminuserservice/users": {
+    "userName": [
+      "testuser",
+      "Zhang San",
+      "Li Si",
+      "Wang Wu",
+      "Zhao Liu",
+      "Chen Qi"
+    ],
+    "password": [
+      "TestPassword123!",
+      "111111",
+      "222222",
+      "333333",
+      "password123",
+      "Train@123"
+    ],
+    "gender": [
+      "42",
+      "0",
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "documentType": [
+      "1",
+      "0",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "documentNum": [
+      "documentNum-1",
+      "documentNum-2",
+      "documentNum-3",
+      "documentNum-4",
+      "documentNum-5",
+      "2135488099312X"
+    ],
+    "email": [
+      "test@example.com",
+      "fdse_microservice@163.com",
+      "alice@example.com",
+      "bob@example.com",
+      "carol@example.com",
+      "dave@example.com"
+    ]
+  },
+  "POST /api/v1/adminuserservice/users": {
+    "userName": [
+      "testuser",
+      "Zhang San",
+      "Li Si",
+      "Wang Wu",
+      "Zhao Liu",
+      "Chen Qi"
+    ],
+    "password": [
+      "TestPassword123!",
+      "111111",
+      "222222",
+      "333333",
+      "password123",
+      "Train@123"
+    ],
+    "gender": [
+      "42",
+      "0",
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "documentType": [
+      "1",
+      "0",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "documentNum": [
+      "documentNum-1",
+      "documentNum-2",
+      "documentNum-3",
+      "documentNum-4",
+      "documentNum-5",
+      "2135488099312X"
+    ],
+    "email": [
+      "test@example.com",
+      "fdse_microservice@163.com",
+      "alice@example.com",
+      "bob@example.com",
+      "carol@example.com",
+      "dave@example.com"
+    ]
+  },
+  "DELETE /api/v1/adminuserservice/users/{userId}": {
+    "userId": [
+      "4d2a46c7-71cb-4cf1-b5bb-b68406d9da6f",
+      "4d2a46c7-71cb-4cf1-b5bb-b68406d90000",
+      "11111111-2222-3333-4444-555555555555",
+      "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee",
+      "123e4567-e89b-12d3-a456-426614174000",
+      "123e4567-e89b-12d3-a456-426614174001",
+      "4d2a46c7-71cb-4cf1-b5bb-b68406d9da61"
+    ]
+  }
+}

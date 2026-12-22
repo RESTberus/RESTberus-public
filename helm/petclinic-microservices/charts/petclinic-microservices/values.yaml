@@ -1,0 +1,134 @@
+global:
+  imageRegistry: ghcr.io/restberus
+  imageTag: latest
+  imagePullPolicy: Always
+  coverageProvider: jacoco
+  storageClass: standard
+
+services:
+  config-server:
+    enabled: true
+    imageName: spring-petclinic-config-server
+    port: 8888
+    replicas: 1
+    env:
+      - name: SPRING_PROFILES_ACTIVE
+        value: "native,docker"
+      - name: CONFIG_REPO
+        value: "file:/config"
+    volumeMounts:
+      - name: petclinic-config-volume
+        mountPath: /config
+    volumes:
+      - name: petclinic-config-volume
+        configMap:
+          name: petclinic-config-files
+    resources:
+      limits:
+        cpu: "1000m"
+        memory: "1024Mi"
+      requests:
+        cpu: "250m"
+        memory: "512Mi"
+
+  discovery-server:
+    enabled: true
+    imageName: spring-petclinic-discovery-server
+    port: 8761
+    replicas: 1
+    waitForConfigServer: true
+    env:
+      - name: SPRING_PROFILES_ACTIVE
+        value: "docker"
+    resources:
+      limits:
+        cpu: "1000m"
+        memory: "1024Mi"
+      requests:
+        cpu: "250m"
+        memory: "512Mi"
+
+  customers-service:
+    enabled: true
+    imageName: spring-petclinic-customers-service
+    port: 8081
+    replicas: 1
+    waitForConfigServer: true
+    env:
+      - name: SPRING_PROFILES_ACTIVE
+        value: "docker"
+    resources:
+      limits:
+        cpu: "1000m"
+        memory: "1024Mi"
+      requests:
+        cpu: "250m"
+        memory: "512Mi"
+
+  visits-service:
+    enabled: true
+    imageName: spring-petclinic-visits-service
+    port: 8082
+    replicas: 1
+    waitForConfigServer: true
+    env:
+      - name: SPRING_PROFILES_ACTIVE
+        value: "docker"
+    resources:
+      limits:
+        cpu: "1000m"
+        memory: "1024Mi"
+      requests:
+        cpu: "250m"
+        memory: "512Mi"
+
+  vets-service:
+    enabled: true
+    imageName: spring-petclinic-vets-service
+    port: 8083
+    replicas: 1
+    waitForConfigServer: true
+    env:
+      - name: SPRING_PROFILES_ACTIVE
+        value: "docker"
+    resources:
+      limits:
+        cpu: "1000m"
+        memory: "1024Mi"
+      requests:
+        cpu: "250m"
+        memory: "512Mi"
+
+  api-gateway:
+    enabled: true
+    imageName: spring-petclinic-api-gateway
+    port: 8080
+    replicas: 1
+    waitForConfigServer: true
+    env:
+      - name: SPRING_PROFILES_ACTIVE
+        value: "docker"
+    resources:
+      limits:
+        cpu: "1000m"
+        memory: "1024Mi"
+      requests:
+        cpu: "250m"
+        memory: "512Mi"
+
+  admin-server:
+    enabled: true
+    imageName: spring-petclinic-admin-server
+    port: 9090
+    replicas: 1
+    waitForConfigServer: true
+    env:
+      - name: SPRING_PROFILES_ACTIVE
+        value: "docker"
+    resources:
+      limits:
+        cpu: "1000m"
+        memory: "1024Mi"
+      requests:
+        cpu: "250m"
+        memory: "512Mi"

@@ -1,0 +1,149 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Ts Cancel Service",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/v1/cancelservice/welcome": {
+      "get": {
+        "tags": [
+          "cancel-controller"
+        ],
+        "operationId": "home",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "string",
+                  "example": "Welcome to [ Cancel Service ] !"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/cancelservice/cancel/{orderId}/{loginId}": {
+      "get": {
+        "tags": [
+          "cancel-controller"
+        ],
+        "operationId": "cancelTicket",
+        "parameters": [
+          {
+            "name": "orderId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "loginId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseNull"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/cancelservice/cancel/refound/{orderId}": {
+      "get": {
+        "tags": [
+          "cancel-controller"
+        ],
+        "operationId": "calculate",
+        "parameters": [
+          {
+            "name": "orderId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseString"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ResponseNull": {
+        "type": "object",
+        "description": "Response wrapper with null data (cancel operation result)",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "description": "Status code: 0 for failure, 1 for success"
+          },
+          "msg": {
+            "type": "string",
+            "description": "Response message"
+          },
+          "data": {
+            "type": "object",
+            "nullable": true,
+            "description": "Always null for cancel operations"
+          }
+        }
+      },
+      "ResponseString": {
+        "type": "object",
+        "description": "Response wrapper with string data (refund amount)",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "description": "Status code: 0 for failure, 1 for success"
+          },
+          "msg": {
+            "type": "string",
+            "description": "Response message"
+          },
+          "data": {
+            "type": "string",
+            "nullable": true,
+            "description": "Refund amount as string (e.g., '0', '0.00', or calculated refund)",
+            "example": "80.00"
+          }
+        }
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "http://localhost/"
+    }
+  ]
+}

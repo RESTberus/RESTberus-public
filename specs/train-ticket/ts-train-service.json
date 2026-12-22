@@ -1,0 +1,306 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Ts Train Service",
+    "version": "1.0.0"
+  },
+  "tags": [
+    {
+      "name": "train-controller",
+      "description": "Train type management operations"
+    }
+  ],
+  "paths": {
+    "/api/v1/trainservice/trains": {
+      "get": {
+        "tags": [
+          "train-controller"
+        ],
+        "operationId": "query",
+        "summary": "Query all train types",
+        "description": "Returns a list of all available train types in the system",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseTrainTypeList"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "train-controller"
+        ],
+        "operationId": "update",
+        "summary": "Update a train type",
+        "description": "Updates an existing train type with the provided information",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TrainType"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseBoolean"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "train-controller"
+        ],
+        "operationId": "create",
+        "summary": "Create a new train type",
+        "description": "Creates a new train type if it does not already exist",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TrainType"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseTrainTypeNullable"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/trainservice/trains/{id}": {
+      "get": {
+        "tags": [
+          "train-controller"
+        ],
+        "operationId": "retrieve",
+        "summary": "Retrieve a train type by ID",
+        "description": "Returns the train type with the specified ID",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The unique identifier of the train type",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseTrainTypeNullable"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "train-controller"
+        ],
+        "operationId": "delete",
+        "summary": "Delete a train type",
+        "description": "Deletes the train type with the specified ID",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The unique identifier of the train type to delete",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseBooleanNullable"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/trainservice/trains/welcome": {
+      "get": {
+        "tags": [
+          "train-controller"
+        ],
+        "operationId": "home",
+        "summary": "Welcome endpoint",
+        "description": "Returns a welcome message for the Train Service",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string",
+                  "example": "Welcome to [ Train Service ] !"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "TrainType": {
+        "type": "object",
+        "description": "Represents a type of train with seating capacity and speed information",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique identifier for the train type (e.g., 'GaoTieOne', 'DongCheOne')"
+          },
+          "economyClass": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Number of economy class seats"
+          },
+          "confortClass": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Number of comfort class seats"
+          },
+          "averageSpeed": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Average speed of the train in km/h"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "ResponseTrainTypeNullable": {
+        "type": "object",
+        "description": "Standard response wrapper containing a TrainType or null",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Status code: 1 for success, 0 for failure"
+          },
+          "msg": {
+            "type": "string",
+            "description": "Response message describing the result"
+          },
+          "data": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TrainType"
+              }
+            ],
+            "nullable": true,
+            "description": "The train type data, or null if not found"
+          }
+        }
+      },
+      "ResponseTrainTypeList": {
+        "type": "object",
+        "description": "Standard response wrapper containing a list of TrainTypes",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Status code: 1 for success, 0 for failure/empty"
+          },
+          "msg": {
+            "type": "string",
+            "description": "Response message describing the result"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TrainType"
+            },
+            "description": "List of train types"
+          }
+        }
+      },
+      "ResponseBoolean": {
+        "type": "object",
+        "description": "Standard response wrapper containing a boolean result",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Status code: 1 for success, 0 for failure"
+          },
+          "msg": {
+            "type": "string",
+            "description": "Response message describing the result"
+          },
+          "data": {
+            "type": "boolean",
+            "description": "Boolean result of the operation"
+          }
+        }
+      },
+      "ResponseBooleanNullable": {
+        "type": "object",
+        "description": "Standard response wrapper containing a boolean result or null",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Status code: 1 for success, 0 for failure"
+          },
+          "msg": {
+            "type": "string",
+            "description": "Response message describing the result"
+          },
+          "data": {
+            "type": "boolean",
+            "nullable": true,
+            "description": "Boolean result of the operation, or null"
+          }
+        }
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "http://localhost/"
+    }
+  ]
+}
