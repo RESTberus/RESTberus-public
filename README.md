@@ -58,3 +58,20 @@ uv run restberus-client start \
   --interactions 10000 \
   --repetitions 5
 ```
+
+## Citation
+
+If you use RESTberus in your research, please cite the associated paper:
+
+```bibtex
+@misc{toniutti2026restberus,
+  title         = {RESTberus: Trace-Aware Benchmarking of Automated REST API Testing Tools Across Microservice Dependencies},
+  author        = {Toniutti, John and Baldo, Massimiliano and Miculan, Marino and Riccio, Vincenzo},
+  year          = {2026},
+  month         = nov,
+  doi           = {10.48550/arXiv.2611.04769},
+  url           = {https://arxiv.org/abs/2611.04769v1}
+}
+```
+
+See [`CITATION.cff`](CITATION.cff) for machine-readable citation metadata.

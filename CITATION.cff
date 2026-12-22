@@ -1,0 +1,47 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the associated paper."
+title: "RESTberus"
+authors:
+  - family-names: "Toniutti"
+    given-names: "John"
+    orcid: "https://orcid.org/0009-0002-1679-1444"
+  - family-names: "Baldo"
+    given-names: "Massimiliano"
+    orcid: "https://orcid.org/0009-0001-9572-2692"
+  - family-names: "Miculan"
+    given-names: "Marino"
+    orcid: "https://orcid.org/0000-0003-0755-3444"
+  - family-names: "Riccio"
+    given-names: "Vincenzo"
+    orcid: "https://orcid.org/0000-0002-6229-8231"
+repository-code: "https://github.com/RESTberus/RESTberus-public"
+url: "https://github.com/RESTberus"
+license: MIT
+preferred-citation:
+  type: article
+  authors:
+    - family-names: "Toniutti"
+      given-names: "John"
+      orcid: "https://orcid.org/0009-0002-1679-1444"
+    - family-names: "Baldo"
+      given-names: "Massimiliano"
+      orcid: "https://orcid.org/0009-0001-9572-2692"
+    - family-names: "Miculan"
+      given-names: "Marino"
+      orcid: "https://orcid.org/0000-0003-0755-3444"
+    - family-names: "Riccio"
+      given-names: "Vincenzo"
+      orcid: "https://orcid.org/0000-0002-6229-8231"
+  title: "RESTberus: Trace-Aware Benchmarking of Automated REST API Testing Tools Across Microservice Dependencies"
+  journal: "arXiv preprint arXiv:2611.04769"
+  year: 2026
+  month: 11
+  date-released: "2026-11-03"
+  doi: "10.48550/arXiv.2611.04769"
+  url: "https://arxiv.org/abs/2611.04769v1"
+  identifiers:
+    - type: other
+      value: "arXiv:2611.04769v1"
+      description: "The arXiv preprint"
+    - type: doi
+      value: "10.48550/arXiv.2611.04769"
